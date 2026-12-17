@@ -560,6 +560,8 @@ body.menu-open .float-sns{display:none}
 .acc-body ul{margin-top:12px;border-top:1px solid var(--line)}
 .acc-body li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.85rem;line-height:1.65}
 .acc-body li::before{content:"—";color:var(--bronze);flex:none}
+.acc-body a{color:var(--ink);border-bottom:1px solid var(--bronze);transition:color .2s,border-color .2s}
+.acc-body a:hover{color:var(--bronze);border-color:var(--bronze)}
 .acc-hint{margin-top:18px;font-size:.77rem;line-height:1.7;color:var(--ink-3)}
 .contact-card{position:sticky;top:98px;background:var(--forest);color:var(--cream);border-radius:var(--r);padding:clamp(24px,3.4vw,34px)}
 .contact-card .lat{display:block;font-size:.62rem;color:var(--bronze-2)}
@@ -673,6 +675,7 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
 .aside-card ol li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.79rem;line-height:1.6;color:var(--ink-2)}
 .aside-card ol li span{font-family:Palatino,"Palatino Linotype","Iowan Old Style",Georgia,serif;font-size:.64rem;color:var(--bronze);flex:none}
 .aside-card a{color:var(--ink);border-bottom:1px solid var(--line-2)}
+.aside-card ol + p{margin-top:12px}
 
 /* receipt (shared by apply section) */
 .receipt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,4vw,44px);box-shadow:var(--shadow);max-width:780px}
@@ -2016,12 +2019,12 @@ body{letter-spacing:-.004em}
         </div>
         <div>
           <h2>Admissions at Wisdom Global School —<br>meeting each child and family in depth</h2>
-          <p class="lead">We hold individual, in-person consultations for families and students who wish to join. We explain our educational philosophy, programmes and admission steps in detail, and then move on to the placement test and interview.</p>
+          <p class="lead">We hold individual, in-person consultations for families and students who wish to join. Submit the online application form first; our Admissions Office will review it and contact you individually to arrange a consultation, where we explain our educational philosophy, programmes and admission steps before moving on to the placement test and interview.</p>
           <div class="sec-cta">
             <a class="btn btn-bronze" href="#apply">Start the Application
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn btn-line" href="tel:+82319551995">Call us: +82 31 955 1995</a>
+            <a class="btn btn-line" href="tel:+82319551995">Enquiries: +82 31 955 1995</a>
           </div>
         </div>
       </div>
@@ -2037,11 +2040,11 @@ body{letter-spacing:-.004em}
             <div class="acc-panel" id="acc1">
               <div>
                 <div class="acc-body">
-                  An individual, in-person consultation introduces the school’s philosophy, programmes and admission process, and the online application and supporting documents are received at this stage. Once you submit the consultation request, we will arrange a time and let you know.
+                  Submit the online application form first; our Admissions Office reviews your submission and contacts you individually to schedule an in-person consultation. The consultation introduces the school’s philosophy, programmes and admission process, and supporting documents are received at this stage.
                   <ul>
-                    <li>Apply through the consultation form on this website or the online application</li>
-                    <li>Or call the school on +82 31 955 1995 — consultations are held in person</li>
-                    <li>Supporting documents, including the original copy of the most recent school record</li>
+                    <li><span>Complete and submit the <a href="#apply">online application form</a></span></li>
+                    <li><span>After reviewing your documents, our Admissions Office contacts you individually to arrange an in-person consultation (general enquiries: <a href="tel:+82319551995">+82 31 955 1995</a>)</span></li>
+                    <li><span>Supporting documents, including the original copy of the most recent school record</span></li>
                   </ul>
                 </div>
               </div>
@@ -2103,8 +2106,8 @@ body{letter-spacing:-.004em}
 
         <aside class="contact-card reveal" style="--d:.1s">
           <span class="lat">Admission Office</span>
-          <h3>Admissions —<br>talk to us any time.</h3>
-          <p>Call or email us, and we will arrange a consultation.</p>
+          <h3>Admissions enquiries —<br>get in touch.</h3>
+          <p>Submit the online application form first, and our Admissions Office will review it and contact you individually to schedule an in-person consultation. For general enquiries, call or email us.</p>
           <div class="cc-actions">
             <a class="btn btn-cream" href="tel:+82319551995">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3.2 2.2h2.3l1.1 2.8-1.6 1.1a8.4 8.4 0 004.3 4.3l1.1-1.6 2.8 1.1v2.3c0 .8-.7 1.4-1.5 1.3C6.9 13 3 9.1 1.9 3.7c-.1-.8.5-1.5 1.3-1.5Z" stroke-linejoin="round"/></svg>
@@ -2237,6 +2240,7 @@ body{letter-spacing:-.004em}
               <li><span>03</span>Admission Decision</li>
               <li><span>04</span>Enrolment &amp; Preparation</li>
             </ol>
+            <p>Submit the online application form first; our Admissions Office will review it and contact you individually to schedule an in-person consultation. For general enquiries, call or email us.</p>
           </div>
           <div class="aside-card">
             <h4>Contact</h4>
@@ -2285,7 +2289,7 @@ body{letter-spacing:-.004em}
         </div>
         <div>
           <h2>Finding us in Paju Book City</h2>
-          <p class="lead">The school is inside Asia Publication Culture &amp; Information Center (Forest of Wisdom). To arrange a visit, please book a time by phone.</p>
+          <p class="lead">The school is inside Asia Publication Culture &amp; Information Center (Forest of Wisdom). To arrange an in-person consultation, please submit the online application form first; our Admissions Office will review it and contact you individually to schedule a time.</p>
         </div>
       </div>
 
@@ -2411,7 +2415,7 @@ body{letter-spacing:-.004em}
 
 <div class="cta-bar">
   <a class="btn btn-bronze" href="#apply">Application</a>
-  <a class="btn btn-line" href="tel:+82319551995">Call us</a>
+  <a class="btn btn-line" href="tel:+82319551995">Enquiries</a>
 </div>
 
 <!-- School life gallery lightbox -->

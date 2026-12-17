@@ -560,6 +560,8 @@ body.menu-open .float-sns{display:none}
 .acc-body ul{margin-top:12px;border-top:1px solid var(--line)}
 .acc-body li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.85rem;line-height:1.65}
 .acc-body li::before{content:"—";color:var(--bronze);flex:none}
+.acc-body a{color:var(--ink);border-bottom:1px solid var(--bronze);transition:color .2s,border-color .2s}
+.acc-body a:hover{color:var(--bronze);border-color:var(--bronze)}
 .acc-hint{margin-top:18px;font-size:.77rem;line-height:1.7;color:var(--ink-3)}
 .contact-card{position:sticky;top:98px;background:var(--forest);color:var(--cream);border-radius:var(--r);padding:clamp(24px,3.4vw,34px)}
 .contact-card .lat{display:block;font-size:.62rem;color:var(--bronze-2)}
@@ -673,6 +675,7 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
 .aside-card ol li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.79rem;line-height:1.6;color:var(--ink-2)}
 .aside-card ol li span{font-family:"Bodoni Moda",serif;font-size:.64rem;color:var(--bronze);flex:none}
 .aside-card a{color:var(--ink);border-bottom:1px solid var(--line-2)}
+.aside-card ol + p{margin-top:12px}
 
 /* receipt (shared by apply section) */
 .receipt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,4vw,44px);box-shadow:var(--shadow);max-width:780px}
@@ -1004,8 +1007,8 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
       <div class="lang-switch" role="group" aria-label="언어 선택">
         <a href="./" hreflang="ko" aria-current="true">KR</a><span class="sep" aria-hidden="true">|</span><a href="en/" hreflang="en" lang="en">EN</a>
       </div>
-      <a class="head-cta" href="tel:0319551995" aria-label="입학 상담 전화 031-955-1995">
-        입학상담 <b>031·955·1995</b>
+      <a class="head-cta" href="tel:0319551995" aria-label="입학 문의 전화 031-955-1995">
+        입학 문의 <b>031·955·1995</b>
       </a>
     </nav>
     <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav">
@@ -1995,12 +1998,12 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
         </div>
         <div>
           <h2>한 아이와 가정을 깊이 만나는<br>지혜의숲학교 입학 안내</h2>
-          <p class="lead">입학을 희망하는 학부모님과 학생을 위해 개별 대면 상담을 진행합니다. 교육 철학과 프로그램, 입학 절차를 자세히 안내해 드린 뒤 입학테스트와 면접전형으로 이어집니다.</p>
+          <p class="lead">입학을 희망하는 학부모님과 학생을 위해 개별 대면 상담을 진행합니다. 온라인 입학지원서를 먼저 제출해 주시면 입학처에서 확인한 뒤 개별 연락을 드려 상담 일정을 안내해 드리며, 상담에서는 교육 철학과 프로그램, 입학 절차를 자세히 안내해 드린 뒤 입학테스트와 면접전형으로 이어집니다.</p>
           <div class="sec-cta">
             <a class="btn btn-bronze" href="#apply">입학지원서 작성하기
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn btn-line" href="tel:0319551995">전화 상담 031-955-1995</a>
+            <a class="btn btn-line" href="tel:0319551995">입학 문의 031-955-1995</a>
           </div>
         </div>
       </div>
@@ -2016,11 +2019,11 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
             <div class="acc-panel" id="acc1">
               <div>
                 <div class="acc-body">
-                  개별 대면 상담으로 학교의 교육 철학과 프로그램, 입학 절차를 안내해 드리고, 온라인 입학지원서와 서류를 함께 접수합니다. 상담 신청서를 제출하시면 개별 상담 일정을 조율하여 안내해 드립니다.
+                  온라인 입학지원서를 먼저 제출해 주시면, 입학처에서 확인한 뒤 개별 연락을 드려 대면 상담 일정을 안내해 드립니다. 대면 상담에서는 학교의 교육 철학과 프로그램, 입학 절차를 자세히 안내해 드립니다.
                   <ul>
-                    <li>홈페이지 상담 신청 폼 또는 온라인 입학지원서로 접수</li>
-                    <li>학교 전화 031-955-1995로 문의 — 상담은 대면으로 진행됩니다</li>
-                    <li>최근 학기 생활기록부 원본 등 제출 서류 접수</li>
+                    <li><span><a href="#apply">온라인 입학지원서</a> 작성 및 제출</span></li>
+                    <li><span>서류 확인 후 입학처에서 개별 연락 · 대면 상담 일정 조율 (단순 문의 <a href="tel:0319551995">031-955-1995</a>)</span></li>
+                    <li><span>최근 학기 생활기록부 원본 등 제출 서류 접수</span></li>
                   </ul>
                 </div>
               </div>
@@ -2082,8 +2085,8 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
 
         <aside class="contact-card reveal" style="--d:.1s">
           <span class="lat">Admission Office</span>
-          <h3>입학 상담,<br>편하게 문의하세요.</h3>
-          <p>전화 또는 이메일로 문의하시면 상담 일정을 안내해 드립니다.</p>
+          <h3>입학 문의,<br>편하게 연락 주세요.</h3>
+          <p>온라인 입학지원서를 먼저 제출해 주시면 입학처에서 확인한 뒤 개별 연락을 드려 대면 상담 일정을 안내해 드립니다. 단순 문의는 전화나 이메일로 받습니다.</p>
           <div class="cc-actions">
             <a class="btn btn-cream" href="tel:0319551995">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3.2 2.2h2.3l1.1 2.8-1.6 1.1a8.4 8.4 0 004.3 4.3l1.1-1.6 2.8 1.1v2.3c0 .8-.7 1.4-1.5 1.3C6.9 13 3 9.1 1.9 3.7c-.1-.8.5-1.5 1.3-1.5Z" stroke-linejoin="round"/></svg>
@@ -2216,6 +2219,7 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
               <li><span>03</span>합격 발표</li>
               <li><span>04</span>입학 등록 및 수업 준비</li>
             </ol>
+            <p>온라인 입학지원서를 먼저 제출해 주시면, 입학처에서 확인한 뒤 개별 연락을 드려 대면 상담 일정을 안내해 드립니다. 단순 문의는 전화나 이메일로 받습니다.</p>
           </div>
           <div class="aside-card">
             <h4>문의</h4>
@@ -2264,7 +2268,7 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
         </div>
         <div>
           <h2>파주출판도시로 오시는 길</h2>
-          <p class="lead">학교는 아시아출판문화정보센터(지혜의 숲) 안에 자리하고 있습니다. 방문 상담은 전화로 일정을 예약해 주세요.</p>
+          <p class="lead">학교는 아시아출판문화정보센터(지혜의 숲) 안에 자리하고 있습니다. 대면 상담을 원하시면 온라인 입학지원서를 먼저 제출해 주세요. 입학처에서 확인한 뒤 개별 연락을 드려 일정을 안내해 드립니다.</p>
         </div>
       </div>
 
@@ -2390,7 +2394,7 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
 
 <div class="cta-bar">
   <a class="btn btn-bronze" href="#apply">입학지원서</a>
-  <a class="btn btn-line" href="tel:0319551995">전화 상담</a>
+  <a class="btn btn-line" href="tel:0319551995">전화 문의</a>
 </div>
 
 <!-- 학교생활 갤러리 라이트박스 -->
