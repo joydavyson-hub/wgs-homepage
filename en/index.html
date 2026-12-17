@@ -692,6 +692,8 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
 .rc-row dd{margin:0;white-space:pre-wrap;word-break:break-word}
 .rc-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
 .rc-note{margin-top:16px;font-size:.73rem;line-height:1.7;color:var(--ink-3)}
+.rc-attach{display:flex;gap:8px;align-items:baseline;margin-top:18px;font-size:.75rem;line-height:1.7;color:var(--ink-2)}
+.rc-attach .rc-tag{flex:none;font-size:.6rem;letter-spacing:.06em;color:var(--bronze);border:1px solid var(--bronze);border-radius:999px;padding:1px 6px;line-height:1.4}
 .rc-copy{width:100%;margin-top:14px;min-height:120px;font-size:.78rem;font-family:"JetBrains Mono",monospace}
 
 /* ============ footer mark ============ */
@@ -2257,6 +2259,7 @@ body{letter-spacing:-.004em}
         <p class="rc-lead">Please check the details below and send them to the school by email. The admissions office will review them and arrange a consultation.</p>
         <p class="rc-no"><em>Reference</em> <span id="afNo">—</span></p>
         <dl class="rc-rows" id="afRows"></dl>
+        <p class="rc-attach"><span class="rc-tag">Optional</span><span>If available, please attach a copy of the student’s most recent school record (PDF or photo) to the email — it helps us prepare a deeper consultation.</span></p>
         <div class="rc-actions">
           <a class="btn btn-bronze" id="afMail" href="mailto:admissions@wgs.kr">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.8" y="3.4" width="12.4" height="9.2" rx="1"/><path d="m2.2 4.2 5.8 4.2 5.8-4.2"/></svg>
