@@ -2196,17 +2196,10 @@ body{letter-spacing:-.004em}
               <label class="fl" for="h-email">Email <span class="req">Required</span></label>
               <input id="h-email" name="hEmail" type="email" required placeholder="name@example.com" inputmode="email">
             </div>
-            <div class="field-row">
-              <div class="field">
-                <label class="fl" for="h-method">Preferred consultation</label>
-                <select id="h-method" name="hMethod">
-                  <option>In person</option><option>By phone</option><option>Online</option>
-                </select>
-              </div>
-              <div class="field">
-                <label class="fl" for="h-when">Preferred time</label>
-                <input id="h-when" name="hWhen" type="text" placeholder="e.g. weekday mornings, Saturday afternoons">
-              </div>
+            <div class="field">
+              <label class="fl" for="h-when">Preferred in-person consultation time</label>
+              <input id="h-when" name="hWhen" type="text" placeholder="e.g. 20 December morning, Saturday afternoon">
+              <p class="help">Admissions consultations are held in person only. Please tell us a date and time that suit you.</p>
             </div>
           </div>
 
@@ -2908,7 +2901,7 @@ body{letter-spacing:-.004em}
   }
 
   function clearDraft(){
-    ['hType','hGrade','hStudent','hBirth','hSchool','hParent','hPhone','hEmail','hMethod','hWhen','hMotive','hAgree'].forEach(function(k){ d(k); });
+    ['hType','hGrade','hStudent','hBirth','hSchool','hParent','hPhone','hEmail','hWhen','hMotive','hAgree'].forEach(function(k){ d(k); });
     form.reset();
     count();
   }
@@ -2936,7 +2929,6 @@ body{letter-spacing:-.004em}
       parentName: val('hParent'),
       phone: val('hPhone'),
       email: val('hEmail'),
-      method: val('hMethod'),
       when: val('hWhen'),
       motive: val('hMotive')
     };
@@ -2959,7 +2951,7 @@ body{letter-spacing:-.004em}
       ['Guardian name', r.parentName],
       ['Phone number', r.phone],
       ['Email', r.email],
-      ['Consultation', r.method + (r.when ? ' · ' + r.when : '')],
+      ['Preferred in-person consultation time', r.when || '—'],
       ['About the student and reasons for applying', r.motive || '—'],
       ['Personal information consent', 'Agreed']
     ];
@@ -2982,8 +2974,8 @@ body{letter-spacing:-.004em}
       'Guardian name: ' + r.parentName,
       'Phone number: ' + r.phone,
       'Email: ' + r.email,
-      'Preferred consultation: ' + r.method,
-      'Preferred time: ' + (r.when || '—'),
+      'Consultation: in person',
+      'Preferred in-person consultation time: ' + (r.when || '—'),
       '',
       'About the student and reasons for applying:',
       motive,

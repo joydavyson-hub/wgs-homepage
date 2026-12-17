@@ -2175,17 +2175,10 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
               <label class="fl" for="h-email">이메일 <span class="req">필수</span></label>
               <input id="h-email" name="hEmail" type="email" required placeholder="name@example.com" inputmode="email">
             </div>
-            <div class="field-row">
-              <div class="field">
-                <label class="fl" for="h-method">희망 상담 방식</label>
-                <select id="h-method" name="hMethod">
-                  <option>대면 상담</option><option>전화 상담</option><option>온라인 상담</option>
-                </select>
-              </div>
-              <div class="field">
-                <label class="fl" for="h-when">희망 상담 일시</label>
-                <input id="h-when" name="hWhen" type="text" placeholder="예) 평일 오전, 토요일 오후">
-              </div>
+            <div class="field">
+              <label class="fl" for="h-when">희망 대면 상담 일시</label>
+              <input id="h-when" name="hWhen" type="text" placeholder="예) 12월 20일 오전, 토요일 오후">
+              <p class="help">입학 상담은 대면으로만 진행됩니다. 오시기 편한 날짜와 시간대를 적어 주세요.</p>
             </div>
           </div>
 
@@ -2837,7 +2830,7 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
   }
 
   function clearDraft(){
-    ['hType','hGrade','hStudent','hBirth','hSchool','hParent','hPhone','hEmail','hMethod','hWhen','hMotive','hAgree'].forEach(function(k){ d(k); });
+    ['hType','hGrade','hStudent','hBirth','hSchool','hParent','hPhone','hEmail','hWhen','hMotive','hAgree'].forEach(function(k){ d(k); });
     form.reset();
     count();
   }
@@ -2865,7 +2858,6 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
       parentName: val('hParent'),
       phone: val('hPhone'),
       email: val('hEmail'),
-      method: val('hMethod'),
       when: val('hWhen'),
       motive: val('hMotive')
     };
@@ -2888,7 +2880,7 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
       ['보호자 성명', r.parentName],
       ['연락처', r.phone],
       ['이메일', r.email],
-      ['희망 상담', r.method + (r.when ? ' · ' + r.when : '')],
+      ['희망 대면 상담 일시', r.when || '—'],
       ['학생 소개 및 지원 동기', r.motive || '—'],
       ['개인정보 동의', '동의함']
     ];
@@ -2911,8 +2903,8 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
       '보호자 성명: ' + r.parentName,
       '연락처: ' + r.phone,
       '이메일: ' + r.email,
-      '희망 상담 방식: ' + r.method,
-      '희망 상담 일시: ' + (r.when || '—'),
+      '희망 상담: 대면 상담',
+      '희망 대면 상담 일시: ' + (r.when || '—'),
       '',
       '학생 소개 및 지원 동기:',
       motive,
