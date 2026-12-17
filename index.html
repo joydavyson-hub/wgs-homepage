@@ -278,6 +278,37 @@ body.menu-open .float-sns{display:none}
   .hero-top .lat{display:none}
 }
 
+/* ============ hero wide slide banner ============ */
+.hero-band{position:relative;border-bottom:1px solid var(--line);background:var(--forest)}
+.hb-frame{position:relative;overflow:hidden;aspect-ratio:1920/945}
+.hb-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.hb-slide.is-on{opacity:1;pointer-events:auto}
+.hb-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  padding:clamp(44px,7vw,84px) clamp(16px,3vw,40px) clamp(14px,2.4vw,26px);
+  background:linear-gradient(180deg,rgba(10,23,18,0) 0%,rgba(10,23,18,.26) 48%,rgba(10,23,18,.64) 100%);pointer-events:none}
+.hb-cap .hb-t{font-family:Hahmlet,serif;font-weight:500;font-size:clamp(.9rem,1.7vw,1.18rem);line-height:1.55;letter-spacing:-.03em;color:#FBF6EA;
+  text-shadow:0 1px 14px rgba(4,12,8,.6);transition:opacity .3s ease,transform .3s ease}
+.hb-cap .hb-lat{font-family:"Bodoni Moda",serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(228,201,159,.92);
+  white-space:nowrap;text-shadow:0 1px 10px rgba(4,12,8,.55);transition:opacity .3s ease}
+.hb-cap.is-swap .hb-t,.hb-cap.is-swap .hb-lat{opacity:0;transform:translateY(4px)}
+.hb-nav{position:absolute;right:clamp(14px,2.6vw,34px);top:clamp(14px,2.6vw,30px);z-index:3;display:flex;gap:8px}
+.hb-dot{width:26px;height:20px;padding:0;border:0;background:transparent;cursor:pointer;position:relative}
+.hb-dot::after{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:rgba(243,236,221,.38);transition:background .25s}
+.hb-dot:hover::after{background:rgba(243,236,221,.7)}
+.hb-dot[aria-current="true"]::after{background:#E4C99F}
+.hb-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(243,236,221,.36);background:rgba(10,22,17,.42);color:var(--cream);display:grid;place-items:center;cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s}
+.hb-btn:hover{background:var(--cream);color:var(--forest);border-color:var(--cream)}
+.hb-btn svg{width:15px;height:15px}
+.hb-prev{left:clamp(10px,1.6vw,22px)}
+.hb-next{right:clamp(10px,1.6vw,22px)}
+@media (max-width:700px){
+  .hb-frame{aspect-ratio:16/11}
+  .hb-slide[data-fit="hanok"]{object-position:42% 36%}
+  .hb-btn{width:34px;height:34px}
+}
+
 /* ============ marquee ============ */
 .marquee{border-block:1px solid var(--line);background:var(--paper-2);overflow:hidden;padding:13px 0}
 .mq-track{display:flex;width:max-content;animation:mq 48s linear infinite}
@@ -369,6 +400,13 @@ body.menu-open .float-sns{display:none}
 .sd-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
 .sd-no{font-family:"Bodoni Moda",serif;font-size:.7rem;letter-spacing:.16em;color:var(--bronze)}
 .sd-sub{font-size:.72rem;color:var(--ink-3);text-align:right;line-height:1.4}
+.sd-photo{position:relative;margin-top:16px;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--cream);cursor:zoom-in}
+.sd-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sd-photo:hover img{transform:scale(1.03)}
+.sd-photo .sd-zoom{position:absolute;right:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;
+  border:1px solid rgba(243,236,221,.52);border-radius:999px;background:rgba(10,23,18,.5);
+  font-family:"Bodoni Moda",serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);pointer-events:none}
+.sd-photo:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
 .spot-detail h3{font-family:Hahmlet,serif;font-weight:500;font-size:1.42rem;line-height:1.4;letter-spacing:-.03em}
 .sd-kicker{margin-top:7px;font-size:.8rem;color:var(--bronze)}
 .sd-body{margin-top:14px;font-size:.89rem;line-height:1.85;color:var(--ink-2)}
@@ -1111,6 +1149,30 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
     </svg>
   </section>
 
+  <!-- ================= HERO WIDE SLIDE BANNER ================= -->
+  <section class="hero-band" id="heroBand" aria-label="지혜의숲학교 학교 풍경 슬라이드">
+    <div class="hb-frame">
+      <img class="hb-slide is-on" data-fit="hanok" src="images/hero-hanok.jpg" alt="한옥 마루에서 교복을 입고 웃고 있는 학생 네 명" width="1920" height="945" fetchpriority="high" decoding="async">
+      <img class="hb-slide" data-fit="elem" src="images/hero-elementary.jpg" alt="한옥 마루에 앉아 브이를 그리며 웃는 초등 학생들" width="946" height="626" loading="lazy" decoding="async">
+      <img class="hb-slide" data-fit="lib" src="images/hero-library.jpg" alt="지혜의 숲 50만 권의 서가에서 책을 읽는 학생들" width="1920" height="945" loading="lazy" decoding="async">
+      <div class="hb-cap" id="hbCap">
+        <p class="hb-t" id="hbT">한옥 마루에서 웃는 학생들</p>
+        <p class="hb-lat" id="hbLat">Wisdom Global School Archive</p>
+      </div>
+      <div class="hb-nav" role="group" aria-label="사진 선택">
+        <button class="hb-dot" type="button" aria-label="첫 번째 사진" aria-current="true"></button>
+        <button class="hb-dot" type="button" aria-label="두 번째 사진"></button>
+        <button class="hb-dot" type="button" aria-label="세 번째 사진"></button>
+      </div>
+      <button class="hb-btn hb-prev" type="button" aria-label="이전 사진">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2.5 4.5 8l5.5 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="hb-btn hb-next" type="button" aria-label="다음 사진">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
   <!-- ================= MARQUEE ================= -->
   <div class="marquee" aria-hidden="true">
     <div class="mq-track">
@@ -1417,10 +1479,15 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
           </div>
           <h3 id="sdName">지혜의 숲</h3>
           <p class="sd-kicker" id="sdKicker">도서관이 교실이 됩니다</p>
+          <figure class="sd-photo" id="sdPhoto" role="button" tabindex="0" aria-label="지혜의 숲 사진 크게 보기">
+            <img id="sdImg" src="images/wide-2.jpg" alt="지혜의 숲 서가에서 독서하는 지혜의숲학교 학생들" loading="lazy" decoding="async">
+            <span class="sd-zoom" aria-hidden="true">크게 보기</span>
+          </figure>
           <p class="sd-body" id="sdBody">아시아출판문화정보센터 1층, 국내 대표 출판사들이 기증한 문학·역사·철학·사회과학·자연과학·예술, 시대별 인문학 도서 50만 권이 꽂혀 있습니다. 자연 환경을 고려한 지속가능한 공간 설계 속에서 아이들은 매일 살아 있는 인문 도서관을 교실처럼 누립니다.</p>
           <ul class="sd-list" id="sdList">
-            <li>주제별 인문 독서토론</li>
-            <li>글쓰기 · 서평 워크숍</li>
+            <li>인문 독서</li>
+            <li>토론 · 글쓰기 · 서평 워크숍</li>
+            <li>작가와의 만남</li>
             <li>책을 매개로 한 프로젝트 학습</li>
             <li>자기주도 탐구 시간</li>
           </ul>
@@ -2472,24 +2539,28 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
     library: {
       no:'01', sub:'본교 · 아시아출판문화정보센터', name:'지혜의 숲 (본교)', kicker:'지혜의 숲 안에 자리한 학교',
       body:'지혜의숲학교는 아시아출판문화정보센터(지혜의 숲) 안에 있습니다. 50만 권의 기증 도서가 모인 지혜의 숲과 강의실·과학실·미술실·음악실·강당·식당·북카페가 한 곳에 어우러져, 아이들은 매일 살아 있는 인문 도서관을 교실처럼 누립니다.',
-      learn:['주제별 인문 독서토론','글쓰기 · 서평 워크숍','책을 매개로 한 프로젝트 학습','자기주도 탐구 시간'],
+      photo:'images/wide-2.jpg', alt:'지혜의 숲 서가에서 독서하는 지혜의숲학교 학생들',
+      learn:['인문 독서','토론 · 글쓰기 · 서평 워크숍','작가와의 만남','책을 매개로 한 프로젝트 학습','자기주도 탐구 시간'],
       foot:''
     },
     museum: {
       no:'02', sub:'출판도시 · 아시아 인문·예술의 중심', name:'출판도시의 건축과 예술', kicker:'아름다운 건축과 예술이 교실이 됩니다',
       body:'아시아의 인문·예술·정보 중심지인 파주출판도시는 세계적인 건축가들이 설계한 아름다운 건축물과 미술관, 출판사가 모여 있는 곳입니다. 아이들은 도시 전체를 걸으며 건축과 전시, 공연, 도슨트 체험을 일상으로 만납니다.',
+      photo:'images/campus-2.jpg', alt:'파주출판도시 생태 데크와 주변 건축물',
       learn:['도슨트 진로체험','전시 연계 미술 수업','유명 건축물 · 공간 감상','큐레이터·작가 직업 탐구'],
       foot:'출판도시의 세계적 건축과 예술이 정규 수업과 자연스럽게 이어집니다.'
     },
     center: {
       no:'03', sub:'강의동 · 수업 공간', name:'피노키오 강의동', kicker:'배움의 리듬이 흐르는 곳',
       body:'담쟁이덩굴과 나무가 어우러진 피노키오 강의동에서 정규 교과 수업과 토론, 프로젝트 활동이 이뤄집니다. 소명 있는 교사들과 함께 아이들의 하루가 채워지는 공간입니다.',
+      photo:'images/campus-1.jpg', alt:'지혜의숲학교 피노키오 강의동 외관',
       learn:['정규 교과 수업','소그룹 토론 · 발표','예배 · 성품교육','자기주도 학습'],
       foot:'출판도시의 고요한 거리와 이어진 강의동입니다.'
     },
     studio: {
       no:'04', sub:'미술실 · 음악실 · 북카페', name:'교내 창작공간', kicker:'만들고 들려주는 곳',
       body:'창작미술과 악기 연주, 전시와 공연이 일상이 되는 공간입니다. 피아노·첼로·바이올린·가야금과 오케스트라, ESG 작품전시와 크리스마스 콘서트가 이곳에서 시작됩니다.',
+      photo:'images/orchestra-1.jpg', alt:'첼로·바이올린·기타·드럼이 어우러진 앙상블 합주',
       learn:['창작미술 · 전시','악기 연주 · 합주','공연 기획과 무대','북카페 독서 모임'],
       foot:'자기표현의 기회가 교실 안에서 매일 열립니다.'
     }
@@ -2505,6 +2576,9 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
   var elBody = document.getElementById('sdBody');
   var elList = document.getElementById('sdList');
   var elFoot = document.getElementById('sdFoot');
+  var elPhoto = document.getElementById('sdPhoto');
+  var elImg = document.getElementById('sdImg');
+  var curSpot = 'library';
   var fadeTimer = null;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -2517,6 +2591,13 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
     elKicker.textContent = s.kicker;
     elBody.textContent = s.body;
     elFoot.textContent = s.foot;
+    if(elImg && s.photo){
+      elImg.setAttribute('src', s.photo);
+      elImg.setAttribute('alt', s.alt || '');
+    }
+    if(elPhoto && s.name){
+      elPhoto.setAttribute('aria-label', s.name + ' 사진 크게 보기');
+    }
     var html = '';
     for(var i = 0; i < s.learn.length; i++){
       html += '<li>' + s.learn[i] + '</li>';
@@ -2526,6 +2607,7 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
 
   function selectSpot(key, focusDetail){
     if(!SPOTS[key]) return;
+    curSpot = key;
     tabs.forEach(function(t){
       t.setAttribute('aria-selected', t.getAttribute('data-spot') === key ? 'true' : 'false');
     });
@@ -2572,6 +2654,90 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
       selectSpot(a.getAttribute('data-spot'));
     });
   });
+
+  /* ---------- 스팟 사진 크게 보기 (라이트박스 연결) ---------- */
+  if(elPhoto && elImg){
+    var fromSpot = false;
+    function openSpotLb(){
+      var lb = document.getElementById('lb');
+      if(!lb) return;
+      var s = SPOTS[curSpot];
+      var lbImg = document.getElementById('lbImg');
+      var lbT = document.getElementById('lbT');
+      var lbNo = document.getElementById('lbNo');
+      if(!lbImg || !lbT || !lbNo) return;
+      lbImg.setAttribute('src', elImg.getAttribute('src'));
+      lbImg.setAttribute('alt', elImg.getAttribute('alt') || '');
+      lbT.textContent = (s ? s.name + ' — ' : '') + (elImg.getAttribute('alt') || '');
+      lbNo.textContent = s ? (s.no + ' · Campus') : 'Campus';
+      fromSpot = true;
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(function(){ lb.classList.add('open'); });
+    }
+    elPhoto.addEventListener('click', openSpotLb);
+    elPhoto.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openSpotLb(); }
+    });
+    function spotLbBack(){
+      if(!fromSpot) return;
+      fromSpot = false;
+      if(detail && detail.scrollIntoView){
+        setTimeout(function(){ detail.scrollIntoView({ block: 'nearest' }); }, 300);
+      }
+    }
+    var lbXEl = document.getElementById('lbX');
+    var lbBox = document.getElementById('lb');
+    if(lbXEl) lbXEl.addEventListener('click', spotLbBack);
+    if(lbBox) lbBox.addEventListener('click', spotLbBack);
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') spotLbBack(); });
+  }
+
+  /* ---------- 히어로 와이드 슬라이드 배너 ---------- */
+  (function(){
+    var band = document.getElementById('heroBand');
+    if(!band) return;
+    var slides = Array.prototype.slice.call(band.querySelectorAll('.hb-slide'));
+    var dots = Array.prototype.slice.call(band.querySelectorAll('.hb-dot'));
+    var cap = document.getElementById('hbCap');
+    var capT = document.getElementById('hbT');
+    var capLat = document.getElementById('hbLat');
+    var prevBtn = band.querySelector('.hb-prev');
+    var nextBtn = band.querySelector('.hb-next');
+    var CAPS = [
+      { t: '한옥 마루에서 웃는 학생들', lat: 'Wisdom Global School Archive' },
+      { t: '파주출판도시에서 웃는 초등 친구들', lat: 'WGS Elementary · @wgs2017' },
+      { t: '50만 권의 서가에서 책 읽는 학생들', lat: "The Shelves of Jihye's Forest" }
+    ];
+    var idx = 0, timer = null, hover = false;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(n){
+      idx = ((n % slides.length) + slides.length) % slides.length;
+      slides.forEach(function(s, k){ s.classList.toggle('is-on', k === idx); });
+      dots.forEach(function(d, k){ d.setAttribute('aria-current', k === idx ? 'true' : 'false'); });
+      if(cap && capT && capLat){
+        cap.classList.add('is-swap');
+        setTimeout(function(){
+          capT.textContent = CAPS[idx].t;
+          capLat.textContent = CAPS[idx].lat;
+          cap.classList.remove('is-swap');
+        }, 300);
+      }
+    }
+    function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+    function arm(){
+      if(reduce) return;
+      stop();
+      timer = setInterval(function(){ if(!hover && !document.hidden) go(idx + 1); }, 5000);
+    }
+    dots.forEach(function(d, k){ d.addEventListener('click', function(){ go(k); arm(); }); });
+    if(prevBtn) prevBtn.addEventListener('click', function(){ go(idx - 1); arm(); });
+    if(nextBtn) nextBtn.addEventListener('click', function(){ go(idx + 1); arm(); });
+    band.addEventListener('mouseenter', function(){ hover = true; });
+    band.addEventListener('mouseleave', function(){ hover = false; });
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else arm(); });
+    arm();
+  })();
 
   /* ---------- program tabs ---------- */
   var ptabs = Array.prototype.slice.call(document.querySelectorAll('.prog-tab'));
