@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wgs.kr/sitemap.xml
