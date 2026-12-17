@@ -7,6 +7,9 @@
 <meta name="description" content="파주출판도시 전체가 우리 아이들의 캠퍼스. 지혜의 숲 50만 권의 서가에서 미메시스아트뮤지엄, 출판사의 거리와 생태의 길까지 — 경기도교육청 등록 대안교육기관 지혜의숲학교.">
 <meta name="theme-color" content="#142C25">
 <link rel="canonical" href="https://wgs.kr/">
+<link rel="alternate" hreflang="ko" href="https://wgs.kr/">
+<link rel="alternate" hreflang="en" href="https://wgs.kr/en/">
+<link rel="alternate" hreflang="x-default" href="https://wgs.kr/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
@@ -953,6 +956,28 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
 /* ---------- 현재 페이지 표시 (모바일 메뉴) ---------- */
 .mnav .m-link[aria-current="true"]{color:var(--bronze-2)}
 .mnav .m-link[aria-current="true"] span{color:var(--bronze);opacity:1}
+
+.life-card .meta-src{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:2px;
+  font-size:.74rem;color:var(--bronze);border-bottom:1px solid rgba(168,122,71,.42);padding-bottom:2px;
+  transition:color .22s,border-color .22s}
+.life-card .meta-src svg{width:12px;height:12px;flex:none;transition:transform .25s}
+.life-card .meta-src:hover{color:var(--ink);border-color:var(--ink)}
+.life-card .meta-src:hover svg{transform:translate(1px,-1px)}
+
+/* ============ language switch (KR | EN) ============ */
+.lang-switch{display:inline-flex;align-items:center;gap:7px;font-family:"Bodoni Moda","Times New Roman",serif;
+  font-size:.74rem;letter-spacing:.1em;line-height:1}
+.lang-switch a{position:relative;color:var(--ink-3);padding:5px 3px;transition:color .22s}
+.lang-switch a:hover{color:var(--bronze)}
+.lang-switch a[aria-current="true"]{color:var(--bronze);font-weight:600}
+.lang-switch a[aria-current="true"]::after{content:"";position:absolute;left:3px;right:3px;bottom:1px;height:1px;background:currentColor;opacity:.55}
+.lang-switch .sep{color:var(--line-2);font-size:.78rem}
+.m-lang{display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:14px 0 2px;
+  font-family:"Bodoni Moda","Times New Roman",serif;font-size:.8rem;letter-spacing:.1em}
+.m-lang a{color:var(--ink-3);padding:3px 2px}
+.m-lang a[aria-current="true"]{color:var(--bronze);font-weight:600}
+.m-lang .sep{color:var(--line-2)}
+@media (max-width:1130px){.lang-switch{font-size:.7rem;gap:5px}}
 </style>
 </head>
 <body>
@@ -975,6 +1000,9 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
       <a class="nav-link" href="#academics" data-view-link="academics">교육과정</a>
       <a class="nav-link" href="#life" data-view-link="life">학교생활</a>
       <a class="nav-link" href="#admissions" data-view-link="admissions">입학 안내</a>
+      <div class="lang-switch" role="group" aria-label="언어 선택">
+        <a href="./" hreflang="ko" aria-current="true">KR</a><span class="sep" aria-hidden="true">|</span><a href="en/" hreflang="en" lang="en">EN</a>
+      </div>
       <a class="head-cta" href="tel:0319551995" aria-label="입학 상담 전화 031-955-1995">
         입학상담 <b>031·955·1995</b>
       </a>
@@ -985,6 +1013,9 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
   </div>
   <div class="mnav" id="mnav">
     <div class="wrap">
+      <div class="m-lang" role="group" aria-label="언어 선택">
+        <a href="./" hreflang="ko" aria-current="true">KR</a><span class="sep" aria-hidden="true">|</span><a href="en/" hreflang="en" lang="en">EN</a>
+      </div>
       <a class="m-link" href="#home" data-view-link="home">홈 <span>Home</span></a>
       <a class="m-link" href="#about" data-view-link="about">학교 소개 <span>01</span></a>
       <a class="m-link" href="#academics" data-view-link="academics">교육과정 <span>03</span></a>
@@ -1162,7 +1193,7 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
           <div class="pv-body">
             <span class="pv-lat">School Life</span>
             <h3>학교생활</h3>
-            <p>사계절 행사와 크리스마스 콘서트, 생명우주캠프까지 — 행사별로 모은 66장의 학교생활 기록을 만나 보세요.</p>
+            <p>사계절 행사와 크리스마스 콘서트, 생명우주캠프까지 — 행사별로 모은 68장의 학교생활 기록을 만나 보세요.</p>
             <span class="pv-more">자세히 보기
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
@@ -1722,11 +1753,11 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
         <div>
           <span class="phead-idx">School Life</span>
           <h1>학교생활</h1>
-          <p class="phead-lead">교실을 넘어 도시와 세계로 이어지는 하루. 사계절의 행사와 동아리, 글로벌 캠프와 인문학 투어, 그리고 행사별로 모은 66장의 학교생활 기록을 만나 보세요.</p>
+          <p class="phead-lead">교실을 넘어 도시와 세계로 이어지는 하루. 사계절의 행사와 동아리, 글로벌 캠프와 인문학 투어, 그리고 행사별로 모은 68장의 학교생활 기록을 만나 보세요.</p>
         </div>
         <nav class="phead-nav" aria-label="이 페이지의 목차">
           <a href="#life-main"><span>학교생활</span><span class="n">04</span></a>
-          <a href="#gallery"><span>갤러리</span><span class="n">66</span></a>
+          <a href="#gallery"><span>갤러리</span><span class="n">68</span></a>
         </nav>
       </div>
     </div>
@@ -1791,6 +1822,9 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
           <h3>나눔과 책임을 배우는<br>공동체의 시간</h3>
           <p>예배와 채플, 성품교육, 봉사동아리 ‘보물섬’의 활동이 일상에 자리합니다. ESG 작품전시와 크리스마스 콘서트처럼, 배운 것을 나누고 표현하는 자리가 한 해를 이룹니다. 사마리안퍼스 오퍼레이션 크리스마스 차일드(Operation Christmas Child, OCC)의 고양·파주·일산 공식 드롭센터로서, 해마다 크리스마스 선물상자를 모아 전 세계 어린이에게 보내는 나눔에 함께합니다.</p>
           <div class="meta"><span>예배 · 채플</span><span>봉사</span><span>ESG 실천</span><span>사마리안퍼스 OCC</span></div>
+          <a class="meta-src" href="https://www.instagram.com/p/DgChOtsHd0v/" target="_blank" rel="noopener">인스타그램에서 OCC 2026 보기
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 11 11 5M11 5H6M11 5v5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </article>
       </div>
 
@@ -1830,14 +1864,14 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
       <div class="gal-wrap reveal" id="gallery">
         <div class="scenes-head">
           <h3>학교생활 갤러리</h3>
-          <span id="galCount">School Gallery · 66 Moments</span>
+          <span id="galCount">School Gallery · 68 Moments</span>
         </div>
         <div class="gal-filter" role="group" aria-label="행사별로 사진 모아 보기">
-          <button type="button" class="gal-tab" data-gal="all" aria-pressed="true">전체 <span class="c">66</span></button>
+          <button type="button" class="gal-tab" data-gal="all" aria-pressed="true">전체 <span class="c">68</span></button>
           <button type="button" class="gal-tab" data-gal="xmas" aria-pressed="false">크리스마스 콘서트 <span class="c">11</span></button>
           <button type="button" class="gal-tab" data-gal="bio" aria-pressed="false">생물다양성의 날 <span class="c">3</span></button>
           <button type="button" class="gal-tab" data-gal="camp" aria-pressed="false">생명우주캠프 · 과학 <span class="c">7</span></button>
-          <button type="button" class="gal-tab" data-gal="culture" aria-pressed="false">문화예술 · 학교생활 <span class="c">45</span></button>
+          <button type="button" class="gal-tab" data-gal="culture" aria-pressed="false">문화예술 · 학교생활 <span class="c">47</span></button>
         </div>
         <p class="gal-note" id="galNote" aria-live="polite">행사마다 따로 묶어 둔 학교생활의 순간들</p>
         <div class="gal-grid" id="galGrid">
@@ -1907,6 +1941,8 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
           <figure class="gal-item" data-gal="camp"><div class="gal-thumb"><img src="images/camp-4.jpg" alt="전지와 전선으로 회로를 만드는 모둠 활동" loading="lazy"></div><figcaption>생명우주캠프 · 회로 만들기</figcaption></figure>
           <figure class="gal-item" data-gal="culture"><div class="gal-thumb"><img src="images/worship-1.jpg" alt="강당에 모여 예배드리는 학생들" loading="lazy"></div><figcaption>채플 예배</figcaption></figure>
           <figure class="gal-item" data-gal="culture"><div class="gal-thumb"><img src="images/worship-2.jpg" alt="무대에서 찬양을 인도하는 학생과 교사" loading="lazy"></div><figcaption>예배 찬양</figcaption></figure>
+          <figure class="gal-item" data-gal="culture"><div class="gal-thumb"><img src="images/occ-shoeboxes-2026.jpg" alt="선물상자를 들어 보이는 지혜의숲학교 세컨더리 학생들" loading="lazy"></div><figcaption><b class="gal-y">2026</b>사마리안퍼스 OCC 선물상자</figcaption></figure>
+          <figure class="gal-item" data-gal="culture"><div class="gal-thumb"><img src="images/occ-samaritans-purse-2026.jpg" alt="사마리안퍼스 OCC 드롭센터 부스와 선물상자" loading="lazy"></div><figcaption><b class="gal-y">2026</b>OCC 드롭센터 봉사</figcaption></figure>
         </div>
       </div>
     </div>
@@ -2219,7 +2255,7 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
   </section>
 
   <!-- ================= VISIT ================= -->
-  <section class="sec" id="visit">
+  <section class="sec visit" id="visit">
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-label">
