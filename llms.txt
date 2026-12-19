@@ -1,15 +1,15 @@
 # 지혜의숲학교 (Wisdom Global School)
 
-> 아름다운 파주출판도시에 위치한 경기도교육청 등록 기독교 대안학교입니다. 성경의 기초 위에 인문과 예술, 깊이 있는 배움이 어우러져 학생들이 전인격적인 글로벌 리더로 성장해 오고 있습니다.
+> 경기도교육청 등록 대안교육기관 지혜의숲학교(Wisdom Global School). 아름다운 파주출판도시에 위치한 기독교 대안학교로, 성경의 기초 위에 인문과 예술, 깊이 있는 배움이 어우러져 학생들이 전인격적으로 성숙한 글로벌 리더로 성장해 오고 있습니다.
 
 ## 핵심 정보
 
 - 정식 명칭: 지혜의숲학교 (영문: Wisdom Global School)
 - 학교 유형: 기독교 대안학교 · 경기도교육청 등록 대안교육기관 (제78호)
 - 과정: 초등 과정 1~6학년 · 중등 과정 1~3학년
-- 위치: 경기 파주시 회동길 145 (문발동), 파주출판도시 지혜의 숲
-- 전화: 031-955-1995 · 이메일: admissions@wgs.kr
-- 웹사이트: https://wgs.kr/ · https://wgs.kr/en/
+- 위치: 경기도 파주시 회동길 145 (문발동), 파주출판도시 지혜의 숲
+- 전화: 031-955-1995 · 입학 이메일: admissions@wgs.kr
+- 웹사이트: https://wgs.kr/
 - 모집: 2027학년도 초등·중등 신·편입생
 
 ## 학교 소개
@@ -29,25 +29,33 @@
 
 - 절차: 입학상담 → 정식 원서·서류전형 → 입학테스트·면접전형 → 합격 발표·입학 등록
 - 2027학년도 초등·중등 신·편입생을 모집합니다.
-- 문의: 전화 031-955-1995 · 이메일 admissions@wgs.kr · 온라인 신청 https://wgs.kr/application/
+- 문의: 전화 031-955-1995 · 이메일 admissions@wgs.kr · 온라인 상담·지원 신청 https://wgs.kr/admissions/#apply
 
 ## 주요 페이지
 
 - [지혜의숲학교 홈페이지](https://wgs.kr/)
+- [학교 소개 · 캠퍼스](https://wgs.kr/about/)
+- [교육과정](https://wgs.kr/academics/)
+- [학교생활 · 학사 일정 · 갤러리](https://wgs.kr/school-life/)
+- [입학 안내 · 상담 신청](https://wgs.kr/admissions/)
+- [문의 · 오시는 길](https://wgs.kr/contact/)
 - [Wisdom Global School — English Homepage](https://wgs.kr/en/)
-- [2027학년도 정식 입학지원서](https://wgs.kr/application/)
-- [2027 Formal Application (English)](https://wgs.kr/en/application/)
+- [About & Campus (English)](https://wgs.kr/en/about/)
+- [Academics (English)](https://wgs.kr/en/academics/)
+- [School Life (English)](https://wgs.kr/en/school-life/)
+- [Admissions (English)](https://wgs.kr/en/admissions/)
+- [Contact Us (English)](https://wgs.kr/en/contact/)
 - [Sitemap](https://wgs.kr/sitemap.xml)
 
 ---
 
 ## Wisdom Global School — English Summary
 
-> A Christian alternative school registered with the Gyeonggi Provincial Office of Education in beautiful Paju Book City. Built on Scripture, Wisdom Global School joins the humanities, the arts, and deep learning so students grow in whole-person maturity as global leaders.
+> Wisdom Global School, an alternative educational institution registered with the Gyeonggi-do Office of Education, is located in beautiful Paju Book City. Built on Scripture, Wisdom Global School joins the humanities, the arts, and deep learning so students grow in whole-person maturity as global leaders.
 
-- Type: Christian alternative school, registered with the Gyeonggi Provincial Office of Education (No. 78)
+- Type: Christian alternative school, registered alternative educational institution with the Gyeonggi-do Office of Education (No. 78)
 - Programmes: Elementary (Grades 1–6) · Secondary (Grades 7–9) · Secondary Art School (Music, Musical, Integrated Arts, Fine Arts, Books)
-- Location: 145 Hoedong-gil, Paju-si, Gyeonggi-do 10881, Korea — Forest of Wisdom, Paju Book City
-- Phone: +82 31 955 1995 · Email: admissions@wgs.kr
+- Location: 145 Hoedong-gil, Paju-si, Gyeonggi-do, South Korea — Forest of Wisdom, Paju Book City
+- Phone: +82-31-955-1995 · Admissions email: admissions@wgs.kr
 - Website: https://wgs.kr/en/ · https://wgs.kr/
-- Admissions: 2027 academic year, new and transfer students — https://wgs.kr/en/application/
+- Admissions: 2027 academic year, new and transfer students — https://wgs.kr/en/admissions/#apply

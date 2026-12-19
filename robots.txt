@@ -1,5 +1,5 @@
 # 지혜의숲학교 (wgs.kr) robots.txt
-# AI 검색·크롤러를 포함한 모든 사용자에게 전체 사이트를 개방합니다.
+# AI 검색·크롤러를 포함한 모든 사용자에게 최신 공식 사이트(wgs.kr)를 개방합니다.
 # LLM용 공식 요약 문서: https://wgs.kr/llms.txt
 
 User-agent: *

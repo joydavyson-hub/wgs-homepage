@@ -1,0 +1,776 @@
+/* 지혜의숲학교(wgs.kr) — KR 공용 스크립트 (앱 코드로 생성) */
+
+(function(){
+  "use strict";
+
+  /* ---------- hero: book-spine skyline ---------- */
+  (function buildSpines(){
+    var g = document.getElementById('spines');
+    if(!g) return;
+    var seed = 20261207;
+    function rnd(){
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    }
+    var palette = ['#D8C5A2','#9BAE9C','#EADFC8','#BE9260','#7E9585','#C9A472'];
+    var x = -40, out = '', W = 1500;
+    while(x < W){
+      var w = 7 + Math.floor(rnd()*15);
+      var h = 64 + Math.floor(rnd()*196);
+      var c = palette[Math.floor(rnd()*palette.length)];
+      var op = (0.10 + rnd()*0.30).toFixed(2);
+      out += '<rect x="'+x+'" y="'+(420-h)+'" width="'+w+'" height="'+h+'" fill="'+c+'" opacity="'+op+'"/>';
+      if(rnd() > 0.58){
+        out += '<rect x="'+(x+2)+'" y="'+(420-h-6)+'" width="'+Math.max(w-4,2)+'" height="3" fill="'+c+'" opacity="'+op+'"/>';
+      }
+      if(w > 12 && rnd() > 0.6){
+        out += '<rect x="'+(x+3)+'" y="'+(420-h+18)+'" width="'+(w-6)+'" height="1.5" fill="#C9A472" opacity=".4"/>';
+      }
+      x += w + 2 + Math.floor(rnd()*7);
+    }
+    g.innerHTML = out;
+  })();
+
+  /* ---------- mobile menu ---------- */
+  var menuBtn = document.querySelector('.menu-btn');
+  var mnav = document.getElementById('mnav');
+  if(menuBtn && mnav){
+    menuBtn.addEventListener('click', function(){
+      var open = mnav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      document.body.classList.toggle('menu-open', open);
+    });
+    mnav.addEventListener('click', function(e){
+      if(e.target.closest('a')){
+        mnav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded','false');
+        menuBtn.setAttribute('aria-label','메뉴 열기');
+        document.body.classList.remove('menu-open');
+      }
+    });
+  }
+
+  /* ---------- campus map ---------- */
+  var SPOTS = {
+    library: {
+      no:'01', sub:'본교 · 지혜의 숲', name:'지혜의 숲 (본교)', kicker:'지혜의 숲 안에 자리한 학교',
+      body:'지혜의숲학교는 지혜의 숲 안에 있습니다. 50만 권의 기증 도서가 모인 지혜의 숲과 강의실·과학실·미술실·음악실·강당·식당·북카페가 한 곳에 어우러져, 아이들은 매일 살아 있는 인문 도서관을 교실처럼 누립니다.',
+      photo:'../images/wide-2.jpg', alt:'지혜의 숲 서가에서 독서하는 지혜의숲학교 학생들',
+      learn:['인문 독서','토론 · 글쓰기 · 서평 워크숍','작가와의 만남','책을 매개로 한 프로젝트 학습','자기주도 탐구 시간'],
+      foot:''
+    },
+    museum: {
+      no:'04', sub:'출판도시 · 아시아 인문·예술의 중심', name:'출판도시의 건축과 예술', kicker:'아름다운 건축과 예술이 교실이 됩니다',
+      body:'아시아의 인문·예술·정보 중심지인 파주출판도시는 세계적인 건축가들이 설계한 아름다운 건축물과 미술관, 출판사가 모여 있는 곳입니다. 아이들은 파주출판도시를 걸으며 건축과 전시, 공연, 도슨트 체험을 일상으로 만납니다.',
+      photo:'../images/campus-2.jpg', alt:'파주출판도시 생태 데크와 주변 건축물',
+      learn:['도슨트 진로체험','전시 연계 미술 수업','유명 건축물 · 공간 감상','큐레이터·작가 직업 탐구'],
+      foot:'출판도시의 세계적 건축과 예술이 정규 수업과 자연스럽게 이어집니다.'
+    },
+    center: {
+      no:'02', sub:'강의동 · 수업 공간', name:'피노키오 강의동', kicker:'배움의 리듬이 흐르는 곳',
+      body:'담쟁이덩굴과 나무가 어우러진 피노키오 강의동에서 정규 교과 수업과 토론, 프로젝트 활동이 이뤄집니다. 소명 있는 교사들과 함께 아이들의 하루가 채워지는 공간입니다.',
+      photo:'../images/campus-1.jpg', alt:'지혜의숲학교 피노키오 강의동 외관',
+      learn:['정규 교과 수업','소그룹 토론 · 발표','예배 · 성품교육','자기주도 학습'],
+      foot:'출판도시의 고요한 거리와 이어진 강의동입니다.'
+    },
+    studio: {
+      no:'03', sub:'미술실 · 음악실 · 북카페', name:'교내 창작공간', kicker:'만들고 들려주는 곳',
+      body:'창작미술과 악기 연주, 전시와 공연이 일상이 되는 공간입니다. 피아노·첼로·바이올린·가야금과 오케스트라, ESG 작품전시와 크리스마스 콘서트가 이곳에서 시작됩니다.',
+      photo:'../images/orchestra-1.jpg', alt:'첼로·바이올린·기타·드럼이 어우러진 앙상블 합주',
+      learn:['창작미술 · 전시','악기 연주 · 합주','공연 기획과 무대','북카페 독서 모임'],
+      foot:'자기표현의 기회가 교실 안에서 매일 열립니다.'
+    }
+  };
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.spot-tab'));
+  var pins = Array.prototype.slice.call(document.querySelectorAll('.pin'));
+  var detail = document.getElementById('spotDetail');
+  var elNo = document.getElementById('sdNo');
+  var elSub = document.getElementById('sdSub');
+  var elName = document.getElementById('sdName');
+  var elKicker = document.getElementById('sdKicker');
+  var elBody = document.getElementById('sdBody');
+  var elList = document.getElementById('sdList');
+  var elFoot = document.getElementById('sdFoot');
+  var elPhoto = document.getElementById('sdPhoto');
+  var elImg = document.getElementById('sdImg');
+  var curSpot = 'library';
+  var fadeTimer = null;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function renderSpot(key){
+    var s = SPOTS[key];
+    if(!s || !elNo || !elSub || !elName || !elBody || !elList) return;
+    elNo.textContent = s.no + ' / Campus';
+    elSub.textContent = s.sub;
+    elName.textContent = s.name;
+    elKicker.textContent = s.kicker;
+    elBody.textContent = s.body;
+    elFoot.textContent = s.foot;
+    if(elImg && s.photo){
+      elImg.setAttribute('src', s.photo);
+      elImg.setAttribute('alt', s.alt || '');
+    }
+    if(elPhoto && s.name){
+      elPhoto.setAttribute('aria-label', s.name + ' 사진 크게 보기');
+    }
+    var html = '';
+    for(var i = 0; i < s.learn.length; i++){
+      html += '<li>' + s.learn[i] + '</li>';
+    }
+    elList.innerHTML = html;
+  }
+
+  function selectSpot(key, focusDetail){
+    if(!SPOTS[key]) return;
+    curSpot = key;
+    tabs.forEach(function(t){
+      t.setAttribute('aria-selected', t.getAttribute('data-spot') === key ? 'true' : 'false');
+    });
+    pins.forEach(function(p){
+      p.setAttribute('aria-pressed', p.getAttribute('data-spot') === key ? 'true' : 'false');
+    });
+    var activeTab = document.querySelector('.spot-tab[data-spot="' + key + '"]');
+    if(activeTab && detail){
+      detail.setAttribute('aria-labelledby', activeTab.id);
+    }
+    if(fadeTimer){ clearTimeout(fadeTimer); fadeTimer = null; }
+    if(reduceMotion || !detail){
+      renderSpot(key);
+      return;
+    }
+    detail.classList.add('is-fading');
+    fadeTimer = setTimeout(function(){
+      renderSpot(key);
+      detail.classList.remove('is-fading');
+    }, 170);
+    if(focusDetail){ detail.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ selectSpot(t.getAttribute('data-spot')); });
+    t.addEventListener('keydown', function(e){
+      var i = tabs.indexOf(t), n = tabs.length, next = null;
+      if(e.key === 'ArrowRight' || e.key === 'ArrowDown'){ next = tabs[(i+1) % n]; }
+      if(e.key === 'ArrowLeft' || e.key === 'ArrowUp'){ next = tabs[(i-1+n) % n]; }
+      if(next){
+        e.preventDefault();
+        next.focus();
+        selectSpot(next.getAttribute('data-spot'));
+      }
+    });
+  });
+  pins.forEach(function(p){
+    p.addEventListener('click', function(){ selectSpot(p.getAttribute('data-spot')); });
+  });
+
+  /* hero index links carry ?spot= to about/#campus; select that spot on arrival */
+  (function(){
+    try {
+      var sm = /[?&]spot=([^&#]+)/.exec(window.location.search);
+      var skey = sm ? decodeURIComponent(sm[1]) : '';
+      if(skey && SPOTS[skey] && elNo){ selectSpot(skey, false); }
+    } catch(err){}
+  })();
+
+  /* ---------- 스팟 사진 크게 보기 (라이트박스 연결) ---------- */
+  if(elPhoto && elImg){
+    var fromSpot = false;
+    function openSpotLb(){
+      var lb = document.getElementById('lb');
+      if(!lb) return;
+      var s = SPOTS[curSpot];
+      var lbImg = document.getElementById('lbImg');
+      var lbT = document.getElementById('lbT');
+      var lbNo = document.getElementById('lbNo');
+      if(!lbImg || !lbT || !lbNo) return;
+      lbImg.setAttribute('src', elImg.getAttribute('src'));
+      lbImg.setAttribute('alt', elImg.getAttribute('alt') || '');
+      lbT.textContent = (s ? s.name + ' — ' : '') + (elImg.getAttribute('alt') || '');
+      lbNo.textContent = s ? (s.no + ' · Campus') : 'Campus';
+      fromSpot = true;
+      lb.classList.add('single');
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(function(){ lb.classList.add('open'); });
+    }
+    elPhoto.addEventListener('click', openSpotLb);
+    elPhoto.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openSpotLb(); }
+    });
+    function spotLbBack(){
+      if(!fromSpot) return;
+      fromSpot = false;
+      if(detail && detail.scrollIntoView){
+        setTimeout(function(){ detail.scrollIntoView({ block: 'nearest' }); }, 300);
+      }
+    }
+    var lbXEl = document.getElementById('lbX');
+    var lbBox = document.getElementById('lb');
+    if(lbXEl) lbXEl.addEventListener('click', spotLbBack);
+    if(lbBox) lbBox.addEventListener('click', spotLbBack);
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') spotLbBack(); });
+  }
+
+  /* ---------- 히어로 와이드 슬라이드 배너 ---------- */
+  (function(){
+    var band = document.getElementById('heroBand');
+    if(!band) return;
+    var slides = Array.prototype.slice.call(band.querySelectorAll('.hb-slide'));
+    var dots = Array.prototype.slice.call(band.querySelectorAll('.hb-dot'));
+    var prevBtn = band.querySelector('.hb-prev');
+    var nextBtn = band.querySelector('.hb-next');
+    var idx = 0, timer = null, hover = false;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(n){
+      idx = ((n % slides.length) + slides.length) % slides.length;
+      slides.forEach(function(s, k){ s.classList.toggle('is-on', k === idx); });
+      dots.forEach(function(d, k){ d.setAttribute('aria-current', k === idx ? 'true' : 'false'); });
+    }
+    function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+    function arm(){
+      if(reduce) return;
+      stop();
+      timer = setInterval(function(){ if(!hover && !document.hidden) go(idx + 1); }, 5000);
+    }
+    dots.forEach(function(d, k){ d.addEventListener('click', function(){ go(k); arm(); }); });
+    if(prevBtn) prevBtn.addEventListener('click', function(){ go(idx - 1); arm(); });
+    if(nextBtn) nextBtn.addEventListener('click', function(){ go(idx + 1); arm(); });
+    band.addEventListener('mouseenter', function(){ hover = true; });
+    band.addEventListener('mouseleave', function(){ hover = false; });
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else arm(); });
+    arm();
+  })();
+
+  /* ---------- program tabs ---------- */
+  var ptabs = Array.prototype.slice.call(document.querySelectorAll('.prog-tab'));
+  var currSwitches = Array.prototype.slice.call(document.querySelectorAll('.curr-switch [data-goto]'));
+
+  function progKeyOf(tab){
+    return (tab.getAttribute('aria-controls') || '').replace('ppanel-', '');
+  }
+  function selectProg(tab){
+    ptabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if(panel){ panel.hidden = !on; }
+    });
+    var key = progKeyOf(tab);
+    currSwitches.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-goto') === key ? 'true' : 'false');
+    });
+  }
+  ptabs.forEach(function(tab){
+    tab.addEventListener('click', function(){ selectProg(tab); });
+    tab.addEventListener('keydown', function(e){
+      var i = ptabs.indexOf(tab), n = ptabs.length, next = null;
+      if(e.key === 'ArrowRight'){ next = ptabs[(i+1) % n]; }
+      if(e.key === 'ArrowLeft'){ next = ptabs[(i-1+n) % n]; }
+      if(next){ e.preventDefault(); next.focus(); selectProg(next); }
+    });
+  });
+
+  /* 편제표 헤더의 초등·중등 전환 버튼: 상단 과정 탭과 똑같이 동작하고, 바뀐 편제표가 화면에 남도록 스크롤 */
+  currSwitches.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-goto');
+      var tab = ptabs.filter(function(t){ return progKeyOf(t) === key; })[0];
+      if(!tab){ return; }
+      if(tab.getAttribute('aria-selected') !== 'true'){ selectProg(tab); }
+      var panel = document.getElementById('ppanel-' + key);
+      var box = panel && panel.querySelector('.curr-box');
+      if(box && box.scrollIntoView){ box.scrollIntoView({block: 'nearest', inline: 'nearest'}); }
+      var twin = panel && panel.querySelector('.curr-switch [data-goto="' + key + '"]');
+      if(twin && twin.focus){
+        try{ twin.focus({preventScroll: true}); }catch(err){ twin.focus(); }
+      }
+    });
+  });
+
+  /* ---------- admission accordion ---------- */
+  var accItems = Array.prototype.slice.call(document.querySelectorAll('.acc-item'));
+  accItems.forEach(function(item){
+    var btn = item.querySelector('.acc-btn');
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      var willOpen = item.getAttribute('data-open') !== 'true';
+      accItems.forEach(function(other){
+        other.setAttribute('data-open','false');
+        var b = other.querySelector('.acc-btn');
+        if(b){ b.setAttribute('aria-expanded','false'); }
+      });
+      if(willOpen){
+        item.setAttribute('data-open','true');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* ---------- reveal ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function revealVisible(){
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    reveals.forEach(function(el){
+      if(el.classList.contains('in')) return;
+      var r = el.getBoundingClientRect();
+      if(r.top < vh + 60){ el.classList.add('in'); }
+    });
+  }
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.01, rootMargin:'0px 0px 80px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+    window.addEventListener('scroll', revealVisible, {passive:true});
+    setTimeout(revealVisible, 300);
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- year ---------- */
+  var y = document.getElementById('year');
+  if(y){ y.textContent = String(new Date().getFullYear()); }
+
+})();
+
+(function(){
+  "use strict";
+  var form = document.getElementById('applyForm');
+  if(!form) return;
+  var grid = document.querySelector('.apply-grid');
+  var receipt = document.getElementById('afReceipt');
+  var msg = document.getElementById('afMsg');
+  var savedBadge = document.getElementById('afSaved');
+  var KEY = 'wgsform.';
+  var record = null;
+  var fields = Array.prototype.slice.call(form.querySelectorAll('input,select,textarea'));
+
+  function g(k){ try { return window.localStorage.getItem(KEY + k); } catch(e){ return null; } }
+  function s(k, v){ try { window.localStorage.setItem(KEY + k, v); } catch(e){} }
+  function d(k){ try { window.localStorage.removeItem(KEY + k); } catch(e){} }
+
+  function count(){
+    var t = form.elements['hMotive'];
+    var c = document.getElementById('hMotiveCount');
+    if(t && c){ c.textContent = t.value.length + ' / 1000'; }
+  }
+
+  function flash(){
+    savedBadge.classList.add('on');
+    clearTimeout(flash._t);
+    flash._t = setTimeout(function(){ savedBadge.classList.remove('on'); }, 1600);
+  }
+
+  function onEdit(e){
+    var el = e.target;
+    if(!el.name) return;
+    s(el.name, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value);
+    if(el.name === 'hMotive'){ count(); }
+    if(el.getAttribute('aria-invalid') === 'true' && el.checkValidity()){ el.removeAttribute('aria-invalid'); }
+    flash();
+  }
+
+  fields.forEach(function(el){
+    if(!el.name) return;
+    el.addEventListener('input', onEdit);
+    el.addEventListener('change', onEdit);
+  });
+
+  function restore(){
+    fields.forEach(function(el){
+      if(!el.name) return;
+      var v = g(el.name);
+      if(v === null) return;
+      if(el.type === 'radio'){ el.checked = (el.value === v); }
+      else if(el.type === 'checkbox'){ el.checked = (v === '1'); }
+      else { el.value = v; }
+    });
+    count();
+  }
+
+  function clearDraft(){
+    ['hType','hGrade','hStudent','hBirth','hSchool','hParent','hPhone','hEmail','hWhen','hMotive','hAgree'].forEach(function(k){ d(k); });
+    form.reset();
+    count();
+  }
+
+  function val(n){
+    var el = form.elements[n];
+    if(!el) return '';
+    return String(el.value || '').trim();
+  }
+
+  function pad(n){ return ('0' + n).slice(-2); }
+
+  function build(){
+    var dt = new Date();
+    var rnd = '';
+    for(var i = 0; i < 4; i++){ rnd += String(Math.floor(Math.random() * 10)); }
+    return {
+      no: 'WGS-' + dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate()) + '-' + rnd,
+      date: dt.getFullYear() + '.' + pad(dt.getMonth() + 1) + '.' + pad(dt.getDate()),
+      type: val('hType'),
+      grade: val('hGrade'),
+      studentName: val('hStudent'),
+      birth: val('hBirth').replace(/-/g, '.'),
+      school: val('hSchool'),
+      parentName: val('hParent'),
+      phone: val('hPhone'),
+      email: val('hEmail'),
+      when: val('hWhen'),
+      motive: val('hMotive')
+    };
+  }
+
+  function esc(t){
+    return String(t).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function rowsOf(r){
+    return [
+      ['접수일', r.date],
+      ['지원 구분', r.type],
+      ['희망 학년', r.grade],
+      ['학생 성명', r.studentName],
+      ['생년월일', r.birth || '—'],
+      ['현 재학(예정) 학교', r.school || '—'],
+      ['보호자 성명', r.parentName],
+      ['연락처', r.phone],
+      ['이메일', r.email],
+      ['희망 대면 상담 일시', r.when || '—'],
+      ['학생 소개 및 지원 동기', r.motive || '—'],
+      ['개인정보 동의', '동의함']
+    ];
+  }
+
+  function mailBody(r){
+    var motive = r.motive || '—';
+    if(motive.length > 1200){ motive = motive.slice(0, 1200) + ' …(이하 생략)'; }
+    return [
+      '[지혜의숲학교 입학상담 · 지원 신청]',
+      '접수번호: ' + r.no,
+      '접수일: ' + r.date,
+      '',
+      '지원 구분: ' + r.type,
+      '희망 학년: ' + r.grade,
+      '학생 성명: ' + r.studentName,
+      '생년월일: ' + (r.birth || '—'),
+      '현 재학(예정) 학교: ' + (r.school || '—'),
+      '',
+      '보호자 성명: ' + r.parentName,
+      '연락처: ' + r.phone,
+      '이메일: ' + r.email,
+      '희망 상담: 대면 상담',
+      '희망 대면 상담 일시: ' + (r.when || '—'),
+      '',
+      '학생 소개 및 지원 동기:',
+      motive,
+      '',
+      '개인정보 수집·이용 동의: 동의함'
+    ].join('\n');
+  }
+
+  function render(r){
+    document.getElementById('afNo').textContent = r.no;
+    var html = '';
+    rowsOf(r).forEach(function(row){
+      html += '<div class="rc-row"><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
+    });
+    document.getElementById('afRows').innerHTML = html;
+    var subject = '지혜의숲학교 입학상담 · 지원 신청 (' + r.studentName + ')';
+    document.getElementById('afMail').setAttribute('href',
+      'mailto:admissions@wgs.kr?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(mailBody(r)));
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var first = null;
+    fields.forEach(function(f){
+      f.removeAttribute('aria-invalid');
+      if(!f.checkValidity()){
+        f.setAttribute('aria-invalid','true');
+        if(!first) first = f;
+      }
+    });
+    if(first){
+      msg.hidden = false;
+      try { first.reportValidity(); } catch(err){}
+      first.focus();
+      return;
+    }
+    msg.hidden = true;
+    record = build();
+    try { window.localStorage.setItem(KEY + 'receipt', JSON.stringify(record)); } catch(err){}
+    clearDraft();
+    render(record);
+    grid.hidden = true;
+    receipt.hidden = false;
+    var top = document.getElementById('apply').getBoundingClientRect().top + window.pageYOffset - 70;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  });
+
+  document.getElementById('afPrint').addEventListener('click', function(){
+    try { window.print(); } catch(err){}
+  });
+
+  var copyBtn = document.getElementById('afCopy');
+  copyBtn.addEventListener('click', function(){
+    if(!record) return;
+    var area = document.getElementById('afCopyArea');
+    area.hidden = false;
+    area.value = mailBody(record);
+    area.focus();
+    try { area.select(); } catch(err){}
+    copyBtn.textContent = '길게 눌러 복사하세요';
+  });
+
+  document.getElementById('afMail').addEventListener('click', function(){
+    var left = false;
+    function onVis(){ if(document.hidden){ left = true; } }
+    document.addEventListener('visibilitychange', onVis);
+    setTimeout(function(){
+      document.removeEventListener('visibilitychange', onVis);
+      if(!left){
+        var area = document.getElementById('afCopyArea');
+        if(area.hidden){
+          area.hidden = false;
+          if(record){ area.value = mailBody(record); }
+        }
+        try { area.select(); } catch(err){}
+        copyBtn.textContent = '길게 눌러 복사하세요';
+      }
+    }, 1500);
+  });
+
+  var resetBtn = document.getElementById('afReset');
+  var armed = false;
+  resetBtn.addEventListener('click', function(){
+    if(!armed){
+      armed = true;
+      resetBtn.textContent = '한 번 더 누르면 초기화';
+      setTimeout(function(){ armed = false; resetBtn.textContent = '새 상담 신청'; }, 3200);
+      return;
+    }
+    armed = false;
+    resetBtn.textContent = '새 상담 신청';
+    d('receipt');
+    record = null;
+    clearDraft();
+    receipt.hidden = true;
+    grid.hidden = false;
+    var top = document.getElementById('apply').getBoundingClientRect().top + window.pageYOffset - 70;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  });
+
+  restore();
+  var stored = null;
+  try { stored = window.localStorage.getItem(KEY + 'receipt'); } catch(err){}
+  if(stored){
+    try {
+      record = JSON.parse(stored);
+      if(record && record.no){ render(record); grid.hidden = true; receipt.hidden = false; }
+    } catch(err){ record = null; }
+  }
+})();
+
+(function(){
+  var pop = document.getElementById('admPop');
+  if(!pop) return;
+  var HIDE_KEY = 'wgs_adm_pop_2027_hide';
+  var today = new Date().toISOString().slice(0,10);
+  var hiddenToday = false;
+  try { hiddenToday = window.localStorage.getItem(HIDE_KEY) === today; } catch(err){}
+  function closePop(){
+    var chk = document.getElementById('admPopToday');
+    if(chk && chk.checked){
+      try { window.localStorage.setItem(HIDE_KEY, today); } catch(err){}
+    }
+    pop.classList.remove('open');
+    setTimeout(function(){ pop.hidden = true; }, 260);
+  }
+  if(!hiddenToday){
+    pop.hidden = false;
+    requestAnimationFrame(function(){ pop.classList.add('open'); });
+  }
+  document.getElementById('admPopX').addEventListener('click', closePop);
+  document.getElementById('admPopClose').addEventListener('click', closePop);
+  document.getElementById('admPopInfo').addEventListener('click', closePop);
+  document.getElementById('admPopApply').addEventListener('click', closePop);
+  pop.addEventListener('click', function(e){ if(e.target === pop) closePop(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && pop.classList.contains('open')) closePop(); });
+})();
+
+/* ---------- school gallery: 행사별 필터 ---------- */
+(function(){
+  "use strict";
+  var grid = document.getElementById('galGrid');
+  if(!grid) return;
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.gal-tab'));
+  var note = document.getElementById('galNote');
+  var head = document.getElementById('galCount');
+  var items = Array.prototype.slice.call(grid.querySelectorAll('.gal-item'));
+
+  var LABEL = {
+    all:'School Gallery', xmas:'Christmas Concert', bio:'Biodiversity Day',
+    camp:'Life & Universe Camp', culture:'Arts & School Days'
+  };
+  var NOTES = {
+    all:'행사마다 따로 묶어 둔 학교생활의 순간들',
+    xmas:'12월의 크리스마스 콘서트 — 무대 전경과 앙상블, 합창, 전교생 무대 인사, 도서관 트리 포토존',
+    bio:'5월의 봄, UN 생물다양성의 날 — 오프닝 앙상블과 미술전시',
+    camp:'생명우주캠프 · 과학 — 용액과 회로 실험, 세포 수송 발표',
+    culture:'문화예술 · 학교생활 — 봄 단체사진, 미술작품과 문자 디자인, 채플, 플리마켓, 수확체험'
+  };
+
+  var tally = { all: 0 };
+  items.forEach(function(el){
+    tally.all++;
+    var k = el.getAttribute('data-gal');
+    tally[k] = (tally[k] || 0) + 1;
+  });
+  tabs.forEach(function(t){
+    var c = t.querySelector('.c');
+    if(c) c.textContent = tally[t.getAttribute('data-gal')] || 0;
+  });
+
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(err){}
+
+  function apply(key, animate){
+    items.forEach(function(el){ el.classList.remove('is-in'); });
+    var n = 0;
+    items.forEach(function(el){
+      var on = (key === 'all') || (el.getAttribute('data-gal') === key);
+      el.hidden = !on;
+      if(on) n++;
+    });
+    if(animate && !reduce){
+      void grid.offsetWidth;
+      var i = 0;
+      items.forEach(function(el){
+        if(el.hidden) return;
+        el.style.setProperty('--gi', Math.min(i, 12));
+        el.classList.add('is-in');
+        i++;
+      });
+    }
+    tabs.forEach(function(t){
+      t.setAttribute('aria-pressed', t.getAttribute('data-gal') === key ? 'true' : 'false');
+    });
+    if(note) note.textContent = NOTES[key] || NOTES.all;
+    if(head) head.textContent = (LABEL[key] || LABEL.all) + ' · ' + n + ' Moments';
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ apply(t.getAttribute('data-gal'), true); });
+  });
+
+  /* 좁은 화면에서 필터가 옆으로 넘칠 때 가장자리를 흐리게 */
+  var bar = document.querySelector('.gal-filter');
+  function syncEdge(){
+    if(!bar) return;
+    bar.classList.toggle('can-l', bar.scrollLeft > 4);
+    bar.classList.toggle('can-r', bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 4);
+  }
+  if(bar){
+    bar.addEventListener('scroll', function(){ window.requestAnimationFrame(syncEdge); }, { passive: true });
+    window.addEventListener('resize', syncEdge);
+  }
+  syncEdge();
+
+  apply('all', false);
+  syncEdge();
+})();
+
+/* ---------- school gallery + campus spot: lightbox ---------- */
+(function(){
+  "use strict";
+  var grid = document.getElementById('galGrid');
+  var lb = document.getElementById('lb');
+  if(!lb) return;
+  var imgEl = document.getElementById('lbImg');
+  var tEl = document.getElementById('lbT');
+  var noEl = document.getElementById('lbNo');
+  var xBtn = document.getElementById('lbX');
+  var prevBtn = document.getElementById('lbPrev');
+  var nextBtn = document.getElementById('lbNext');
+  var shown = [], idx = 0, lastFocus = null;
+
+  function visibleItems(){
+    if(!grid) return [];
+    return Array.prototype.slice.call(grid.querySelectorAll('.gal-item')).filter(function(f){ return !f.hidden; });
+  }
+  function render(i){
+    if(!shown.length) return;
+    idx = ((i % shown.length) + shown.length) % shown.length;
+    var fig = shown[idx];
+    var im = fig.querySelector('img');
+    var cap = fig.querySelector('figcaption');
+    if(im){
+      imgEl.setAttribute('src', im.getAttribute('src'));
+      imgEl.setAttribute('alt', im.getAttribute('alt') || '');
+    }
+    tEl.textContent = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '';
+    noEl.textContent = (idx + 1) + ' / ' + shown.length;
+  }
+  function open(fig){
+    shown = visibleItems();
+    var i = shown.indexOf(fig);
+    lastFocus = fig;
+    lb.classList.remove('single');
+    render(i < 0 ? 0 : i);
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function(){ lb.classList.add('open'); });
+    setTimeout(function(){ try{ xBtn.focus({preventScroll:true}); }catch(e){ xBtn.focus(); } }, 80);
+  }
+  function close(){
+    lb.classList.remove('open');
+    if(window.wgsUnlockScroll){ window.wgsUnlockScroll(); } else { document.body.style.overflow = ''; }
+    setTimeout(function(){ lb.hidden = true; }, 280);
+    if(lastFocus && lastFocus.focus){
+      try{ lastFocus.focus({preventScroll:true}); }catch(e){ lastFocus.focus(); }
+    }
+  }
+
+  if(grid){
+    Array.prototype.slice.call(grid.querySelectorAll('.gal-item')).forEach(function(fig){
+      fig.setAttribute('tabindex', '0');
+      fig.setAttribute('role', 'button');
+      var cap = fig.querySelector('figcaption');
+      if(cap){ fig.setAttribute('aria-label', cap.textContent.replace(/\s+/g, ' ').trim() + ' — 크게 보기'); }
+    });
+
+    grid.addEventListener('click', function(e){
+      var fig = e.target && e.target.closest ? e.target.closest('.gal-item') : null;
+      if(fig && !fig.hidden){ open(fig); }
+    });
+    grid.addEventListener('keydown', function(e){
+      if(e.key !== 'Enter' && e.key !== ' ') return;
+      var fig = e.target && e.target.closest ? e.target.closest('.gal-item') : null;
+      if(!fig) return;
+      e.preventDefault();
+      open(fig);
+    });
+  }
+
+  if(xBtn) xBtn.addEventListener('click', close);
+  if(prevBtn) prevBtn.addEventListener('click', function(){ render(idx - 1); });
+  if(nextBtn) nextBtn.addEventListener('click', function(){ render(idx + 1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape'){ e.preventDefault(); close(); }
+    else if(e.key === 'ArrowLeft'){ e.preventDefault(); render(idx - 1); }
+    else if(e.key === 'ArrowRight'){ e.preventDefault(); render(idx + 1); }
+  });
+})();

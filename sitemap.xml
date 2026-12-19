@@ -3,24 +3,110 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://wgs.kr/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://wgs.kr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://wgs.kr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wgs.kr/"/>
   </url>
   <url>
     <loc>https://wgs.kr/en/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://wgs.kr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://wgs.kr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wgs.kr/"/>
   </url>
   <url>
-    <loc>https://wgs.kr/llms.txt</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://wgs.kr/about/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://wgs.kr/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wgs.kr/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wgs.kr/about/"/>
+  </url>
+  <url>
+    <loc>https://wgs.kr/en/about/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://wgs.kr/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wgs.kr/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wgs.kr/about/"/>
+  </url>
+  <url>
+    <loc>https://wgs.kr/academics/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://wgs.kr/academics/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wgs.kr/en/academics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wgs.kr/academics/"/>
+  </url>
+  <url>
+    <loc>https://wgs.kr/en/academics/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://wgs.kr/academics/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wgs.kr/en/academics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wgs.kr/academics/"/>
+  </url>
+  <url>
+    <loc>https://wgs.kr/school-life/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://wgs.kr/school-life/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wgs.kr/en/school-life/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wgs.kr/school-life/"/>
+  </url>
+  <url>
+    <loc>https://wgs.kr/en/school-life/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://wgs.kr/school-life/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wgs.kr/en/school-life/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wgs.kr/school-life/"/>
+  </url>
+  <url>
+    <loc>https://wgs.kr/admissions/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://wgs.kr/admissions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wgs.kr/en/admissions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wgs.kr/admissions/"/>
+  </url>
+  <url>
+    <loc>https://wgs.kr/en/admissions/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://wgs.kr/admissions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wgs.kr/en/admissions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wgs.kr/admissions/"/>
+  </url>
+  <url>
+    <loc>https://wgs.kr/contact/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://wgs.kr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wgs.kr/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wgs.kr/contact/"/>
+  </url>
+  <url>
+    <loc>https://wgs.kr/en/contact/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://wgs.kr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wgs.kr/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wgs.kr/contact/"/>
   </url>
 </urlset>
