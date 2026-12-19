@@ -123,13 +123,9 @@ section[id]{scroll-margin-top:86px}
 .brand-emblem{height:46px;width:46px;object-fit:contain;display:block;flex:none;border-radius:50%}
 .brand-txt{display:flex;flex-direction:column;justify-content:center;gap:3px;width:162px;flex:none}
 .brand-txt small,.brand-txt strong,.brand-txt em{display:flex;justify-content:space-between;align-items:baseline;width:100%;white-space:nowrap}
-.brand-txt small{font-size:10px;font-weight:600;line-height:1.15;color:var(--ink-3)}
-.brand-txt strong{font-family:var(--font-serif);font-size:18.5px;font-weight:600;line-height:1.15;color:var(--forest)}
-@media (prefers-color-scheme: dark){.brand-txt strong{color:var(--ink)}.brand-emblem{background:#fff;padding:2px}}
-.brand-txt em{font-style:normal;font-family:"Barlow Condensed","Bodoni Moda",sans-serif;font-size:10.5px;font-weight:600;line-height:1.15;text-transform:uppercase;color:var(--bronze)}
+@media (prefers-color-scheme: dark){.brand-emblem{background:#fff;padding:2px}}
 @media (max-width:480px){
   .brand{gap:9px}.brand-emblem{height:42px;width:42px}.brand-txt{width:144px;gap:2px}
-  .brand-txt small{font-size:9px}.brand-txt strong{font-size:16.5px}.brand-txt em{font-size:9.5px}
 }
 .nav{display:flex;align-items:center;gap:28px}
 .nav-link{position:relative;font-size:.9rem;color:var(--ink-2);padding:6px 0;transition:color .25s}
@@ -317,7 +313,7 @@ section[id]{scroll-margin-top:86px}
 .map .m-contour{fill:none;stroke:var(--map-line);stroke-width:1;opacity:.7}
 .map .m-path{fill:none;stroke:var(--bronze);stroke-width:1.4;stroke-dasharray:3 7;opacity:.85}
 .map .m-text{fill:var(--map-text);font-family:Pretendard,sans-serif;font-size:11px;letter-spacing:.04em}
-.map .m-lat{fill:var(--map-text);font-family:var(--font-lat);font-size:9px;letter-spacing:.18em}
+.map .m-lat{fill:var(--map-text);font-family:var(--font-lat);font-size:10px;letter-spacing:.18em}
 .pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--bronze);
   background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;z-index:2;
   font-family:var(--font-lat);font-size:.7rem;letter-spacing:.04em;box-shadow:0 6px 16px -8px rgba(0,0,0,.55);
@@ -713,7 +709,7 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
 @media (max-width:720px){
   .photo-lead .photo-frame{aspect-ratio:16/9}
   .photo-lead .photo-cap{position:static;background:none;color:var(--ink);gap:5px;padding:15px 16px 17px}
-  .photo-lead .photo-eyebrow{font-size:10px;color:var(--bronze)}
+  .photo-lead .photo-eyebrow{font-size:11px;color:var(--bronze)}
   .photo-lead .photo-cap strong{font-size:18.5px;color:var(--ink)}
   .photo-lead .photo-cap span:last-child{font-size:13px;line-height:1.6;color:var(--ink-3)}
 }
@@ -759,7 +755,7 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
 .adm-pop-festive .snow-drift-2{animation:admSnowFall2 8.5s linear infinite;animation-delay:-3.2s}
 .adm-pop-close{position:absolute;top:14px;right:14px;z-index:3;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:transparent;color:var(--cream);display:grid;place-items:center;cursor:pointer;font-size:16px;line-height:1;transition:background .2s}
 .adm-pop-close:hover{background:rgba(255,255,255,.14)}
-.adm-pop-badge{display:inline-block;font-family:var(--font-lat);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);border:1px solid rgba(255,255,255,.32);padding:3px 10px;border-radius:999px;margin-bottom:12px}
+.adm-pop-badge{display:inline-block;font-family:var(--font-lat);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);border:1px solid rgba(255,255,255,.32);padding:3px 10px;border-radius:999px;margin-bottom:12px}
 .adm-pop-top h2{font-family:var(--font-serif);font-weight:500;font-size:clamp(1.35rem,3.5vw,1.65rem);line-height:1.3;letter-spacing:-.025em;color:#fff}
 .adm-pop-top p{margin-top:8px;font-size:.84rem;line-height:1.65;color:rgba(243,236,221,.86)}
 .adm-pop-body{padding:20px 26px 22px}
@@ -991,6 +987,11 @@ section[id]{scroll-margin-top:112px}
   .pv-card--wide .pv-body h3{font-size:clamp(1.25rem,2vw,1.62rem)}
 }
 
+/* footer contact emails: role-labelled office@ (general) / admissions@ */
+.foot-mails{display:flex;flex-direction:column;gap:0;margin:1px 0 4px}
+.foot-col .foot-mails a{display:flex;align-items:baseline;gap:8px;padding:2px 0;white-space:nowrap}
+.foot-mails a span{flex:none;min-width:5.1em;font-family:var(--font-serif);font-size:.72rem;line-height:1.7;letter-spacing:.01em;color:rgba(243,236,221,.52)}
+
 /* footer: editorial 4-column */
 .site-foot .foot-grid{grid-template-columns:1.25fr 1.1fr .82fr .8fr;gap:clamp(22px,3vw,40px);align-items:start}
 .foot-ident{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
@@ -1147,7 +1148,7 @@ html[lang="en"] .greet-eyebrow{font-family:var(--font-lat);font-size:.6rem;font-
   .adm-pop[data-slide="admissions"] .adm-pop-card{width:min(760px,92vw)}
   .adm-pop-close{top:16px;right:16px;width:38px;height:38px;font-size:18px}
   .adm-pop-top{padding:38px 44px 30px}
-  .adm-pop-badge{font-size:11px;padding:4px 12px;margin-bottom:14px}
+  .adm-pop-badge{font-size:11.5px;padding:4px 12px;margin-bottom:14px}
   .adm-pop-top h2{font-size:clamp(1.75rem,2.6vw,2.25rem)}
   .adm-pop-top p{font-size:1rem;line-height:1.7;margin-top:10px}
   .adm-pop-body{padding:28px 44px 30px}
@@ -1180,13 +1181,13 @@ html[lang="en"] .greet-eyebrow{font-family:var(--font-lat);font-size:.6rem;font-
    every glyph is its own span, so space-between makes all three lines flush left & right.
    2026-12-19: text-transform:none so Cinzel renders W/G/S full cap and the rest small caps, matching the official wordmark. */
 .brand-txt{gap:3px}
-.brand-txt small{font-family:"Noto Sans KR",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:500;font-size:10px;line-height:1.15;color:#1D3A30;letter-spacing:0}
+.brand-txt small{font-family:"Noto Sans KR",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:500;font-size:11px;line-height:1.15;color:#1D3A30;letter-spacing:0}
 .brand-txt strong{font-family:Hahmlet,"Nanum Myeongjo",serif;font-weight:700;font-size:18.5px;line-height:1.12;color:#132720;letter-spacing:0}
-.brand-txt em{font-family:Cinzel,"Bodoni Moda",serif;font-weight:600;font-size:10.5px;line-height:1.15;text-transform:none;color:#806743;letter-spacing:0}
+.brand-txt em{font-style:normal;font-family:Cinzel,"Bodoni Moda",serif;font-weight:600;font-size:11px;line-height:1.15;text-transform:none;color:#806743;letter-spacing:0}
 @media (max-width:480px){
-  .brand-txt small{font-size:9px}
+  .brand-txt small{font-size:10px}
   .brand-txt strong{font-size:16.5px}
-  .brand-txt em{font-size:9.5px}
+  .brand-txt em{font-size:10px}
 }
 @media (prefers-color-scheme: dark){
   .brand-txt small{color:var(--ink-2)}
