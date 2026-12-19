@@ -243,43 +243,59 @@
     arm();
   })();
 
-  /* ---------- program tabs ---------- */
+  /* ---------- program tabs (scoped per tablist: curriculum tables + classes) ---------- */
   var ptabs = Array.prototype.slice.call(document.querySelectorAll('.prog-tab'));
   var currSwitches = Array.prototype.slice.call(document.querySelectorAll('.curr-switch [data-goto]'));
 
+  function tabListOf(tab){
+    var g = tab.parentNode;
+    while(g && g !== document){
+      if(g.getAttribute && g.getAttribute('role') === 'tablist'){ return g; }
+      g = g.parentNode;
+    }
+    return tab.parentNode;
+  }
+  function tabGroup(tab){
+    var g = tabListOf(tab);
+    return ptabs.filter(function(t){ return tabListOf(t) === g; });
+  }
   function progKeyOf(tab){
-    return (tab.getAttribute('aria-controls') || '').replace('ppanel-', '');
+    return (tab.getAttribute('aria-controls') || '').replace(/^[a-z]*panel-/, '');
   }
   function selectProg(tab){
-    ptabs.forEach(function(t){
+    tabGroup(tab).forEach(function(t){
       var on = t === tab;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       var panel = document.getElementById(t.getAttribute('aria-controls'));
       if(panel){ panel.hidden = !on; }
     });
-    var key = progKeyOf(tab);
-    currSwitches.forEach(function(b){
-      b.setAttribute('aria-pressed', b.getAttribute('data-goto') === key ? 'true' : 'false');
-    });
+    if((tab.getAttribute('aria-controls') || '').indexOf('ppanel-') === 0){
+      var key = progKeyOf(tab);
+      currSwitches.forEach(function(b){
+        b.setAttribute('aria-pressed', b.getAttribute('data-goto') === key ? 'true' : 'false');
+      });
+    }
   }
   ptabs.forEach(function(tab){
     tab.addEventListener('click', function(){ selectProg(tab); });
     tab.addEventListener('keydown', function(e){
-      var i = ptabs.indexOf(tab), n = ptabs.length, next = null;
-      if(e.key === 'ArrowRight'){ next = ptabs[(i+1) % n]; }
-      if(e.key === 'ArrowLeft'){ next = ptabs[(i-1+n) % n]; }
+      var g = tabGroup(tab), i = g.indexOf(tab), n = g.length, next = null;
+      if(e.key === 'ArrowRight'){ next = g[(i+1) % n]; }
+      if(e.key === 'ArrowLeft'){ next = g[(i-1+n) % n]; }
       if(next){ e.preventDefault(); next.focus(); selectProg(next); }
     });
   });
 
-  /* the Elementary / Secondary switch in the curriculum header behaves like the top tabs and keeps the changed table in view */
+  /* 편제표 헤더의 초등·중등 전환 버튼: 해당 편제표 탭을 켜고, 바뀐 표가 화면에 남도록 스크롤 */
   currSwitches.forEach(function(btn){
     btn.addEventListener('click', function(){
       var key = btn.getAttribute('data-goto');
-      var tab = ptabs.filter(function(t){ return progKeyOf(t) === key; })[0];
+      var tab = ptabs.filter(function(t){
+        return progKeyOf(t) === key && (t.getAttribute('aria-controls') || '').indexOf('ppanel-') === 0;
+      })[0];
       if(!tab){ return; }
       if(tab.getAttribute('aria-selected') !== 'true'){ selectProg(tab); }
-      var panel = document.getElementById('ppanel-' + key);
+      var panel = document.getElementById(tab.getAttribute('aria-controls'));
       var box = panel && panel.querySelector('.curr-box');
       if(box && box.scrollIntoView){ box.scrollIntoView({block: 'nearest', inline: 'nearest'}); }
       var twin = panel && panel.querySelector('.curr-switch [data-goto="' + key + '"]');
