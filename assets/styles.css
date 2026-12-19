@@ -1103,6 +1103,7 @@ html[lang="en"] .greet-eyebrow{font-family:var(--font-lat);font-size:.6rem;font-
 .adm-pop-hint{position:absolute;top:10px;left:50%;z-index:4;transform:translateX(-50%) translateY(-2px);padding:3px 10px 2px;border-radius:999px;background:rgba(12,16,28,.5);border:1px solid rgba(255,255,255,.22);color:rgba(247,241,227,.94);font:inherit;font-size:.66rem;line-height:1.5;letter-spacing:.1em;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
 .adm-pop-hint.is-on{opacity:.94;visibility:visible;transform:translateX(-50%) translateY(0);transition:opacity .35s ease,transform .35s ease,visibility 0s}
 .adm-pop.concert-off .adm-pop-slide--concert{display:none}
+.adm-pop.admissions-off .adm-pop-slide--admissions{display:none}
 @media (min-width:768px){
   .adm-pop{padding:16px}
   .adm-pop[data-slide="concert"] .adm-pop-card{width:min(620px,90vw,calc(min(77vh,800px) * 460 / 646))}

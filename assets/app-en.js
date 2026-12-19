@@ -585,10 +585,15 @@
 (function(){
   var pop = document.getElementById('admPop');
   if(!pop) return;
-  var HIDE_KEY = 'wgs_adm_pop_2027_hide_en';
-  var today = new Date().toISOString().slice(0,10);
-  var hiddenToday = false;
-  try { hiddenToday = window.localStorage.getItem(HIDE_KEY) === today; } catch(err){}
+  var CONCERT_KEY = 'wgs_concert_pop_2026_hide_en';
+  var ADM_KEY = 'wgs_adm_pop_2027_hide_en';
+  /* "today" is always the KST calendar date, so the one-day hide expires at 00:00 KST */
+  var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  function hiddenToday(key){
+    try { return window.localStorage.getItem(key) === today; } catch(err){ return false; }
+  }
+  var concertHidden = hiddenToday(CONCERT_KEY);
+  var admHidden = hiddenToday(ADM_KEY);
 
   /* 2026 Christmas Concert slide expires after 2026-12-22 23:59:59 (KST) */
   var CONCERT_ENDS = Date.parse('2026-12-22T23:59:59+09:00');
@@ -603,22 +608,50 @@
   var card = pop.querySelector('.adm-pop-card');
   var stage = document.getElementById('admPopSlides');
   var hint = document.getElementById('admPopHint');
+  var chk = document.getElementById('admPopToday');
   var slides = Array.prototype.slice.call(pop.querySelectorAll('.adm-pop-slide'));
-  var active = concertOn ? 0 : 1;
-  if(active >= slides.length) active = 0;
   var timer = null;
   var hintTimer = null;
+  var animT1 = null;
+  var animT2 = null;
   var hovering = false;
   var focusing = false;
   var clickPaused = false;
   var animating = false;
 
-  if(!concertOn){
-    pop.classList.add('concert-off');
-  }
-
   function slideName(i){
     return slides[i] ? slides[i].getAttribute('data-slide') : '';
+  }
+  function idxOf(name){
+    for(var i=0;i<slides.length;i++){ if(slideName(i) === name) return i; }
+    return -1;
+  }
+  /* a slide is available when not hidden today; the concert also expires on 12/22 23:59 KST */
+  function available(name){
+    if(name === 'concert') return concertOn && !concertHidden;
+    if(name === 'admissions') return !admHidden;
+    return false;
+  }
+  function availableCount(){
+    var n = 0;
+    for(var i=0;i<slides.length;i++){ if(available(slideName(i))) n++; }
+    return n;
+  }
+  /* the next available slide after `from` in DOM order (wraps around) */
+  function nextAvailable(from){
+    for(var k=1;k<=slides.length;k++){
+      var i = (from + k) % slides.length;
+      if(available(slideName(i))) return i;
+    }
+    return -1;
+  }
+  var active = available('concert') ? idxOf('concert') : (available('admissions') ? idxOf('admissions') : -1);
+  if(active < 0) active = 0;
+
+  function paintModes(){
+    pop.classList.toggle('concert-off', !available('concert'));
+    pop.classList.toggle('admissions-off', !available('admissions'));
+    pop.setAttribute('data-slide', slideName(active));
   }
   function paintActive(){
     for(var i=0;i<slides.length;i++){
@@ -627,11 +660,11 @@
       slides[i].classList.remove('is-leaving');
       slides[i].setAttribute('aria-hidden', on ? 'false' : 'true');
     }
-    pop.setAttribute('data-slide', slideName(active));
+    paintModes();
   }
   function syncHeight(animate){
     if(!stage) return;
-    if(!concertOn || slides.length < 2){ stage.style.height = ''; return; }
+    if(availableCount() < 2){ stage.style.height = ''; return; }
     var h = slides[active] ? slides[active].offsetHeight : 0;
     if(!h){ stage.style.height = ''; return; }
     if(!animate) stage.style.transition = 'none';
@@ -645,7 +678,7 @@
     if(timer){ window.clearTimeout(timer); timer = null; }
   }
   function canRun(){
-    return concertOn && slides.length > 1 && !clickPaused && !hovering && !focusing && !document.hidden && !animating;
+    return availableCount() > 1 && !clickPaused && !hovering && !focusing && !document.hidden && !animating;
   }
   function schedule(){
     stopTimer();
@@ -654,11 +687,12 @@
   }
   function step(){
     if(!canRun()) return;
-    advance((active + 1) % slides.length);
+    var next = nextAvailable(active);
+    if(next >= 0) advance(next);
   }
   /* sequential fade: current slide fades out, a short breath, then the next fades in */
   function advance(next){
-    if(animating || slides.length < 2) return;
+    if(animating || slides.length < 2 || next < 0 || next === active) return;
     if(!FADE){
       active = next; paintActive(); syncHeight(false); schedule(); return;
     }
@@ -671,7 +705,8 @@
       cur.classList.add('is-leaving');
       cur.setAttribute('aria-hidden', 'true');
     }
-    window.setTimeout(function(){
+    animT1 = window.setTimeout(function(){
+      animT1 = null;
       if(cur) cur.classList.remove('is-leaving');
       active = next;
       var nx = slides[active];
@@ -679,15 +714,21 @@
         nx.classList.add('is-active');
         nx.classList.remove('is-leaving');
         nx.setAttribute('aria-hidden', 'false');
-        pop.setAttribute('data-slide', slideName(active));
         if(stage) stage.style.height = nx.offsetHeight + 'px';
       }
-      window.setTimeout(function(){
+      paintModes();
+      animT2 = window.setTimeout(function(){
+        animT2 = null;
         animating = false;
         syncHeight(true);
         schedule();
       }, FADE);
     }, FADE + GAP);
+  }
+  function settleAnim(){
+    if(animT1){ window.clearTimeout(animT1); animT1 = null; }
+    if(animT2){ window.clearTimeout(animT2); animT2 = null; }
+    animating = false;
   }
   function showHint(){
     if(!hint) return;
@@ -698,9 +739,42 @@
       hintTimer = null;
     }, 1600);
   }
+  /* top ✕ / bottom 닫기 / backdrop / Esc: close this visit's popup only — nothing is remembered */
+  function closePop(){
+    stopTimer();
+    settleAnim();
+    pop.classList.remove('open');
+    setTimeout(function(){ pop.hidden = true; }, 260);
+  }
+  /* "오늘 하루 보지 않기": remember only the slide on screen right now and move on to the other one */
+  function hideCurrent(){
+    if(animT1 || animT2){
+      /* a fade was mid-flight: settle back to the tracked slide, then apply the rule to it */
+      settleAnim();
+      paintActive();
+    }
+    var name = slideName(active);
+    if(name === 'concert'){
+      concertHidden = true;
+      try { window.localStorage.setItem(CONCERT_KEY, today); } catch(err){}
+    } else if(name === 'admissions'){
+      admHidden = true;
+      try { window.localStorage.setItem(ADM_KEY, today); } catch(err){}
+    }
+    if(chk) chk.checked = false;
+    var next = nextAvailable(active);
+    if(next < 0){
+      /* both slides hidden (or concert expired) -> close the whole popup */
+      closePop();
+      return;
+    }
+    clickPaused = false;
+    if(hint) hint.classList.remove('is-on');
+    advance(next);
+  }
 
   paintActive();
-  if(!hiddenToday){
+  if(available(slideName(active))){
     pop.hidden = false;
     syncHeight(false);
     window.requestAnimationFrame(function(){ pop.classList.add('open'); });
@@ -712,7 +786,7 @@
      matched to the slide that is actually on screen once the width settles */
   if(window.ResizeObserver && stage){
     var ro = new ResizeObserver(function(){
-      if(animating || !concertOn) return;
+      if(animating || availableCount() < 2) return;
       var h = slides[active] ? slides[active].offsetHeight : 0;
       if(h && Math.abs(h - parseFloat(stage.style.height || 0)) > 1){
         stage.style.height = h + 'px';
@@ -740,11 +814,12 @@
       if(e.pointerType !== 'mouse') return;
       hovering = false; schedule();
     });
-    /* click / tap on the poster or card body toggles pause; links, buttons and the
-       "hide today" checkbox keep working as before */
+    /* click / tap on the poster or card body toggles pause; links, buttons, the
+       "오늘 하루 보지 않기" checkbox keep working as before */
     card.addEventListener('click', function(e){
       var t = e.target;
       if(t && t.closest && t.closest('a, button, input, label, select, textarea')) return;
+      if(availableCount() < 2) return;
       clickPaused = !clickPaused;
       if(clickPaused){
         stopTimer();
@@ -761,14 +836,12 @@
     focusing = false; schedule();
   });
 
-  function closePop(){
-    var chk = document.getElementById('admPopToday');
-    if(chk && chk.checked){
-      try { window.localStorage.setItem(HIDE_KEY, today); } catch(err){}
-    }
-    stopTimer();
-    pop.classList.remove('open');
-    setTimeout(function(){ pop.hidden = true; }, 260);
+  /* checking "오늘 하루 보지 않기" hides only the slide being shown; the box resets for the next one */
+  if(chk){
+    chk.addEventListener('change', function(){
+      if(!chk.checked) return;
+      hideCurrent();
+    });
   }
   document.getElementById('admPopX').addEventListener('click', closePop);
   document.getElementById('admPopClose').addEventListener('click', closePop);
