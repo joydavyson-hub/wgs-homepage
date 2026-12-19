@@ -1010,9 +1010,9 @@ section[id]{scroll-margin-top:112px}
 .foot-type{margin-top:14px;font-size:.8rem;line-height:1.75;color:rgba(243,236,221,.62);letter-spacing:-.01em}
 .foot-contact .foot-addr{margin-bottom:2px}
 .foot-contact a{display:block}
-.foot-contact .foot-dir{display:inline-block;margin:6px 0 2px;padding-bottom:1px;color:var(--bronze-2);border-bottom:1px solid rgba(201,164,114,.36)}
+.foot-contact .foot-dir{display:table;margin:6px 0 2px;padding-bottom:1px;color:var(--bronze-2);border-bottom:1px solid rgba(201,164,114,.36)}
 .foot-contact .foot-dir:hover{color:#F7F1E3;border-color:#F7F1E3}
-.foot-contact .foot-cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 16px;font-size:.8rem;line-height:1.2;font-weight:600;letter-spacing:0;color:#141C17;background:var(--bronze-2);border:1px solid var(--bronze-2);border-radius:2px;transition:background .25s,color .25s,border-color .25s}
+.foot-contact .foot-cta{display:flex;width:max-content;align-items:center;gap:8px;margin-top:14px;padding:10px 16px;font-size:.8rem;line-height:1.2;font-weight:600;letter-spacing:0;color:#141C17;background:var(--bronze-2);border:1px solid var(--bronze-2);border-radius:2px;transition:background .25s,color .25s,border-color .25s}
 .foot-contact .foot-cta:hover{background:var(--cream);border-color:var(--cream);color:var(--forest)}
 .foot-links a{display:block}
 .foot-connect p{font-size:.8rem;line-height:1.72;color:rgba(243,236,221,.58);margin-bottom:14px;letter-spacing:-.01em}
