@@ -1087,9 +1087,9 @@ body.menu-open .float-adm{display:none}
   .photo-lead .photo-cap{background:linear-gradient(to top,rgba(7,14,11,.93) 0%,rgba(7,14,11,.68) 42%,rgba(7,14,11,0) 100%)}
 }
 
-/* home · #heroBand 2nd slide = campus-twilight.jpg (1217×800 inside a 1920/945 frame): keep sky, building, bridge and water */
-.hb-slide[data-fit="twilight"]{object-position:center 78%}
-@media (max-width:700px){.hb-slide[data-fit="twilight"]{object-position:center 72%}}
+/* home · #heroBand 2nd slide = hero-sunset-panorama.jpg (1587×624, 2.54:1 inside a 1920/945 frame): fills height, crops sides */
+.hb-slide[data-fit="sunset"]{object-position:center 50%}
+@media (max-width:700px){.hb-slide[data-fit="sunset"]{object-position:58% 50%}}
 
 /* home · hero NYT frame (2026-12-19): warm ivory gallery mat, slightly larger, gentle brightness lift (CSS only) */
 @media (min-width:981px){.hero-in{grid-template-columns:minmax(0,1fr) 296px;gap:46px}}
