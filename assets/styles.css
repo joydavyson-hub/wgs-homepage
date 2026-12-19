@@ -961,16 +961,6 @@ html[lang="en"]{
 
 /* ============ English edition (scoped) ============ */
 html[lang="en"] body{letter-spacing:-.004em}
-html[lang="en"] .brand-txt{width:180px}
-html[lang="en"] .brand-txt small{font-size:8.6px;letter-spacing:.04em}
-html[lang="en"] .brand-txt strong{font-size:15.6px;justify-content:flex-start;letter-spacing:.004em}
-html[lang="en"] .brand-txt em{font-size:9.4px;letter-spacing:.09em}
-@media (max-width:480px){
-  html[lang="en"] .brand-txt{width:154px}
-  html[lang="en"] .brand-txt strong{font-size:13.4px}
-  html[lang="en"] .brand-txt small{font-size:8px}
-  html[lang="en"] .brand-txt em{font-size:8.4px}
-}
 html[lang="en"] .sec-head h2,html[lang="en"] .pv-head h2,html[lang="en"] .phead h1,html[lang="en"] .hcta h2,html[lang="en"] .sas h3,html[lang="en"] .st-text,html[lang="en"] .press-title,html[lang="en"] .receipt h2,html[lang="en"] .spot-detail h3,html[lang="en"] .contact-card h3,html[lang="en"] .prog-head h3{letter-spacing:-.018em}
 html[lang="en"] .quote-band blockquote p{letter-spacing:-.014em}
 html[lang="en"] .h1-kr{letter-spacing:-.014em}
@@ -1183,4 +1173,22 @@ html[lang="en"] .greet-eyebrow{font-family:var(--font-lat);font-size:.6rem;font-
 @media (prefers-reduced-motion:reduce){
   .adm-pop-card,.adm-pop-slides,.adm-pop-slide,.adm-pop-hint{transition:none!important}
   .adm-pop-festive .snow-drift,.adm-pop-festive .snow-drift-2{animation:none}
+}
+
+/* ============ header wordmark: official 함렛 + Cinzel lockup (2026-12-19) ============ */
+/* same three lines on KR·EN pages: 경기도교육청 등록 대안학교 / 지혜의숲학교 / WISDOM GLOBAL SCHOOL.
+   every glyph is its own span, so space-between makes all three lines flush left & right. */
+.brand-txt{gap:3px}
+.brand-txt small{font-family:"Noto Sans KR",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:500;font-size:10px;line-height:1.15;color:#1D3A30;letter-spacing:0}
+.brand-txt strong{font-family:Hahmlet,"Nanum Myeongjo",serif;font-weight:700;font-size:18.5px;line-height:1.12;color:#132720;letter-spacing:0}
+.brand-txt em{font-family:Cinzel,"Bodoni Moda",serif;font-weight:600;font-size:10.5px;line-height:1.15;text-transform:uppercase;color:#806743;letter-spacing:0}
+@media (max-width:480px){
+  .brand-txt small{font-size:9px}
+  .brand-txt strong{font-size:16.5px}
+  .brand-txt em{font-size:9.5px}
+}
+@media (prefers-color-scheme: dark){
+  .brand-txt small{color:var(--ink-2)}
+  .brand-txt strong{color:var(--ink)}
+  .brand-txt em{color:var(--bronze-2)}
 }
