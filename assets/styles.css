@@ -1082,3 +1082,58 @@ body.menu-open .float-adm{display:none}
 .greet-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-family:var(--font-serif);font-size:.8rem;font-weight:600;letter-spacing:.12em;color:var(--bronze)}
 .greet-eyebrow::before{content:"";width:24px;height:1px;background:currentColor;opacity:.7;flex:none}
 html[lang="en"] .greet-eyebrow{font-family:var(--font-lat);font-size:.6rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase}
+
+/* ============ homepage popup · 2-slide (2026 Christmas Concert + 2027 Admissions) ============ */
+.adm-pop{overflow-y:auto}
+.adm-pop-card{width:min(100%,460px);transition:transform .3s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1)}
+.adm-pop-close{background:rgba(12,16,28,.42);border-color:rgba(255,255,255,.34);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.adm-pop-close:hover{background:rgba(255,255,255,.22)}
+.adm-pop-stage{position:relative}
+.adm-pop-slides{position:relative;transition:height .5s cubic-bezier(.2,.7,.2,1)}
+.adm-pop-slide{position:absolute;top:0;left:0;width:100%;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility 0s linear .55s}
+.adm-pop-slide.is-active{position:relative;opacity:1;visibility:visible;pointer-events:auto;transition:opacity .55s ease,visibility 0s}
+.adm-pop-slide--concert{background:linear-gradient(180deg,#08082A 0%,#12123C 100%)}
+.adm-pop-poster{margin:0}
+.adm-pop-poster-frame{width:min(100%,calc(min(74vh,720px) * 460 / 646));aspect-ratio:460/646;margin:0 auto;overflow:hidden;background:#0B0B30}
+.adm-pop-poster-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.adm-pop-caption{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 18px 12px;text-align:center;background:var(--paper);border-top:1px solid rgba(201,164,114,.55)}
+.adm-pop-caption strong{font-family:var(--font-serif);font-weight:600;font-size:.9rem;line-height:1.35;letter-spacing:-.02em;color:var(--ink)}
+.adm-pop-caption span{font-size:.76rem;line-height:1.45;color:var(--ink-2);letter-spacing:.005em}
+.adm-pop-pager{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 16px;background:var(--paper);border-top:1px solid var(--line)}
+.adm-pop-arrow{width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--bronze);display:grid;place-items:center;cursor:pointer;padding:0;transition:background .22s,color .22s,border-color .22s}
+.adm-pop-arrow svg{width:14px;height:14px}
+.adm-pop-arrow:hover,.adm-pop-arrow:focus-visible{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.adm-pop-dots{display:flex;align-items:center;gap:2px}
+.adm-pop-dot{appearance:none;-webkit-appearance:none;border:0;background:none;padding:6px 4px;min-width:30px;height:30px;display:grid;place-items:center;cursor:pointer}
+.adm-pop-dot span{display:block;width:14px;height:2px;border-radius:2px;background:var(--line-2);opacity:.85;transition:width .3s ease,background .3s ease,opacity .3s ease}
+.adm-pop-dot:hover span{background:var(--ink-3)}
+.adm-pop-dot.is-active span{width:26px;background:var(--bronze);opacity:1}
+.adm-pop-dot:focus-visible,.adm-pop-arrow:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.adm-pop.concert-off .adm-pop-slide--concert,.adm-pop.concert-off .adm-pop-pager{display:none}
+@media (min-width:768px){
+  .adm-pop{padding:16px}
+  .adm-pop[data-slide="concert"] .adm-pop-card{width:min(560px,90vw)}
+  .adm-pop[data-slide="admissions"] .adm-pop-card{width:min(680px,90vw)}
+  .adm-pop-top{padding:28px 32px 24px}
+  .adm-pop-top h2{font-size:clamp(1.5rem,2.4vw,1.85rem)}
+  .adm-pop-top p{font-size:.92rem}
+  .adm-pop-body{padding:22px 32px 24px}
+  .adm-pop-list div{grid-template-columns:94px minmax(0,1fr);gap:14px;padding:12px 0;font-size:.92rem}
+  .adm-pop-list dt{font-size:.84rem}
+  .adm-pop-actions{gap:12px;margin-top:20px}
+  .adm-pop-actions .btn{padding:13px 14px;font-size:.88rem}
+  .adm-pop-foot{padding:12px 32px;font-size:.8rem}
+  .adm-pop-caption{padding:12px 22px 12px}
+  .adm-pop-caption strong{font-size:1.05rem}
+  .adm-pop-caption span{font-size:.86rem}
+  .adm-pop-pager{gap:18px;padding:9px 16px}
+  .adm-pop-arrow{width:34px;height:34px}
+  .adm-pop-arrow svg{width:15px;height:15px}
+  .adm-pop-dot{min-width:34px;height:32px}
+  .adm-pop-dot span{width:16px}
+  .adm-pop-dot.is-active span{width:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  .adm-pop-card,.adm-pop-slides,.adm-pop-slide,.adm-pop-dot span{transition:none!important}
+  .adm-pop-festive .snow-drift,.adm-pop-festive .snow-drift-2{animation:none}
+}
