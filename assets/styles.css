@@ -1058,7 +1058,7 @@ section[id]{scroll-margin-top:112px}
 @media (max-width:820px){.channel-strip{grid-template-columns:1fr}.cs-list{grid-template-columns:1fr}}
 .sns-note{margin-top:10px;font-size:.78rem;line-height:1.7;color:var(--ink-3);letter-spacing:-.01em}
 
-/* old bright SNS button rules neutralised to brand palette (in case any remain) */
+/* old bright SNS button rules neutralized to brand palette (in case any remain) */
 .sns-btn{color:var(--forest);border-color:var(--forest);background:var(--card);box-shadow:none}
 .sns-btn:hover{background:var(--forest);color:var(--cream);border-color:var(--forest)}
 .sns-btn.sns-yt{color:var(--bronze);border-color:var(--line-2);background:var(--card)}

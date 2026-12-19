@@ -62,7 +62,7 @@
     },
     museum: {
       no:'04', sub:'Book City · The heart of Asian letters and art', name:'Architecture & Art of the Book City', kicker:'Beautiful architecture and art become the classroom',
-      body:'Paju Book City, a centre of Asian letters, art and information, gathers buildings designed by world-renowned architects, museums and publishers. Walking through Paju Book City, students meet architecture, exhibitions, performances and docent experiences as part of ordinary days.',
+      body:'Paju Book City, a center of Asian letters, art and information, gathers buildings designed by world-renowned architects, museums and publishers. Walking through Paju Book City, students meet architecture, exhibitions, performances and docent experiences as part of ordinary days.',
       photo:'../../images/campus-2.jpg', alt:'The eco-deck of Paju Book City and its surrounding architecture',
       learn:['Docent career experience','Art classes linked to exhibitions','Studying landmark buildings and spaces','Exploring the work of curators and writers'],
       foot:'The Book City\'s world-class architecture and art flow naturally into the curriculum.'
