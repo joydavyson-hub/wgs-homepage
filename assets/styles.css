@@ -1080,6 +1080,41 @@ body.menu-open .float-adm{display:none}
 
 /* about · wetland lead (2026-12-19): keep the gold eyebrow legible over the bright reed bank */
 .photo-lead .photo-eyebrow{color:#E7CCA0;text-shadow:0 1px 2px rgba(6,12,9,.9),0 0 10px rgba(6,12,9,.75)}
+/* a touch deeper bottom-left scrim (desktop overlay only) — photo stays airy, type reads crisply */
+@media (min-width:721px){
+  .photo-lead .photo-frame{position:relative}
+  .photo-lead .photo-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(115% 92% at 0% 100%,rgba(5,11,9,.56) 0%,rgba(5,11,9,.32) 40%,rgba(5,11,9,0) 74%)}
+  .photo-lead .photo-cap{background:linear-gradient(to top,rgba(7,14,11,.93) 0%,rgba(7,14,11,.68) 42%,rgba(7,14,11,0) 100%)}
+}
+
+/* home · #heroBand 2nd slide = campus-twilight.jpg (1217×800 inside a 1920/945 frame): keep sky, building, bridge and water */
+.hb-slide[data-fit="twilight"]{object-position:center 78%}
+@media (max-width:700px){.hb-slide[data-fit="twilight"]{object-position:center 72%}}
+
+/* home · hero NYT frame (2026-12-19): warm ivory gallery mat, slightly larger, gentle brightness lift (CSS only) */
+@media (min-width:981px){.hero-in{grid-template-columns:minmax(0,1fr) 296px;gap:46px}}
+.hero-photo{aspect-ratio:6/7;padding:11px;background:#F4EFE6;border:1px solid rgba(201,164,114,.55);border-radius:3px;box-shadow:0 28px 66px rgba(0,0,0,.42),0 10px 24px rgba(0,0,0,.26);overflow:hidden}
+.hero-photo img{filter:brightness(1.09) contrast(1.04) saturate(1.04);object-position:center 46%}
+.hero-photo::after{inset:11px}
+.hero-photo figcaption{left:11px;right:11px;bottom:11px}
+@media (max-width:980px){.hero-photo{aspect-ratio:6/7}}
+
+/* ============ about · NYT press pair: article capture + stair photograph (2026-12-19) ============ */
+.press{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.press-media{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:#fff;border-right:1px solid var(--line)}
+.press-fig{aspect-ratio:auto;display:flex;flex-direction:column;min-width:0;background:#fff}
+.press-fig + .press-fig{border-left:1px solid var(--line)}
+.press-fig img{display:block;width:100%;height:auto;object-fit:cover}
+.press-fig--article img{aspect-ratio:530/610;object-position:center top}
+.press-fig--photo img{aspect-ratio:940/1093;object-position:center 52%}
+.press-cap{margin-top:auto;padding:9px 12px 10px;font-family:var(--font-serif);font-size:.68rem;font-weight:500;letter-spacing:.01em;color:var(--bronze);background:var(--card);border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[lang="en"] .press-cap{font-family:var(--font-lat);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase}
+@media (max-width:860px){
+  .press{grid-template-columns:1fr}
+  .press-media{grid-template-columns:1fr;border-right:0;border-bottom:1px solid var(--line)}
+  .press-fig + .press-fig{border-left:0;border-top:1px solid var(--line)}
+  .press-cap{font-size:.64rem}
+}
 
 /* chairman's greeting eyebrow */
 .greet-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-family:var(--font-serif);font-size:.8rem;font-weight:600;letter-spacing:.12em;color:var(--bronze)}
@@ -1107,11 +1142,19 @@ html[lang="en"] .greet-eyebrow{font-family:var(--font-lat);font-size:.6rem;font-
 .adm-pop-hint.is-on{opacity:.94;visibility:visible;transform:translateX(-50%) translateY(0);transition:opacity .35s ease,transform .35s ease,visibility 0s}
 .adm-pop.concert-off .adm-pop-slide--concert{display:none}
 .adm-pop.admissions-off .adm-pop-slide--admissions{display:none}
+/* 2026-12-19: poster-first concert card — wider (about 92.5vh tall), slim one-line caption, slim footer */
 @media (min-width:768px){
-  .adm-pop{padding:16px}
-  .adm-pop[data-slide="concert"] .adm-pop-card{width:min(620px,90vw,calc(min(77vh,800px) * 460 / 646))}
-  .adm-pop[data-slide="concert"] .adm-pop-poster-frame{width:100%}
-  .adm-pop[data-slide="admissions"] .adm-pop-card{width:min(780px,90vw)}
+  .adm-pop{padding:12px}
+  .adm-pop-card{border-radius:16px}
+  .adm-pop[data-slide="concert"] .adm-pop-card{width:min(580px,94vw,calc((92.5vh - 70px) * 460 / 646));border-radius:18px;border:1px solid rgba(201,164,114,.34);background:#0A0A2A;box-shadow:0 46px 100px -32px rgba(3,5,22,.9),0 20px 46px -16px rgba(3,5,22,.55),0 0 0 1px rgba(255,255,255,.05)}
+  .adm-pop[data-slide="concert"] .adm-pop-poster-frame{width:100%;background:#0A0A2A}
+  .adm-pop[data-slide="concert"] .adm-pop-close{top:14px;right:14px;width:36px;height:36px;font-size:16px;border-color:rgba(255,255,255,.4);background:rgba(8,10,30,.52);box-shadow:0 4px 14px rgba(3,5,22,.35)}
+  .adm-pop[data-slide="concert"] .adm-pop-caption{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 8px;padding:7px 14px 8px;background:#0C0C30;border-top:1px solid rgba(201,164,114,.46);text-align:center}
+  .adm-pop[data-slide="concert"] .adm-pop-caption strong{flex:none;font-size:clamp(.78rem,.92vw,.88rem);line-height:1.45;letter-spacing:-.01em;color:#F7F1E3}
+  .adm-pop[data-slide="concert"] .adm-pop-caption span{min-width:0;font-size:clamp(.68rem,.8vw,.77rem);line-height:1.45;color:rgba(243,236,221,.76);white-space:nowrap}
+  .adm-pop[data-slide="concert"] .adm-pop-caption span::before{content:"·";margin-right:6px;color:rgba(201,164,114,.9)}
+  .adm-pop[data-slide="concert"] .adm-pop-foot{min-height:36px;padding:5px 16px;font-size:.72rem;border-top:1px solid rgba(201,164,114,.4)}
+  .adm-pop[data-slide="admissions"] .adm-pop-card{width:min(760px,92vw)}
   .adm-pop-close{top:16px;right:16px;width:38px;height:38px;font-size:18px}
   .adm-pop-top{padding:38px 44px 30px}
   .adm-pop-badge{font-size:11px;padding:4px 12px;margin-bottom:14px}
