@@ -1066,14 +1066,14 @@ section[id]{scroll-margin-top:112px}
 .sns-btn.sns-yt:hover{color:var(--cream);background:var(--forest);border-color:var(--forest)}
 .sns-btn.sns-yt:hover svg{color:var(--cream)}
 
-/* single fixed admissions button (mobile) */
-.float-adm{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:65;display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:999px;background:var(--forest);color:var(--cream);border:1px solid rgba(201,164,114,.55);box-shadow:0 12px 30px -16px rgba(10,22,17,.65);font-size:.8rem;letter-spacing:.01em;transition:background .25s,color .25s,transform .25s}
+/* single fixed admissions button (mobile) — raised above in-app browsers' own bottom-right “↑” top button (NAVER app etc.) so the two never overlap */
+.float-adm{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(70px + env(safe-area-inset-bottom));z-index:65;display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:999px;background:var(--forest);color:var(--cream);border:1px solid rgba(201,164,114,.55);box-shadow:0 12px 30px -16px rgba(10,22,17,.65);font-size:.8rem;letter-spacing:.01em;transition:background .25s,color .25s,transform .25s}
 .float-adm:hover{background:var(--bronze);color:#141C17;transform:translateY(-2px)}
 .float-adm svg{width:14px;height:14px;flex:none}
 @media (min-width:861px){.float-adm{display:none}}
 body.menu-open .float-adm{display:none}
 @media print{.float-adm{display:none!important}}
-@media (max-width:860px){.site-foot{padding-bottom:calc(78px + env(safe-area-inset-bottom))}}
+@media (max-width:860px){.site-foot{padding-bottom:calc(134px + env(safe-area-inset-bottom))}}
 
 /* lightbox single-photo mode (campus spot photo) */
  .lb.single .lb-prev,.lb.single .lb-next{display:none}
