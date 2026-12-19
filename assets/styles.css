@@ -1176,12 +1176,13 @@ html[lang="en"] .greet-eyebrow{font-family:var(--font-lat);font-size:.6rem;font-
 }
 
 /* ============ header wordmark: official 함렛 + Cinzel lockup (2026-12-19) ============ */
-/* same three lines on KR·EN pages: 경기도교육청 등록 대안학교 / 지혜의숲학교 / WISDOM GLOBAL SCHOOL.
-   every glyph is its own span, so space-between makes all three lines flush left & right. */
+/* same three lines on KR·EN pages: 경기도교육청 등록 대안학교 / 지혜의숲학교 / Wisdom Global School (title case).
+   every glyph is its own span, so space-between makes all three lines flush left & right.
+   2026-12-19: text-transform:none so Cinzel renders W/G/S full cap and the rest small caps, matching the official wordmark. */
 .brand-txt{gap:3px}
 .brand-txt small{font-family:"Noto Sans KR",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:500;font-size:10px;line-height:1.15;color:#1D3A30;letter-spacing:0}
 .brand-txt strong{font-family:Hahmlet,"Nanum Myeongjo",serif;font-weight:700;font-size:18.5px;line-height:1.12;color:#132720;letter-spacing:0}
-.brand-txt em{font-family:Cinzel,"Bodoni Moda",serif;font-weight:600;font-size:10.5px;line-height:1.15;text-transform:uppercase;color:#806743;letter-spacing:0}
+.brand-txt em{font-family:Cinzel,"Bodoni Moda",serif;font-weight:600;font-size:10.5px;line-height:1.15;text-transform:none;color:#806743;letter-spacing:0}
 @media (max-width:480px){
   .brand-txt small{font-size:9px}
   .brand-txt strong{font-size:16.5px}
