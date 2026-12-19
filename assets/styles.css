@@ -1078,6 +1078,9 @@ body.menu-open .float-adm{display:none}
 /* lightbox single-photo mode (campus spot photo) */
  .lb.single .lb-prev,.lb.single .lb-next{display:none}
 
+/* about · wetland lead (2026-12-19): keep the gold eyebrow legible over the bright reed bank */
+.photo-lead .photo-eyebrow{color:#E7CCA0;text-shadow:0 1px 2px rgba(6,12,9,.9),0 0 10px rgba(6,12,9,.75)}
+
 /* chairman's greeting eyebrow */
 .greet-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-family:var(--font-serif);font-size:.8rem;font-weight:600;letter-spacing:.12em;color:var(--bronze)}
 .greet-eyebrow::before{content:"";width:24px;height:1px;background:currentColor;opacity:.7;flex:none}
