@@ -684,6 +684,7 @@
       }
       window.setTimeout(function(){
         animating = false;
+        syncHeight(true);
         schedule();
       }, FADE);
     }, FADE + GAP);
@@ -705,6 +706,19 @@
     window.requestAnimationFrame(function(){ pop.classList.add('open'); });
     window.requestAnimationFrame(function(){ syncHeight(false); });
     schedule();
+  }
+
+  /* the card width eases between the two slide layouts, so keep the stage height
+     matched to the slide that is actually on screen once the width settles */
+  if(window.ResizeObserver && stage){
+    var ro = new ResizeObserver(function(){
+      if(animating || !concertOn) return;
+      var h = slides[active] ? slides[active].offsetHeight : 0;
+      if(h && Math.abs(h - parseFloat(stage.style.height || 0)) > 1){
+        stage.style.height = h + 'px';
+      }
+    });
+    for(var ri=0; ri<slides.length; ri++) ro.observe(slides[ri]);
   }
 
   var posterImg = pop.querySelector('.adm-pop-poster img');
