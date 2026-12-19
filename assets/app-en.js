@@ -862,13 +862,14 @@
   var items = Array.prototype.slice.call(grid.querySelectorAll('.gal-item'));
 
   var LABEL = {
-    all:'School Gallery', xmas:'Christmas Concert', bio:'Biodiversity Day',
+    all:'School Gallery', xmas:'Christmas Concert', thanksgiving:'Thanksgiving', bio:'School ESG',
     camp:'Life & Universe Camp', culture:'Arts & School Days'
   };
   var NOTES = {
     all:'Moments of school life, gathered by event',
     xmas:'The December Christmas Concert — the stage, the ensemble, the chorus, the whole-school curtain call and the library tree photo spot',
-    bio:'May, the UN International Day for Biological Diversity — the opening ensemble and the art exhibition',
+    thanksgiving:'Thanksgiving — making ornaments and the shared table, harvest hats and our Thanksgiving',
+    bio:'School ESG — the UN International Day of Biological Diversity, the seminar and ensemble, and plogging around our neighborhood',
     camp:'Life & Space Camp · Science — solution and circuit experiments, cell transport presentations',
     culture:'Arts and school days — spring group photographs, artworks and lettering, chapel, the flea market, harvest experiences'
   };
