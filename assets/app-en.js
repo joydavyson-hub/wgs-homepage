@@ -869,7 +869,7 @@
     all:'Moments of school life, gathered by event',
     xmas:'The December Christmas Concert — the stage, the ensemble, the chorus, the whole-school curtain call and the library tree photo spot',
     thanksgiving:'Thanksgiving — making ornaments and the shared table, harvest hats and our Thanksgiving',
-    bio:'School ESG — the UN International Day of Biological Diversity, the seminar and ensemble, and plogging around our neighborhood',
+    bio:'School ESG — the UN International Day of Biological Diversity, the ESG Social Contribution Seminar with orchestra, ensemble and art exhibition, and plogging around our neighborhood',
     camp:'Life & Space Camp · Science — solution and circuit experiments, cell transport presentations',
     culture:'Arts and school days — spring group photographs, artworks and lettering, chapel, the flea market, harvest experiences'
   };
