@@ -127,7 +127,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="../../assets/styles.css?v=835c0e22">
+<link rel="stylesheet" href="../../assets/styles.css?v=3a41ad70">
 </head>
 <body>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -343,7 +343,7 @@
         </div>
         <div>
           <h2>Admissions Consultation Request Form</h2>
-          <p class="lead">Tell us briefly about your child and what you are hoping for. Our Admissions Office will be in touch to arrange an in-person consultation, and we will talk through the school properly when we meet. What you write is saved on this device, and after submitting you can send it by email or print it for your records.</p>
+          <p class="lead">Tell us briefly about your child and what you are hoping for. Our Admissions Office will be in touch to arrange an in-person consultation, and we will talk through the school properly when we meet. What you write is saved on this device; when you submit, your request is sent to the Admissions Office automatically, and you can print or copy it for your records.</p>
         </div>
       </div>
 
@@ -397,12 +397,14 @@
               </div>
               <div class="field">
                 <label class="fl" for="h-phone">Phone number <span class="req">Required</span></label>
-                <input id="h-phone" name="hPhone" type="tel" required placeholder="e.g. 010-1234-5678" inputmode="tel">
+                <input id="h-phone" name="hPhone" type="tel" required placeholder="e.g. 010-1234-5678" inputmode="tel" autocomplete="tel" aria-describedby="hPhoneErr">
+                <p class="field-err" id="hPhoneErr" role="alert" hidden></p>
               </div>
             </div>
             <div class="field">
               <label class="fl" for="h-email">Email <span class="req">Required</span></label>
-              <input id="h-email" name="hEmail" type="email" required placeholder="name@example.com" inputmode="email">
+              <input id="h-email" name="hEmail" type="email" required placeholder="name@example.com" inputmode="email" autocomplete="email" aria-describedby="hEmailErr">
+              <p class="field-err" id="hEmailErr" role="alert" hidden></p>
             </div>
             <div class="field">
               <label class="fl" for="h-when">Preferred in-person consultation time</label>
@@ -449,7 +451,7 @@
           </div>
           <div class="aside-card">
             <h4>Please note</h4>
-            <p>What you write is saved as a draft on this device. After submitting, press “Send by email” to complete your application.</p>
+            <p>What you write is saved as a draft on this device. Pressing “Send request” sends your request to the Admissions Office automatically; if the connection is unavailable, you can still send it with “Send by email”.</p>
           </div>
         </aside>
       </div>
@@ -462,6 +464,7 @@
           <span class="lat">Request Received</span>
         </div>
         <h2>Your request has been received.</h2>
+        <div class="rc-status" id="afStatus" role="status" aria-live="polite" hidden></div>
         <p class="rc-lead">Please check the details below and send them to the school by email. The admissions office will review them and arrange a consultation.</p>
         <p class="rc-no"><em>Reference</em> <span id="afNo">—</span></p>
         <dl class="rc-rows" id="afRows"></dl>
@@ -631,6 +634,6 @@
   </figure>
 </div>
 
-<script src="../../assets/app-en.js?v=65316262"></script>
+<script src="../../assets/app-en.js?v=3334bc5d"></script>
 </body>
 </html>

@@ -368,6 +368,42 @@
   var record = null;
   var fields = Array.prototype.slice.call(form.querySelectorAll('input,select,textarea'));
 
+  /* ---------- 2026-12-20: automatic submission (FormSubmit) · inline validation ---------- */
+  var ENDPOINT = 'https://formsubmit.co/ajax/admissions@wgs.kr';
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var submitLabel = submitBtn ? submitBtn.textContent.trim() : '';
+  var phoneEl = document.getElementById('h-phone');
+  var emailEl = document.getElementById('h-email');
+  var sending = false;
+  var sendSeq = 0;
+  var touched = false;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+  var PHONE_KR_RE = /^01[016789]\d{7,8}$/;
+  var MSG = {
+    formError: 'Please check the required fields.',
+    phoneRequired: 'Please enter a phone number.',
+    phoneInvalid: 'Please enter a valid phone number (e.g. +82 10 1234 5678 or 010-1234-5678).',
+    emailRequired: 'Please enter your email address.',
+    emailInvalid: 'Please enter a valid email address (e.g. name@example.com).',
+    sendingBtn: 'Sending…',
+    okMain: 'Your admissions consultation request has been sent to the Admissions Office (admissions@wgs.kr). We will review it and contact you individually.',
+    okSub: 'We will be in touch to arrange an in-person consultation. You can print or copy the details below for your records.',
+    warnMain: 'We could not complete the automatic submission. Please send your request using one of the options below.',
+    warnSub: 'The automatic submission server is unavailable at the moment. Please press “Send by email” below, or call 031-955-1995.',
+    warnActivation: 'The first submission may require a one-time confirmation in the school mailbox. Once confirmed, automatic submission will start. For now, please also send your request with “Send by email” or call 031-955-1995.',
+    warnInterrupted: 'We could not confirm whether your request was sent. Please send it with “Send by email” below, or call 031-955-1995.'
+  };
+  var TEXT = {
+    legacyTitle: 'Your request has been received.',
+    legacyLead: 'Please check the details below and send them to the school by email. The admissions office will review them and arrange a consultation.',
+    legacyAttach: 'If available, please attach a copy of the student’s most recent school record (PDF or photo) to the email — it helps us prepare a deeper consultation.',
+    okTitle: 'Your request has been received.',
+    okLead: 'Your admissions consultation request has been sent to the Admissions Office (admissions@wgs.kr). Please check the details below.',
+    okAttach: 'If available, please send a copy of the student’s most recent school record (PDF or photo) to admissions@wgs.kr — it helps us prepare a deeper consultation.',
+    warnTitle: 'Please send your request.',
+    warnLead: 'Please check the details below and send them to admissions@wgs.kr using “Send by email” or “Copy details”.'
+  };
+
   function g(k){ try { return window.localStorage.getItem(KEY + k); } catch(e){ return null; } }
   function s(k, v){ try { window.localStorage.setItem(KEY + k, v); } catch(e){} }
   function d(k){ try { window.localStorage.removeItem(KEY + k); } catch(e){} }
@@ -384,12 +420,60 @@
     flash._t = setTimeout(function(){ savedBadge.classList.remove('on'); }, 1600);
   }
 
+  function digitsOf(v){ return String(v == null ? '' : v).replace(/\D/g, ''); }
+  function setErr(boxId, message){
+    var box = document.getElementById(boxId);
+    if(!box) return;
+    box.textContent = message || '';
+    box.hidden = !message;
+  }
+  function errVisible(boxId){
+    var b = document.getElementById(boxId);
+    return !!(b && !b.hidden);
+  }
+  function validatePhone(v){
+    var s2 = String(v || '').trim();
+    if(!s2) return MSG.phoneRequired;
+    if(!/^[0-9+\-().\s]+$/.test(s2)) return MSG.phoneInvalid;
+    var dg = digitsOf(s2);
+    if(PHONE_KR_RE.test(dg)) return '';
+    if(s2.charAt(0) === '+' && dg.length >= 8 && dg.length <= 15) return '';
+    return MSG.phoneInvalid;
+  }
+  function validateEmail(v){
+    var s2 = String(v || '').trim();
+    if(!s2) return MSG.emailRequired;
+    if(/[^\x00-\x7F]/.test(s2) || s2.length > 254) return MSG.emailInvalid;
+    if(!EMAIL_RE.test(s2) || s2.indexOf('..') >= 0) return MSG.emailInvalid;
+    return '';
+  }
+  function checkPhone(show){
+    var m = validatePhone(phoneEl ? phoneEl.value : '');
+    if(show || m) setErr('hPhoneErr', m);
+    if(phoneEl){ if(m) phoneEl.setAttribute('aria-invalid', 'true'); else phoneEl.removeAttribute('aria-invalid'); }
+    return !m;
+  }
+  function checkEmail(show){
+    var m = validateEmail(emailEl ? emailEl.value : '');
+    if(show || m) setErr('hEmailErr', m);
+    if(emailEl){ if(m) emailEl.setAttribute('aria-invalid', 'true'); else emailEl.removeAttribute('aria-invalid'); }
+    return !m;
+  }
+  function liveCheck(el){
+    if(!el) return;
+    if(el === phoneEl && (touched || errVisible('hPhoneErr'))) checkPhone(true);
+    else if(el === emailEl && (touched || errVisible('hEmailErr'))) checkEmail(true);
+  }
+
   function onEdit(e){
     var el = e.target;
     if(!el.name) return;
     s(el.name, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value);
     if(el.name === 'hMotive'){ count(); }
-    if(el.getAttribute('aria-invalid') === 'true' && el.checkValidity()){ el.removeAttribute('aria-invalid'); }
+    if(el.getAttribute('aria-invalid') === 'true' && el !== phoneEl && el !== emailEl && el.checkValidity()){
+      el.removeAttribute('aria-invalid');
+    }
+    liveCheck(el);
     flash();
   }
 
@@ -397,6 +481,14 @@
     if(!el.name) return;
     el.addEventListener('input', onEdit);
     el.addEventListener('change', onEdit);
+  });
+  [phoneEl, emailEl].forEach(function(el){
+    if(!el) return;
+    el.addEventListener('blur', function(){
+      if(!(el.value || '').trim()) return;
+      if(el === phoneEl) checkPhone(false);
+      else checkEmail(false);
+    });
   });
 
   function restore(){
@@ -495,7 +587,73 @@
     ].join('\n');
   }
 
-  function render(r){
+  /* FormSubmit(table) fields — labels match CONSULT_LABEL_MAP in the sheet auto-collection script */
+  function buildPayload(r){
+    var p = {
+      _subject: 'Wisdom Global School — Admissions Consultation Request (' + r.studentName + ')',
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: r.email || '',
+      _honey: ''
+    };
+    p['Reference number'] = r.no;
+    p['Date received'] = r.date;
+    p['Type of application'] = r.type;
+    p['Year group'] = r.grade;
+    p['Student name'] = r.studentName;
+    if(r.birth) p['Date of birth'] = r.birth;
+    if(r.school) p['Current (or previous) school'] = r.school;
+    p['Guardian name'] = r.parentName;
+    p['Phone number'] = r.phone;
+    p['Email'] = r.email;
+    p['Consultation'] = 'in person';
+    if(r.when) p['Preferred in-person consultation time'] = r.when;
+    if(r.motive) p['About the student and reasons for applying'] = r.motive;
+    p['Consent to the collection and use of personal information'] = 'agreed';
+    return p;
+  }
+
+  function applySendState(state, detail){
+    var st = document.getElementById('afStatus');
+    var h2 = receipt.querySelector('h2');
+    var lead = receipt.querySelector('.rc-lead');
+    var attach = receipt.querySelector('.rc-attach span:last-child');
+    if(!st || !h2 || !lead) return;
+    if(state === 'legacy' || state === 'sending'){
+      st.hidden = true;
+      h2.textContent = TEXT.legacyTitle;
+      lead.textContent = TEXT.legacyLead;
+      if(attach) attach.textContent = TEXT.legacyAttach;
+      return;
+    }
+    st.hidden = false;
+    st.className = 'rc-status ' + (state === 'ok' ? 'is-ok' : 'is-warn');
+    st.innerHTML = '';
+    var main = document.createElement('strong');
+    main.className = 'rc-status-main';
+    var sub = document.createElement('span');
+    sub.className = 'rc-status-sub';
+    if(state === 'ok'){
+      main.textContent = MSG.okMain;
+      sub.textContent = MSG.okSub;
+      h2.textContent = TEXT.okTitle;
+      lead.textContent = TEXT.okLead;
+      if(attach) attach.textContent = TEXT.okAttach;
+    } else {
+      main.textContent = MSG.warnMain;
+      if(detail === 'activation') sub.textContent = MSG.warnActivation;
+      else if(detail === 'interrupted') sub.textContent = MSG.warnInterrupted;
+      else sub.textContent = MSG.warnSub;
+      h2.textContent = TEXT.warnTitle;
+      lead.textContent = TEXT.warnLead;
+      if(attach) attach.textContent = TEXT.legacyAttach;
+    }
+    st.appendChild(main);
+    st.appendChild(sub);
+  }
+
+  function paint(r){
+    record = r;
     document.getElementById('afNo').textContent = r.no;
     var html = '';
     rowsOf(r).forEach(function(row){
@@ -505,33 +663,122 @@
     var subject = 'Wisdom Global School — Admissions Consultation Request (' + r.studentName + ')';
     document.getElementById('afMail').setAttribute('href',
       'mailto:admissions@wgs.kr?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(mailBody(r)));
+    applySendState(r.sendStatus || 'legacy', r.sendDetail || '');
   }
 
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var first = null;
-    fields.forEach(function(f){
-      f.removeAttribute('aria-invalid');
-      if(!f.checkValidity()){
-        f.setAttribute('aria-invalid','true');
-        if(!first) first = f;
-      }
-    });
-    if(first){
-      msg.hidden = false;
-      try { first.reportValidity(); } catch(err){}
-      first.focus();
-      return;
-    }
-    msg.hidden = true;
-    record = build();
-    try { window.localStorage.setItem(KEY + 'receipt', JSON.stringify(record)); } catch(err){}
-    clearDraft();
-    render(record);
+  function showReceipt(r){
+    paint(r);
     grid.hidden = true;
     receipt.hidden = false;
     var top = document.getElementById('apply').getBoundingClientRect().top + window.pageYOffset - 70;
     window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+
+  function setSubmitting(on){
+    if(submitBtn){
+      submitBtn.disabled = !!on;
+      if(on) submitBtn.setAttribute('aria-disabled', 'true');
+      else submitBtn.removeAttribute('aria-disabled');
+      submitBtn.textContent = on ? MSG.sendingBtn : submitLabel;
+    }
+    if(on) form.setAttribute('aria-busy', 'true');
+    else form.removeAttribute('aria-busy');
+  }
+
+  function clearInvalid(){
+    fields.forEach(function(f){ f.removeAttribute('aria-invalid'); });
+    setErr('hPhoneErr', '');
+    setErr('hEmailErr', '');
+  }
+
+  function focusFirst(el){
+    if(!el) return;
+    var box = (el.closest && el.closest('.field')) || el;
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    catch(err){ try { box.scrollIntoView(); } catch(e2){} }
+    if(el.focus){
+      try { el.focus({ preventScroll: true }); } catch(err){ try { el.focus(); } catch(e2){} }
+    }
+  }
+
+  function validateAll(){
+    var bad = null;
+    function first(el){ if(!bad) bad = el; }
+    var typeEl = form.querySelector('input[name="hType"]:checked');
+    if(!typeEl){
+      var radios = form.querySelectorAll('input[name="hType"]');
+      for(var i = 0; i < radios.length; i++){ radios[i].setAttribute('aria-invalid', 'true'); }
+      if(radios[0]) first(radios[0]);
+    }
+    ['hGrade','hStudent','hParent'].forEach(function(n){
+      var el = form.elements[n];
+      if(!el) return;
+      if(!String(el.value || '').trim()){ el.setAttribute('aria-invalid', 'true'); first(el); }
+    });
+    if(!checkPhone(true)) first(phoneEl);
+    if(!checkEmail(true)) first(emailEl);
+    var agree = form.elements['hAgree'];
+    if(agree && !agree.checked){ agree.setAttribute('aria-invalid', 'true'); first(agree); }
+    return bad;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(sending) return;
+    clearInvalid();
+    touched = true;
+    var bad = validateAll();
+    if(bad){
+      msg.hidden = false;
+      msg.textContent = MSG.formError;
+      focusFirst(bad);
+      return;
+    }
+    msg.hidden = true;
+    var rec = build();
+    rec.sendStatus = 'sending';
+    record = rec;
+    try { window.localStorage.setItem(KEY + 'receipt', JSON.stringify(rec)); } catch(err){}
+    sending = true;
+    var seq = ++sendSeq;
+    setSubmitting(true);
+    var finish = function(state, detail){
+      if(seq !== sendSeq) return;
+      sending = false;
+      setSubmitting(false);
+      rec.sendStatus = state;
+      rec.sendDetail = detail || '';
+      if(state === 'ok'){ clearDraft(); }
+      try { window.localStorage.setItem(KEY + 'receipt', JSON.stringify(rec)); } catch(err){}
+      showReceipt(rec);
+    };
+    var payload = buildPayload(rec);
+    var ctrl = null, timer = null;
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    };
+    if(typeof AbortController !== 'undefined'){
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function(){ try { ctrl.abort(); } catch(err){} }, 15000);
+    }
+    fetch(ENDPOINT, opts).then(function(res){
+      return res.text().then(function(text){
+        if(timer) clearTimeout(timer);
+        var data = null;
+        try { data = JSON.parse(text); } catch(err){}
+        var success = res.ok && data && (data.success === true || String(data.success).toLowerCase() === 'true');
+        if(success){ finish('ok'); return; }
+        var hay = String(text || '') + ' ' + ((data && data.message) ? data.message : '');
+        finish('fallback', /activation/i.test(hay) ? 'activation' : 'response');
+      });
+    }).catch(function(err){
+      if(timer) clearTimeout(timer);
+      var aborted = err && (err.name === 'AbortError' || String(err).indexOf('abort') >= 0);
+      finish('fallback', aborted ? 'timeout' : 'network');
+    });
   });
 
   document.getElementById('afPrint').addEventListener('click', function(){
@@ -578,9 +825,15 @@
     }
     armed = false;
     resetBtn.textContent = 'Start a new request';
+    sendSeq++;
+    sending = false;
+    setSubmitting(false);
     d('receipt');
     record = null;
     clearDraft();
+    clearInvalid();
+    touched = false;
+    msg.hidden = true;
     receipt.hidden = true;
     grid.hidden = false;
     var top = document.getElementById('apply').getBoundingClientRect().top + window.pageYOffset - 70;
@@ -592,8 +845,13 @@
   try { stored = window.localStorage.getItem(KEY + 'receipt'); } catch(err){}
   if(stored){
     try {
-      record = JSON.parse(stored);
-      if(record && record.no){ render(record); grid.hidden = true; receipt.hidden = false; }
+      var saved = JSON.parse(stored);
+      if(saved && saved.no){
+        if(saved.sendStatus === 'sending'){ saved.sendStatus = 'fallback'; saved.sendDetail = 'interrupted'; }
+        paint(saved);
+        grid.hidden = true;
+        receipt.hidden = false;
+      }
     } catch(err){ record = null; }
   }
 })();

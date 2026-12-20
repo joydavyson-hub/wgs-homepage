@@ -127,7 +127,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="../assets/styles.css?v=835c0e22">
+<link rel="stylesheet" href="../assets/styles.css?v=3a41ad70">
 </head>
 <body>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -343,7 +343,7 @@
         </div>
         <div>
           <h2>입학상담 신청서</h2>
-          <p class="lead">상담을 원하시면 몇 가지만 적어 주세요. 남겨 주신 내용으로 입학처에서 연락드려 대면 상담 일정을 잡아 드리고, 그 자리에서 학교 이야기를 자세히 나눕니다. 작성 중인 내용은 이 기기에 임시 저장되며, 신청 후 학교 메일로 보내거나 인쇄해 남길 수 있습니다.</p>
+          <p class="lead">상담을 원하시면 몇 가지만 적어 주세요. 남겨 주신 내용으로 입학처에서 연락드려 대면 상담 일정을 잡아 드리고, 그 자리에서 학교 이야기를 자세히 나눕니다. 작성 중인 내용은 이 기기에 임시 저장되며, ‘입학상담 신청서’를 제출하시면 입학처로 자동 접수됩니다. 접수 내용은 인쇄하거나 복사해 남길 수 있습니다.</p>
         </div>
       </div>
 
@@ -397,12 +397,14 @@
               </div>
               <div class="field">
                 <label class="fl" for="h-phone">연락처 <span class="req">필수</span></label>
-                <input id="h-phone" name="hPhone" type="tel" required placeholder="010-0000-0000" inputmode="tel">
+                <input id="h-phone" name="hPhone" type="tel" required placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" aria-describedby="hPhoneErr">
+                <p class="field-err" id="hPhoneErr" role="alert" hidden></p>
               </div>
             </div>
             <div class="field">
               <label class="fl" for="h-email">이메일 <span class="req">필수</span></label>
-              <input id="h-email" name="hEmail" type="email" required placeholder="name@example.com" inputmode="email">
+              <input id="h-email" name="hEmail" type="email" required placeholder="name@example.com" inputmode="email" autocomplete="email" aria-describedby="hEmailErr">
+              <p class="field-err" id="hEmailErr" role="alert" hidden></p>
             </div>
             <div class="field">
               <label class="fl" for="h-when">희망 대면 상담 일시</label>
@@ -449,7 +451,7 @@
           </div>
           <div class="aside-card">
             <h4>안내</h4>
-            <p>작성 중인 내용은 이 기기에 임시 저장됩니다. 제출 후 ‘학교 메일로 보내기’로 전송하시면 접수가 완료됩니다.</p>
+            <p>작성 중인 내용은 이 기기에 임시 저장됩니다. ‘입학상담 신청서’ 제출 시 입학처로 자동 접수되며, 연결이 어려울 때는 ‘학교 메일로 보내기’로 보내실 수 있습니다.</p>
           </div>
         </aside>
       </div>
@@ -462,6 +464,7 @@
           <span class="lat">Request Received</span>
         </div>
         <h2>상담 신청이 접수되었습니다.</h2>
+        <div class="rc-status" id="afStatus" role="status" aria-live="polite" hidden></div>
         <p class="rc-lead">아래 내용을 확인하신 뒤 학교 메일로 보내 주세요. 입학처에서 확인한 뒤 연락드려 대면 상담 일정을 안내해 드립니다.</p>
         <p class="rc-no"><em>접수번호</em> <span id="afNo">—</span></p>
         <dl class="rc-rows" id="afRows"></dl>
@@ -631,6 +634,6 @@
   </figure>
 </div>
 
-<script src="../assets/app-ko.js?v=1c740100"></script>
+<script src="../assets/app-ko.js?v=83c9feac"></script>
 </body>
 </html>

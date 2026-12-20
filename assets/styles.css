@@ -961,6 +961,20 @@ html[lang="ko"] .sas-cmp--art h4 .en{font-family:var(--font-serif);font-size:.68
 .m-lang .sep{color:var(--line-2)}
 @media (max-width:1130px){.lang-switch{font-size:.7rem;gap:5px}}
 
+/* 2026-12-20: consultation form auto-send — inline errors + receipt status */
+.field-err{margin-top:6px;font-size:.72rem;line-height:1.55;color:#9E3B2E;display:flex;align-items:flex-start;gap:6px}
+.field-err::before{content:"";flex:none;width:5px;height:5px;margin-top:.55em;border-radius:50%;background:#9E3B2E}
+.field-err[hidden]{display:none}
+.rc-status{margin-top:16px;padding:13px 15px;border:1px solid rgba(168,122,71,.45);border-radius:3px;background:rgba(168,122,71,.07)}
+.rc-status[hidden]{display:none}
+.rc-status-main{display:block;font-family:inherit;font-weight:600;font-size:.88rem;line-height:1.55;letter-spacing:-.01em;color:var(--ink)}
+.rc-status-sub{display:block;margin-top:4px;font-size:.74rem;line-height:1.65;color:var(--ink-2)}
+.rc-status.is-ok{border-color:rgba(29,58,48,.34);background:rgba(29,58,48,.07)}
+.rc-status.is-ok .rc-status-main{color:var(--forest)}
+.rc-status.is-warn{border-color:rgba(158,59,46,.32);background:rgba(158,59,46,.05)}
+.rc-status.is-warn .rc-status-main{color:#7E3026}
+@media print{.rc-status{border-color:#999!important;background:#fff!important}.rc-status-main,.rc-status-sub{color:#111!important}}
+
 /* ============ fonts: KR / EN ============ */
 :root{
   --font-serif:Hahmlet,"Nanum Myeongjo",serif;

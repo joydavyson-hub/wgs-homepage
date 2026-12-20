@@ -368,6 +368,42 @@
   var record = null;
   var fields = Array.prototype.slice.call(form.querySelectorAll('input,select,textarea'));
 
+  /* ---------- 2026-12-20: FormSubmit 자동 접수 · 인라인 검증 ---------- */
+  var ENDPOINT = 'https://formsubmit.co/ajax/admissions@wgs.kr';
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var submitLabel = submitBtn ? submitBtn.textContent.trim() : '';
+  var phoneEl = document.getElementById('h-phone');
+  var emailEl = document.getElementById('h-email');
+  var sending = false;
+  var sendSeq = 0;
+  var touched = false;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+  var PHONE_KR_RE = /^01[016789]\d{7,8}$/;
+  var MSG = {
+    formError: '필수 항목을 확인해 주세요.',
+    phoneRequired: '연락처를 입력해 주세요.',
+    phoneInvalid: '휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)',
+    emailRequired: '이메일을 입력해 주세요.',
+    emailInvalid: '이메일 주소를 정확히 입력해 주세요. (예: name@example.com)',
+    sendingBtn: '제출 중…',
+    okMain: '입학상담 신청서가 학교 입학처(admissions@wgs.kr)로 자동 접수되었습니다. 확인 후 개별 연락드리겠습니다.',
+    okSub: '입학처에서 확인한 뒤 연락드려 대면 상담 일정을 안내해 드립니다. 아래 접수 내용은 인쇄하거나 복사해 두실 수 있습니다.',
+    warnMain: '자동 접수를 완료하지 못했습니다. 아래 방법으로 신청서를 보내 주세요.',
+    warnSub: '지금은 자동 발송 서버에 연결하지 못했습니다. 아래 ‘학교 메일로 보내기’ 버튼으로 보내 주시거나 031-955-1995로 전화해 주세요.',
+    warnActivation: '처음 사용하는 경우 학교 메일함에서 발송 확인(인증)이 한 번 필요할 수 있습니다. 인증이 끝나면 자동 접수가 시작됩니다. 지금은 아래 ‘학교 메일로 보내기’ 버튼으로 보내 주시거나 031-955-1995로 전화해 주세요.',
+    warnInterrupted: '전송 결과를 확인하지 못했습니다. 아래 ‘학교 메일로 보내기’ 버튼으로 신청서를 꼭 보내 주시거나 031-955-1995로 전화해 주세요.'
+  };
+  var TEXT = {
+    legacyTitle: '상담 신청이 접수되었습니다.',
+    legacyLead: '아래 내용을 확인하신 뒤 학교 메일로 보내 주세요. 입학처에서 확인한 뒤 연락드려 대면 상담 일정을 안내해 드립니다.',
+    legacyAttach: '최근 학기 생활기록부(PDF 또는 사진)가 준비되어 있으시면 메일에 함께 첨부해 주세요. 더 깊이 있는 상담에 도움이 됩니다.',
+    okTitle: '상담 신청이 접수되었습니다.',
+    okLead: '입학상담 신청서가 입학처(admissions@wgs.kr)로 자동 접수되었습니다. 아래 접수 내용을 확인해 주세요.',
+    okAttach: '최근 학기 생활기록부(PDF 또는 사진)가 준비되어 있으시면 admissions@wgs.kr로 보내 주세요. 더 깊이 있는 상담에 도움이 됩니다.',
+    warnTitle: '상담 신청서를 전송해 주세요.',
+    warnLead: '아래 내용을 확인하신 뒤 ‘학교 메일로 보내기’ 또는 ‘내용 복사’로 admissions@wgs.kr에 보내 주시면 접수가 완료됩니다.'
+  };
+
   function g(k){ try { return window.localStorage.getItem(KEY + k); } catch(e){ return null; } }
   function s(k, v){ try { window.localStorage.setItem(KEY + k, v); } catch(e){} }
   function d(k){ try { window.localStorage.removeItem(KEY + k); } catch(e){} }
@@ -384,12 +420,58 @@
     flash._t = setTimeout(function(){ savedBadge.classList.remove('on'); }, 1600);
   }
 
+  function digitsOf(v){ return String(v == null ? '' : v).replace(/\D/g, ''); }
+  function setErr(boxId, message){
+    var box = document.getElementById(boxId);
+    if(!box) return;
+    box.textContent = message || '';
+    box.hidden = !message;
+  }
+  function errVisible(boxId){
+    var b = document.getElementById(boxId);
+    return !!(b && !b.hidden);
+  }
+  function validatePhone(v){
+    var s2 = String(v || '').trim();
+    if(!s2) return MSG.phoneRequired;
+    if(!/^[0-9+\-().\s]+$/.test(s2)) return MSG.phoneInvalid;
+    if(PHONE_KR_RE.test(digitsOf(s2))) return '';
+    return MSG.phoneInvalid;
+  }
+  function validateEmail(v){
+    var s2 = String(v || '').trim();
+    if(!s2) return MSG.emailRequired;
+    if(/[^\x00-\x7F]/.test(s2) || s2.length > 254) return MSG.emailInvalid;
+    if(!EMAIL_RE.test(s2) || s2.indexOf('..') >= 0) return MSG.emailInvalid;
+    return '';
+  }
+  function checkPhone(show){
+    var m = validatePhone(phoneEl ? phoneEl.value : '');
+    if(show || m) setErr('hPhoneErr', m);
+    if(phoneEl){ if(m) phoneEl.setAttribute('aria-invalid', 'true'); else phoneEl.removeAttribute('aria-invalid'); }
+    return !m;
+  }
+  function checkEmail(show){
+    var m = validateEmail(emailEl ? emailEl.value : '');
+    if(show || m) setErr('hEmailErr', m);
+    if(emailEl){ if(m) emailEl.setAttribute('aria-invalid', 'true'); else emailEl.removeAttribute('aria-invalid'); }
+    return !m;
+  }
+  function liveCheck(el){
+    if(!el) return;
+    if(el === phoneEl && (touched || errVisible('hPhoneErr'))) checkPhone(true);
+    else if(el === emailEl && (touched || errVisible('hEmailErr'))) checkEmail(true);
+  }
+
   function onEdit(e){
     var el = e.target;
     if(!el.name) return;
     s(el.name, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value);
     if(el.name === 'hMotive'){ count(); }
-    if(el.getAttribute('aria-invalid') === 'true' && el.checkValidity()){ el.removeAttribute('aria-invalid'); }
+    if(el.getAttribute('aria-invalid') === 'true' && el !== phoneEl && el !== emailEl && el.checkValidity()){
+      el.removeAttribute('aria-invalid');
+    }
+    liveCheck(el);
     flash();
   }
 
@@ -397,6 +479,14 @@
     if(!el.name) return;
     el.addEventListener('input', onEdit);
     el.addEventListener('change', onEdit);
+  });
+  [phoneEl, emailEl].forEach(function(el){
+    if(!el) return;
+    el.addEventListener('blur', function(){
+      if(!(el.value || '').trim()) return;
+      if(el === phoneEl) checkPhone(false);
+      else checkEmail(false);
+    });
   });
 
   function restore(){
@@ -495,7 +585,73 @@
     ].join('\n');
   }
 
-  function render(r){
+  /* FormSubmit(표 양식)로 보낼 필드 — 라벨은 시트 자동 수집 스크립트(CONSULT_LABEL_MAP)와 맞춘다 */
+  function buildPayload(r){
+    var p = {
+      _subject: '지혜의숲학교 입학상담 신청서 (' + r.studentName + ')',
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: r.email || '',
+      _honey: ''
+    };
+    p['접수번호'] = r.no;
+    p['접수일'] = r.date;
+    p['지원 구분'] = r.type;
+    p['희망 학년'] = r.grade;
+    p['학생 성명'] = r.studentName;
+    if(r.birth) p['생년월일'] = r.birth;
+    if(r.school) p['현 재학(예정) 학교'] = r.school;
+    p['보호자 성명'] = r.parentName;
+    p['연락처'] = r.phone;
+    p['이메일'] = r.email;
+    p['희망 상담'] = '대면 상담';
+    if(r.when) p['희망 대면 상담 일시'] = r.when;
+    if(r.motive) p['학생 소개 및 지원 동기'] = r.motive;
+    p['개인정보 수집·이용 동의'] = '동의함';
+    return p;
+  }
+
+  function applySendState(state, detail){
+    var st = document.getElementById('afStatus');
+    var h2 = receipt.querySelector('h2');
+    var lead = receipt.querySelector('.rc-lead');
+    var attach = receipt.querySelector('.rc-attach span:last-child');
+    if(!st || !h2 || !lead) return;
+    if(state === 'legacy' || state === 'sending'){
+      st.hidden = true;
+      h2.textContent = TEXT.legacyTitle;
+      lead.textContent = TEXT.legacyLead;
+      if(attach) attach.textContent = TEXT.legacyAttach;
+      return;
+    }
+    st.hidden = false;
+    st.className = 'rc-status ' + (state === 'ok' ? 'is-ok' : 'is-warn');
+    st.innerHTML = '';
+    var main = document.createElement('strong');
+    main.className = 'rc-status-main';
+    var sub = document.createElement('span');
+    sub.className = 'rc-status-sub';
+    if(state === 'ok'){
+      main.textContent = MSG.okMain;
+      sub.textContent = MSG.okSub;
+      h2.textContent = TEXT.okTitle;
+      lead.textContent = TEXT.okLead;
+      if(attach) attach.textContent = TEXT.okAttach;
+    } else {
+      main.textContent = MSG.warnMain;
+      if(detail === 'activation') sub.textContent = MSG.warnActivation;
+      else if(detail === 'interrupted') sub.textContent = MSG.warnInterrupted;
+      else sub.textContent = MSG.warnSub;
+      h2.textContent = TEXT.warnTitle;
+      lead.textContent = TEXT.warnLead;
+      if(attach) attach.textContent = TEXT.legacyAttach;
+    }
+    st.appendChild(main);
+    st.appendChild(sub);
+  }
+
+  function paint(r){
+    record = r;
     document.getElementById('afNo').textContent = r.no;
     var html = '';
     rowsOf(r).forEach(function(row){
@@ -505,33 +661,122 @@
     var subject = '지혜의숲학교 입학상담 신청서 (' + r.studentName + ')';
     document.getElementById('afMail').setAttribute('href',
       'mailto:admissions@wgs.kr?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(mailBody(r)));
+    applySendState(r.sendStatus || 'legacy', r.sendDetail || '');
   }
 
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var first = null;
-    fields.forEach(function(f){
-      f.removeAttribute('aria-invalid');
-      if(!f.checkValidity()){
-        f.setAttribute('aria-invalid','true');
-        if(!first) first = f;
-      }
-    });
-    if(first){
-      msg.hidden = false;
-      try { first.reportValidity(); } catch(err){}
-      first.focus();
-      return;
-    }
-    msg.hidden = true;
-    record = build();
-    try { window.localStorage.setItem(KEY + 'receipt', JSON.stringify(record)); } catch(err){}
-    clearDraft();
-    render(record);
+  function showReceipt(r){
+    paint(r);
     grid.hidden = true;
     receipt.hidden = false;
     var top = document.getElementById('apply').getBoundingClientRect().top + window.pageYOffset - 70;
     window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+
+  function setSubmitting(on){
+    if(submitBtn){
+      submitBtn.disabled = !!on;
+      if(on) submitBtn.setAttribute('aria-disabled', 'true');
+      else submitBtn.removeAttribute('aria-disabled');
+      submitBtn.textContent = on ? MSG.sendingBtn : submitLabel;
+    }
+    if(on) form.setAttribute('aria-busy', 'true');
+    else form.removeAttribute('aria-busy');
+  }
+
+  function clearInvalid(){
+    fields.forEach(function(f){ f.removeAttribute('aria-invalid'); });
+    setErr('hPhoneErr', '');
+    setErr('hEmailErr', '');
+  }
+
+  function focusFirst(el){
+    if(!el) return;
+    var box = (el.closest && el.closest('.field')) || el;
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    catch(err){ try { box.scrollIntoView(); } catch(e2){} }
+    if(el.focus){
+      try { el.focus({ preventScroll: true }); } catch(err){ try { el.focus(); } catch(e2){} }
+    }
+  }
+
+  function validateAll(){
+    var bad = null;
+    function first(el){ if(!bad) bad = el; }
+    var typeEl = form.querySelector('input[name="hType"]:checked');
+    if(!typeEl){
+      var radios = form.querySelectorAll('input[name="hType"]');
+      for(var i = 0; i < radios.length; i++){ radios[i].setAttribute('aria-invalid', 'true'); }
+      if(radios[0]) first(radios[0]);
+    }
+    ['hGrade','hStudent','hParent'].forEach(function(n){
+      var el = form.elements[n];
+      if(!el) return;
+      if(!String(el.value || '').trim()){ el.setAttribute('aria-invalid', 'true'); first(el); }
+    });
+    if(!checkPhone(true)) first(phoneEl);
+    if(!checkEmail(true)) first(emailEl);
+    var agree = form.elements['hAgree'];
+    if(agree && !agree.checked){ agree.setAttribute('aria-invalid', 'true'); first(agree); }
+    return bad;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(sending) return;
+    clearInvalid();
+    touched = true;
+    var bad = validateAll();
+    if(bad){
+      msg.hidden = false;
+      msg.textContent = MSG.formError;
+      focusFirst(bad);
+      return;
+    }
+    msg.hidden = true;
+    var rec = build();
+    rec.sendStatus = 'sending';
+    record = rec;
+    try { window.localStorage.setItem(KEY + 'receipt', JSON.stringify(rec)); } catch(err){}
+    sending = true;
+    var seq = ++sendSeq;
+    setSubmitting(true);
+    var finish = function(state, detail){
+      if(seq !== sendSeq) return;
+      sending = false;
+      setSubmitting(false);
+      rec.sendStatus = state;
+      rec.sendDetail = detail || '';
+      if(state === 'ok'){ clearDraft(); }
+      try { window.localStorage.setItem(KEY + 'receipt', JSON.stringify(rec)); } catch(err){}
+      showReceipt(rec);
+    };
+    var payload = buildPayload(rec);
+    var ctrl = null, timer = null;
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    };
+    if(typeof AbortController !== 'undefined'){
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function(){ try { ctrl.abort(); } catch(err){} }, 15000);
+    }
+    fetch(ENDPOINT, opts).then(function(res){
+      return res.text().then(function(text){
+        if(timer) clearTimeout(timer);
+        var data = null;
+        try { data = JSON.parse(text); } catch(err){}
+        var success = res.ok && data && (data.success === true || String(data.success).toLowerCase() === 'true');
+        if(success){ finish('ok'); return; }
+        var hay = String(text || '') + ' ' + ((data && data.message) ? data.message : '');
+        finish('fallback', /activation/i.test(hay) ? 'activation' : 'response');
+      });
+    }).catch(function(err){
+      if(timer) clearTimeout(timer);
+      var aborted = err && (err.name === 'AbortError' || String(err).toLowerCase().indexOf('abort') >= 0);
+      finish('fallback', aborted ? 'timeout' : 'network');
+    });
   });
 
   document.getElementById('afPrint').addEventListener('click', function(){
@@ -578,9 +823,15 @@
     }
     armed = false;
     resetBtn.textContent = '새 상담 신청';
+    sendSeq++;
+    sending = false;
+    setSubmitting(false);
     d('receipt');
     record = null;
     clearDraft();
+    clearInvalid();
+    touched = false;
+    msg.hidden = true;
     receipt.hidden = true;
     grid.hidden = false;
     var top = document.getElementById('apply').getBoundingClientRect().top + window.pageYOffset - 70;
@@ -592,8 +843,13 @@
   try { stored = window.localStorage.getItem(KEY + 'receipt'); } catch(err){}
   if(stored){
     try {
-      record = JSON.parse(stored);
-      if(record && record.no){ render(record); grid.hidden = true; receipt.hidden = false; }
+      var saved = JSON.parse(stored);
+      if(saved && saved.no){
+        if(saved.sendStatus === 'sending'){ saved.sendStatus = 'fallback'; saved.sendDetail = 'interrupted'; }
+        paint(saved);
+        grid.hidden = true;
+        receipt.hidden = false;
+      }
     } catch(err){ record = null; }
   }
 })();
