@@ -1057,14 +1057,16 @@ section[id]{scroll-margin-top:112px}
 .sns-btn.sns-yt:hover{color:var(--cream);background:var(--forest);border-color:var(--forest)}
 .sns-btn.sns-yt:hover svg{color:var(--cream)}
 
-/* single fixed admissions button (mobile) — raised above in-app browsers' own bottom-right “↑” top button (NAVER app etc.) so the two never overlap */
-.float-adm{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(70px + env(safe-area-inset-bottom));z-index:65;display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:999px;background:var(--forest);color:var(--cream);border:1px solid rgba(201,164,114,.55);box-shadow:0 12px 30px -16px rgba(10,22,17,.65);font-size:.8rem;letter-spacing:.01em;transition:background .25s,color .25s,transform .25s}
-.float-adm:hover{background:var(--bronze);color:#141C17;transform:translateY(-2px)}
-.float-adm svg{width:14px;height:14px;flex:none}
+/* single fixed admissions button (mobile) — 2026-12-20 refined: slim frosted capsule, still raised above in-app browsers' own bottom-right “↑” top button (NAVER app etc.) so the two never overlap; app JS toggles .is-hidden to fade it out (opacity 0, translateY 8px, pointer-events none) as soon as the footer enters the viewport or the page nears its end, so footer contacts are never covered */
+.float-adm{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(70px + env(safe-area-inset-bottom));z-index:65;display:inline-flex;align-items:center;gap:6px;padding:8px 13px 8px 12px;border-radius:999px;background:rgba(22,39,34,.88);color:#F6F1E7;border:1px solid rgba(201,164,114,.42);box-shadow:0 10px 24px -14px rgba(10,22,17,.62),0 1px 0 rgba(255,255,255,.07) inset;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:.72rem;line-height:1.15;font-weight:500;letter-spacing:.02em;opacity:1;visibility:visible;transform:translateY(0);transition:opacity .34s ease,transform .34s ease,visibility 0s linear 0s,background .25s ease,color .25s ease}
+.float-adm:hover,.float-adm:focus-visible{background:var(--bronze);color:#141C17;transform:translateY(-2px)}
+.float-adm svg{width:12px;height:12px;flex:none}
+.float-adm.is-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .34s ease,transform .34s ease,visibility 0s linear .34s,background .25s ease,color .25s ease}
+.float-adm.is-hidden:hover,.float-adm.is-hidden:focus-visible{transform:translateY(8px)}
 @media (min-width:861px){.float-adm{display:none}}
 body.menu-open .float-adm{display:none}
 @media print{.float-adm{display:none!important}}
-@media (max-width:860px){.site-foot{padding-bottom:calc(134px + env(safe-area-inset-bottom))}}
+@media (max-width:860px){.site-foot{padding-bottom:calc(56px + env(safe-area-inset-bottom))}}
 
 /* lightbox single-photo mode (campus spot photo) */
  .lb.single .lb-prev,.lb.single .lb-next{display:none}
@@ -1278,3 +1280,19 @@ html[lang="en"] .greet-eyebrow{font-family:var(--font-lat);font-size:.6rem;font-
   .cls-tabs{max-width:100%;flex-wrap:wrap}
   .cur-panel .curr-table{font-size:.76rem}
 }
+
+/* ============ 2026-12-20 editorial tone unification (CSS only — original image files untouched) ============ */
+/* Restrained magazine grade for the representative photography: a hair calmer saturation, a touch of contrast,
+   and a slight lift so nothing goes dark or muddy against the warm ivory #F6F1E7 · deep green #162722 palette.
+   Preserved untouched: .hero-photo img (NYT ivory mat: brightness(1.09) contrast(1.04) saturate(1.04)) and
+   .hb-slide[data-fit="sunset"] (heroBand waterfront sunset panorama). */
+.photo-frame img{filter:saturate(.94) contrast(1.04) brightness(1.02)}
+.photo-lead .photo-frame img{filter:saturate(.93) contrast(1.04) brightness(1.015)}
+.photo-frame img[src$="campus-twilight.jpg"]{filter:saturate(.84) contrast(1.03) brightness(1.06)}
+.photo-frame img[src$="campus-1.jpg"]{filter:saturate(.86) contrast(1.03) brightness(1.02)}
+.photo-frame img[src$="bookcity-skyline.jpg"]{filter:saturate(.95) contrast(1.05) brightness(1.01)}
+.photo-frame img[src$="wide-1.jpg"]{filter:saturate(.92) contrast(1.04) brightness(1.015)}
+.hb-slide[data-fit="hanok"],.hb-slide[data-fit="lib"]{filter:saturate(.95) contrast(1.04) brightness(1.03)}
+.pv-media img{filter:saturate(.94) contrast(1.04) brightness(1.015)}
+.sd-photo img{filter:saturate(.94) contrast(1.04) brightness(1.015)}
+.scene-img img{filter:saturate(.94) contrast(1.04) brightness(1.015)}

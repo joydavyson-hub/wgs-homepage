@@ -1033,3 +1033,46 @@
     else if(e.key === 'ArrowRight'){ e.preventDefault(); render(idx + 1); }
   });
 })();
+
+/* ---------- mobile admissions chip: gentle fade-out as the footer comes into view (2026-12-20) ---------- */
+(function(){
+  "use strict";
+  var chip = document.querySelector('.float-adm');
+  var foot = document.querySelector('footer.site-foot');
+  if(!chip || !foot) return;
+  var ticking = false;
+  function setHidden(hidden){
+    if(chip.classList.contains('is-hidden') === hidden) return;
+    chip.classList.toggle('is-hidden', hidden);
+    if(hidden){
+      chip.setAttribute('aria-hidden', 'true');
+      chip.setAttribute('tabindex', '-1');
+    } else {
+      chip.removeAttribute('aria-hidden');
+      chip.removeAttribute('tabindex');
+    }
+  }
+  function update(){
+    ticking = false;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var doc = document.documentElement;
+    var footTop = foot.getBoundingClientRect().top;
+    var atEnd = (window.pageYOffset || doc.scrollTop || 0) + vh >= doc.scrollHeight - 8;
+    setHidden(footTop < vh + 8 || atEnd);
+  }
+  function request(){
+    if(ticking) return;
+    ticking = true;
+    if(window.requestAnimationFrame){ window.requestAnimationFrame(update); }
+    else { window.setTimeout(update, 16); }
+  }
+  window.addEventListener('scroll', request, {passive:true});
+  window.addEventListener('resize', request, {passive:true});
+  window.addEventListener('orientationchange', function(){ window.setTimeout(request, 120); });
+  window.addEventListener('load', update);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(){ update(); }, {threshold:0, rootMargin:'0px 0px 8px 0px'});
+    io.observe(foot);
+  }
+  update();
+})();
