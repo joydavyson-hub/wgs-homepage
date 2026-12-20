@@ -1009,15 +1009,20 @@ section[id]{scroll-margin-top:112px}
 .foot-connect p{font-size:.8rem;line-height:1.72;color:rgba(243,236,221,.58);margin-bottom:14px;letter-spacing:-.01em}
 .sns-icons{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 22px}
 .sns-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-/* 2026-12-20 steering: ringless SNS icons — no circle border/background, larger 27px glyph in a
-   40px centered hit area, label centered underneath. .foot-col a{display:block} outranks
-   .sns-ico, so the footer override is spelled out. */
+/* 2026-12-20 steering: ringless SNS icons — no circle border/background, 27px glyph in a 40px
+   centered hit area for the /contact/ visit block (label centered underneath).
+   .foot-col a{display:block} outranks .sns-ico, so the footer override is spelled out. */
 .sns-ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:0;background:none;line-height:1;color:var(--bronze-2);transition:color .28s ease,transform .28s ease}
-.foot-col .sns-ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:0;background:none;line-height:1;font-size:1rem;color:var(--bronze-2)}
+.foot-col .sns-ico{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;padding:0;border:0;border-radius:0;background:none;line-height:1;font-size:1rem;color:var(--bronze-2)}
 .sns-ico svg{display:block;width:27px;height:27px;flex:none}
 .sns-ico:hover,.sns-ico:focus-visible,.foot-col .sns-ico:hover,.foot-col .sns-ico:focus-visible{color:#F7F1E3;transform:translateY(-2px)}
 .sns-name{display:block;font-family:var(--font-lat);font-size:.56rem;letter-spacing:.1em;line-height:1.2;text-align:center;text-transform:uppercase;color:rgba(243,236,221,.76);white-space:nowrap}
-.foot-connect .sns-icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;justify-items:center;gap:10px 6px;max-width:264px}
+/* 2026-12-20 steering (NYU golden ratio): footer Follow Us — labels removed, 22px icons on one
+   left-aligned row 22px apart; 32px touch targets, first pulled 5px left so the 22px glyph's left
+   edge lines up exactly with the “공식 채널에서…” paragraph above. */
+.foot-connect .sns-icons{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:22px;max-width:none}
+.foot-connect .sns-ico svg{width:22px;height:22px}
+.foot-connect .sns-icons .sns-ico:first-child{margin-left:-5px}
 @media (max-width:900px){
   .site-foot .foot-grid{grid-template-columns:1fr 1fr;gap:28px 22px}
   .site-foot .foot-brand{grid-column:1 / -1}
