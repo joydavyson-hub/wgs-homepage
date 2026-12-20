@@ -640,7 +640,7 @@
     } else {
       main.textContent = MSG.warnMain;
       if(detail === 'activation') sub.textContent = MSG.warnActivation;
-      else if(detail === 'interrupted') sub.textContent = MSG.warnInterrupted;
+      else if(detail === 'interrupted' || detail === 'timeout') sub.textContent = MSG.warnInterrupted;
       else sub.textContent = MSG.warnSub;
       h2.textContent = TEXT.warnTitle;
       lead.textContent = TEXT.warnLead;
@@ -760,7 +760,7 @@
     if(typeof AbortController !== 'undefined'){
       ctrl = new AbortController();
       opts.signal = ctrl.signal;
-      timer = setTimeout(function(){ try { ctrl.abort(); } catch(err){} }, 15000);
+      timer = setTimeout(function(){ try { ctrl.abort(); } catch(err){} }, 25000);
     }
     fetch(ENDPOINT, opts).then(function(res){
       return res.text().then(function(text){
