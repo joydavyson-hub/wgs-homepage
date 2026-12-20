@@ -1205,7 +1205,7 @@ html[lang="en"] .greet-eyebrow{font-family:var(--font-lat);font-size:.6rem;font-
 }
 
 /* ============ header wordmark: official 함렛 + Cinzel lockup (2026-12-19) ============ */
-/* same three lines on KR·EN pages: 경기도교육청 등록 대안학교 / 지혜의숲학교 / Wisdom Global School (title case).
+/* same three lines on KR·EN pages: 경기도교육청 등록대안교육기관 / 지혜의숲학교 / Wisdom Global School (title case).
    every glyph is its own span, so space-between makes all three lines flush left & right.
    2026-12-19: text-transform:none so Cinzel renders W/G/S full cap and the rest small caps, matching the official wordmark. */
 .brand-txt{gap:3px}
@@ -1364,4 +1364,37 @@ html[lang="en"] .news-all{font-family:var(--font-lat);font-size:.72rem;letter-sp
 @media (prefers-color-scheme:dark){
   .news-card{background:var(--card)}
   .news-cat{background:rgba(12,20,17,.86);color:var(--cream)}
+}
+
+/* ============ admissions FAQ (2026-12-20): native <details> accordion ============ */
+.faq-sec{padding-top:clamp(52px,6.4vw,88px)}
+.faq-list{max-width:940px;border-top:1px solid var(--line-2)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item summary{display:flex;align-items:baseline;gap:18px;padding:22px 2px;cursor:pointer;list-style:none;position:relative}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::marker{content:""}
+.faq-item summary:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.faq-no{font-family:var(--font-lat);font-size:.74rem;letter-spacing:.12em;color:var(--bronze);min-width:24px;flex:none}
+.faq-q{flex:1;font-family:var(--font-serif);font-weight:500;font-size:1.06rem;line-height:1.55;letter-spacing:-.02em;color:var(--ink);word-break:keep-all;transition:color .25s}
+.faq-item summary:hover .faq-q{color:var(--bronze)}
+.faq-ico{position:relative;width:16px;height:16px;flex:none;color:var(--ink-3);align-self:center;margin-top:2px}
+.faq-ico::before,.faq-ico::after{content:"";position:absolute;background:currentColor;left:0;top:50%}
+.faq-ico::before{width:16px;height:1px;transform:translateY(-50%)}
+.faq-ico::after{width:1px;height:16px;left:50%;top:0;transform:translateX(-50%);transition:opacity .3s}
+.faq-item[open] .faq-ico::after{opacity:0}
+.faq-a{padding:0 42px 26px 42px;font-size:.9rem;line-height:1.88;color:var(--ink-2);word-break:keep-all}
+.faq-a p+p{margin-top:10px}
+.faq-a a{color:var(--ink);border-bottom:1px solid var(--bronze);transition:color .2s,border-color .2s}
+.faq-a a:hover{color:var(--bronze);border-color:var(--bronze)}
+.faq-strong{color:var(--ink);font-weight:600}
+.faq-foot{max-width:940px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:.8rem;line-height:1.75;color:var(--ink-3)}
+.faq-foot a{color:var(--bronze);border-bottom:1px solid rgba(168,122,71,.45)}
+html[lang="en"] .faq-q{letter-spacing:-.012em}
+@media (max-width:760px){
+  .faq-item summary{gap:12px;padding:18px 0}
+  .faq-q{font-size:1rem;line-height:1.56}
+  .faq-a{padding:0 0 22px 36px;font-size:.88rem;line-height:1.86}
+}
+@media (prefers-reduced-motion:reduce){
+  .faq-q,.faq-ico::after{transition:none!important}
 }
