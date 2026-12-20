@@ -472,7 +472,7 @@
     var motive = r.motive || '—';
     if(motive.length > 1200){ motive = motive.slice(0, 1200) + ' …(truncated)'; }
     return [
-      '[Wisdom Global School — Consultation & Application]',
+      '[Wisdom Global School — Admissions Consultation Request]',
       'Reference number: ' + r.no,
       'Date received: ' + r.date,
       '',
@@ -502,7 +502,7 @@
       html += '<div class="rc-row"><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
     });
     document.getElementById('afRows').innerHTML = html;
-    var subject = 'Wisdom Global School — Consultation & Application (' + r.studentName + ')';
+    var subject = 'Wisdom Global School — Admissions Consultation Request (' + r.studentName + ')';
     document.getElementById('afMail').setAttribute('href',
       'mailto:admissions@wgs.kr?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(mailBody(r)));
   }

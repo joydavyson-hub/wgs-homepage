@@ -472,7 +472,7 @@
     var motive = r.motive || '—';
     if(motive.length > 1200){ motive = motive.slice(0, 1200) + ' …(이하 생략)'; }
     return [
-      '[지혜의숲학교 입학상담 · 지원 신청]',
+      '[지혜의숲학교 입학상담 신청서]',
       '접수번호: ' + r.no,
       '접수일: ' + r.date,
       '',
@@ -502,7 +502,7 @@
       html += '<div class="rc-row"><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
     });
     document.getElementById('afRows').innerHTML = html;
-    var subject = '지혜의숲학교 입학상담 · 지원 신청 (' + r.studentName + ')';
+    var subject = '지혜의숲학교 입학상담 신청서 (' + r.studentName + ')';
     document.getElementById('afMail').setAttribute('href',
       'mailto:admissions@wgs.kr?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(mailBody(r)));
   }
