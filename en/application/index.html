@@ -1110,6 +1110,22 @@ body{letter-spacing:-.004em}
   #appReceipt .app-docs li,#appReceipt .app-docs p{color:#333!important}
   @page{margin:16mm}
 }
+/* 2026-12-20: birth dropdowns, inline validation, auto-send status */
+.birth-row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px}
+.birth-row select{min-width:0;padding-left:11px;padding-right:26px;background-position:right 9px center}
+@media (max-width:380px){.birth-row{gap:6px}.birth-row select{padding-left:9px;padding-right:22px;font-size:.86rem;background-position:right 7px center}}
+.field-err{margin-top:6px;font-size:.72rem;line-height:1.55;color:#9E3B2E;display:flex;align-items:flex-start;gap:6px}
+.field-err::before{content:"";flex:none;width:5px;height:5px;margin-top:.55em;border-radius:50%;background:#9E3B2E}
+.field-err[hidden]{display:none}
+.rc-status{margin-top:16px;padding:13px 15px;border:1px solid rgba(168,122,71,.45);border-radius:3px;background:rgba(168,122,71,.07)}
+.rc-status[hidden]{display:none}
+.rc-status-main{display:block;font-family:inherit;font-weight:600;font-size:.88rem;line-height:1.55;letter-spacing:-.01em;color:var(--ink)}
+.rc-status-sub{display:block;margin-top:4px;font-size:.74rem;line-height:1.65;color:var(--ink-2)}
+.rc-status.is-ok{border-color:rgba(29,58,48,.34);background:rgba(29,58,48,.07)}
+.rc-status.is-ok .rc-status-main{color:var(--forest)}
+.rc-status.is-warn{border-color:rgba(158,59,46,.32);background:rgba(158,59,46,.05)}
+.rc-status.is-warn .rc-status-main{color:#7E3026}
+@media print{.rc-status{border-color:#999!important;background:#fff!important}.rc-status-main,.rc-status-sub{color:#111!important}}
 </style>
 <style id="wgs-rec-css">
 /* 2026-12-20: recommendation PDF downloads (hidden application pages) */
@@ -1296,8 +1312,81 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
             </div>
             <div class="field-row">
               <div class="field">
-                <label class="fl" for="fBirth">Date of birth <span class="req">Required</span></label>
-                <input id="fBirth" name="fBirth" type="date" required>
+                <label class="fl" for="fBirthY">Date of birth <span class="req">Required</span></label>
+                <div class="birth-row" role="group" aria-label="Date of birth">
+                  <select id="fBirthY" name="fBirthY" aria-label="Birth year" aria-describedby="fBirthErr" autocomplete="bday-year" required>
+                    <option value="">Year</option>
+                  <option value="2022">2022</option>
+                  <option value="2021">2021</option>
+                  <option value="2020">2020</option>
+                  <option value="2019">2019</option>
+                  <option value="2018">2018</option>
+                  <option value="2017">2017</option>
+                  <option value="2016">2016</option>
+                  <option value="2015">2015</option>
+                  <option value="2014">2014</option>
+                  <option value="2013">2013</option>
+                  <option value="2012">2012</option>
+                  <option value="2011">2011</option>
+                  <option value="2010">2010</option>
+                  <option value="2009">2009</option>
+                  <option value="2008">2008</option>
+                  <option value="2007">2007</option>
+                  <option value="2006">2006</option>
+                  <option value="2005">2005</option>
+                  </select>
+                  <select id="fBirthM" name="fBirthM" aria-label="Birth month" aria-describedby="fBirthErr" autocomplete="bday-month" required>
+                    <option value="">Month</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                  <option value="11">11</option>
+                  <option value="12">12</option>
+                  </select>
+                  <select id="fBirthD" name="fBirthD" aria-label="Birth day" aria-describedby="fBirthErr" autocomplete="bday-day" required>
+                    <option value="">Day</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                  <option value="11">11</option>
+                  <option value="12">12</option>
+                  <option value="13">13</option>
+                  <option value="14">14</option>
+                  <option value="15">15</option>
+                  <option value="16">16</option>
+                  <option value="17">17</option>
+                  <option value="18">18</option>
+                  <option value="19">19</option>
+                  <option value="20">20</option>
+                  <option value="21">21</option>
+                  <option value="22">22</option>
+                  <option value="23">23</option>
+                  <option value="24">24</option>
+                  <option value="25">25</option>
+                  <option value="26">26</option>
+                  <option value="27">27</option>
+                  <option value="28">28</option>
+                  <option value="29">29</option>
+                  <option value="30">30</option>
+                  <option value="31">31</option>
+                  </select>
+                </div>
+                <input type="hidden" id="fBirth" name="fBirth">
+                <p class="field-err" id="fBirthErr" role="alert" hidden></p>
               </div>
               <div class="field">
                 <label class="fl" for="fGender">Gender</label>
@@ -1336,16 +1425,19 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
             <div class="field-row">
               <div class="field">
                 <label class="fl" for="fPhone">Phone <span class="req">Required</span></label>
-                <input id="fPhone" name="fPhone" type="tel" required placeholder="+82 10 0000 0000" inputmode="tel" autocomplete="tel">
+                <input id="fPhone" name="fPhone" type="tel" required placeholder="+82 10 0000 0000" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="fPhoneErr">
+                <p class="field-err" id="fPhoneErr" role="alert" hidden></p>
               </div>
               <div class="field">
                 <label class="fl" for="fEmail">Email <span class="req">Required</span></label>
-                <input id="fEmail" name="fEmail" type="email" required placeholder="name@example.com" inputmode="email" autocomplete="email">
+                <input id="fEmail" name="fEmail" type="email" required placeholder="name@example.com" inputmode="email" autocomplete="email" aria-describedby="fEmailErr">
+                <p class="field-err" id="fEmailErr" role="alert" hidden></p>
               </div>
             </div>
             <div class="field">
               <label class="fl" for="fEmergency">Emergency contact <span class="opt">Optional</span></label>
-              <input id="fEmergency" name="fEmergency" type="tel" placeholder="A number to reach if we cannot get through" inputmode="tel">
+              <input id="fEmergency" name="fEmergency" type="tel" placeholder="A number to reach if we cannot get through" inputmode="tel" maxlength="20" aria-describedby="fEmergencyErr">
+              <p class="field-err" id="fEmergencyErr" role="alert" hidden></p>
             </div>
           </div>
 
@@ -1388,7 +1480,7 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
           <div class="af-actions">
             <button class="btn btn-forest" type="submit">Submit application</button>
             <span class="saved-badge" id="savedBadge" hidden>Draft saved</span>
-            <span class="af-note">A reference number is issued on submit;<br>your application is complete once it is sent by email.</span>
+            <span class="af-note">Submitting sends your application directly to<br>admissions@wgs.kr.</span>
           </div>
         </form>
 
@@ -1434,7 +1526,7 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
           </div>
           <div class="aside-card">
             <h4>Please note</h4>
-            <p class="aside-small">This address is shared individually with families after their consultation. Please do not pass it on.<br><br>What you write is saved as a draft on this device only. After submitting, press “Send by email” to complete your application.</p>
+            <p class="aside-small">This address is shared individually with families after their consultation. Please do not pass it on.<br><br>What you write is saved as a draft on this device only. Submitting sends your application automatically to the Admissions Office; if the connection fails, you can still use “Send by email” or “Copy details”.</p>
           </div>
         </aside>
       </div>
@@ -1447,7 +1539,8 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
           <span class="lat">Application Received</span>
         </div>
         <h2>Your application has been received.</h2>
-        <p class="rc-lead">Please check the details below, then press <b>Send by email</b> to send them to admissions@wgs.kr. Once the email arrives, our Admissions Office will review it and contact you individually.</p>
+        <div class="rc-status" id="rcStatus" role="status" aria-live="polite" hidden></div>
+        <p class="rc-lead">Your application is sent automatically to admissions@wgs.kr. If automatic sending is unavailable, use <b>Send by email</b> or <b>Copy details</b> below.</p>
         <p class="rc-no"><em>Reference</em> <span id="rcNo">—</span></p>
         <dl class="rc-rows" id="rcRows"></dl>
         <div class="rc-actions">
@@ -1568,15 +1661,56 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
   var motiveCount = document.getElementById('fMotiveCount');
   var record = null;
 
+  /* ---------- 2026-12-20: birth dropdowns, strict validation, auto-send ---------- */
+  var ENDPOINT = 'https://formsubmit.co/ajax/admissions@wgs.kr';
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var submitLabel = submitBtn ? submitBtn.textContent.trim() : '';
+  var bY = document.getElementById('fBirthY');
+  var bM = document.getElementById('fBirthM');
+  var bD = document.getElementById('fBirthD');
+  var phoneEl = document.getElementById('fPhone');
+  var emailEl = document.getElementById('fEmail');
+  var emergEl = document.getElementById('fEmergency');
+  var sending = false;
+  var sendSeq = 0;
+  var touched = false;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+  var PHONE_KR_RE = /^01[016789]\d{7,8}$/;
+  var MSG = {
+    formError: 'Please check the required fields.',
+    birthRequired: 'Please select the year, month and day of birth.',
+    birthInvalid: 'Please select a valid date of birth.',
+    phoneRequired: 'Please enter a phone number.',
+    phoneInvalid: 'Please enter a valid phone number (e.g. +82 10 1234 5678 or 010-1234-5678).',
+    emailRequired: 'Please enter your email address.',
+    emailInvalid: 'Please enter a valid email address (e.g. name@example.com).',
+    emergInvalid: 'Please enter a valid phone number for the emergency contact.',
+    sendingBtn: 'Sending...',
+    statusOk: '✅ Your application has been sent automatically to the Admissions Office (admissions@wgs.kr).',
+    statusWait: 'We are confirming the automatic sending connection. Please use the buttons below to copy the details or send them by email.'
+  };
+
   var LABELS = {
-    fType: 'Type of entry', fGrade: 'Grade applied for', fName: 'Student name', fBirth: 'Date of birth',
-    fGender: 'Gender', fSchool: 'Current school', fAddr: 'Home address',
-    fGuardian: 'Guardian name', fRelation: 'Relationship', fPhone: 'Phone',
-    fEmail: 'Email', fEmergency: 'Emergency contact', fMotive: 'About the student and reason for applying',
-    fHealth: 'Health and allergies', fFaith: 'Christian philosophy of education and school rules',
-    fPrivacy: 'Personal information consent'
+    fType: 'Type of entry',
+    fGrade: 'Grade applied for',
+    fName: 'Student name',
+    fBirth: 'Date of birth',
+    fGender: 'Gender',
+    fSchool: 'Current school',
+    fAddr: 'Home address',
+    fGuardian: 'Guardian name',
+    fRelation: 'Relationship',
+    fPhone: 'Phone',
+    fEmail: 'Email',
+    fEmergency: 'Emergency contact',
+    fMotive: 'About the student and reason for applying',
+    fHealth: 'Health and allergies',
+    fFaith: 'Christian philosophy of education and school rules',
+    fPrivacy: 'Personal information consent',
   };
   var ORDER = ['fType','fGrade','fName','fBirth','fGender','fSchool','fAddr','fGuardian','fRelation','fPhone','fEmail','fEmergency','fMotive','fHealth','fFaith','fPrivacy'];
+  var AGREED = 'Agreed';
+  var NAME_DEFAULT = 'Korean';
 
   function val(id){
     if(id === 'fType'){
@@ -1585,19 +1719,58 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
     }
     var el = document.getElementById(id);
     if(!el) return '';
-    if(el.type === 'checkbox') return el.checked ? 'Agreed' : '';
+    if(el.type === 'checkbox') return el.checked ? AGREED : '';
     return (el.value || '').trim();
   }
   function nameStyle(){
     var r = form.querySelector('input[name="fNameStyle"]:checked');
-    return r ? r.value : 'Korean';
+    return r ? r.value : NAME_DEFAULT;
   }
   function updateCount(){
     if(motive && motiveCount) motiveCount.textContent = motive.value.length + ' / 1000';
   }
 
+  /* ---------- 생년월일: 년·월·일 드롭다운 + hidden #fBirth(YYYY-MM-DD) ---------- */
+  function daysInMonth(y, m){
+    if(!m) return 31;
+    var yy = y ? +y : 2000;
+    return new Date(yy, +m, 0).getDate();
+  }
+  function fillDays(){
+    if(!bD) return;
+    var max = daysInMonth(bY && bY.value, bM && bM.value);
+    var cur = bD.value;
+    bD.innerHTML = '<option value="">Day</option>';
+    for(var i = 1; i <= max; i++){
+      var o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = String(i);
+      bD.appendChild(o);
+    }
+    bD.value = (cur && +cur <= max) ? String(+cur) : '';
+  }
+  function syncBirth(){
+    var birth = document.getElementById('fBirth');
+    if(!birth || !bY || !bM || !bD) return;
+    var complete = bY.value && bM.value && bD.value;
+    birth.value = complete ? (bY.value + '-' + ('0' + bM.value).slice(-2) + '-' + ('0' + bD.value).slice(-2)) : '';
+  }
+  function setBirthFromISO(iso){
+    if(!bY || !bM || !bD) return;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if(!m){ bY.value = ''; bM.value = ''; fillDays(); bD.value = ''; syncBirth(); return; }
+    bY.value = m[1];
+    bM.value = String(+m[2]);
+    fillDays();
+    bD.value = String(+m[3]);
+    syncBirth();
+  }
+  fillDays();
+  syncBirth();
+
   var saveTimer = null;
   function saveDraft(){
+    syncBirth();
     var data = {};
     ORDER.forEach(function(id){
       if(id === 'fFaith' || id === 'fPrivacy'){
@@ -1610,6 +1783,7 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
         data[id] = e2 ? e2.value : '';
       }
     });
+    syncBirth();
     data.fNameStyle = nameStyle();
     try { window.localStorage.setItem(DRAFT, JSON.stringify(data)); } catch(err){}
     if(badge){
@@ -1636,6 +1810,7 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
       if(el.type === 'checkbox') el.checked = !!data[id];
       else el.value = data[id] || '';
     });
+    setBirthFromISO(data.fBirth || '');
     if(data.fNameStyle){
       var rs = form.querySelector('input[name="fNameStyle"][value="' + data.fNameStyle + '"]');
       if(rs) rs.checked = true;
@@ -1643,51 +1818,152 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
     updateCount();
   }
 
+  /* ---------- 인라인 유효성 검증 ---------- */
+  function digitsOf(v){ return String(v == null ? '' : v).replace(/\D/g, ''); }
+  function setInvalid(el, on){
+    if(!el) return;
+    if(on) el.setAttribute('aria-invalid', 'true');
+    else el.removeAttribute('aria-invalid');
+  }
+  function setErr(id, message){
+    var box = document.getElementById(id + 'Err');
+    if(!box) return;
+    box.textContent = message || '';
+    box.hidden = !message;
+  }
+  function errVisible(id){
+    var b = document.getElementById(id + 'Err');
+    return !!(b && !b.hidden);
+  }
+  function validateBirth(){
+    if(!bY || !bM || !bD) return '';
+    if(!bY.value || !bM.value || !bD.value) return MSG.birthRequired;
+    if(+bD.value < 1 || +bD.value > daysInMonth(bY.value, bM.value)) return MSG.birthInvalid;
+    return '';
+  }
+  function validatePhone(v, required, optionalLabel){
+    var s = String(v || '').trim();
+    if(!s) return required ? MSG.phoneRequired : '';
+    if(!/^[0-9+\-().\s]+$/.test(s)) return optionalLabel ? MSG.emergInvalid : MSG.phoneInvalid;
+    var d = digitsOf(s);
+    if(PHONE_KR_RE.test(d)) return '';
+    if(s.charAt(0) === '+' && d.length >= 8 && d.length <= 15) return '';
+    return optionalLabel ? MSG.emergInvalid : MSG.phoneInvalid;
+  }
+  function validateEmail(v, required){
+    var s = String(v || '').trim();
+    if(!s) return required ? MSG.emailRequired : '';
+    if(/[^\x00-\x7F]/.test(s) || s.length > 254) return MSG.emailInvalid;
+    if(!EMAIL_RE.test(s)) return MSG.emailInvalid;
+    if(s.indexOf('..') >= 0) return MSG.emailInvalid;
+    return '';
+  }
+  function checkBirth(show){
+    var m = validateBirth();
+    if(show || m) setErr('fBirth', m);
+    setInvalid(bY, !!m); setInvalid(bM, !!m); setInvalid(bD, !!m);
+    return !m;
+  }
+  function checkPhone(show){
+    var m = validatePhone(phoneEl ? phoneEl.value : '', true, false);
+    if(show || m) setErr('fPhone', m);
+    setInvalid(phoneEl, !!m);
+    return !m;
+  }
+  function checkEmail(show){
+    var m = validateEmail(emailEl ? emailEl.value : '', true);
+    if(show || m) setErr('fEmail', m);
+    setInvalid(emailEl, !!m);
+    return !m;
+  }
+  function checkEmerg(show){
+    var m = validatePhone(emergEl ? emergEl.value : '', false, true);
+    if(show || m) setErr('fEmergency', m);
+    setInvalid(emergEl, !!m);
+    return !m;
+  }
+  function checkNow(t){
+    if(t === bY || t === bM || t === bD) checkBirth(true);
+    else if(t === phoneEl) checkPhone(true);
+    else if(t === emailEl) checkEmail(true);
+    else if(t === emergEl) checkEmerg(true);
+  }
+  function liveCheckFor(t){
+    if(!t) return;
+    if(t === bY || t === bM || t === bD){ if(touched || errVisible('fBirth')) checkBirth(true); return; }
+    if(t === phoneEl){ if(touched || errVisible('fPhone')) checkPhone(true); return; }
+    if(t === emailEl){ if(touched || errVisible('fEmail')) checkEmail(true); return; }
+    if(t === emergEl){ if(touched || errVisible('fEmergency')) checkEmerg(true); return; }
+  }
+
   form.addEventListener('input', function(e){
-    if(e.target && e.target.getAttribute('aria-invalid') === 'true'){
-      e.target.removeAttribute('aria-invalid');
+    var t = e.target;
+    if(!t || !t.getAttribute) return;
+    if(t === motive) updateCount();
+    liveCheckFor(t);
+    if(t.getAttribute('aria-invalid') === 'true' && t !== bY && t !== bM && t !== bD &&
+       t !== phoneEl && t !== emailEl && t !== emergEl){
+      if(t.type === 'checkbox' ? t.checked : (t.value || '').trim()) t.removeAttribute('aria-invalid');
     }
-    if(e.target === motive) updateCount();
   });
   form.addEventListener('change', function(e){
-    if(e.target && e.target.getAttribute('aria-invalid') === 'true'){
-      e.target.removeAttribute('aria-invalid');
+    var t = e.target;
+    if(!t || !t.getAttribute) return;
+    if(t === bY || t === bM) fillDays();
+    if(t === bY || t === bM || t === bD) syncBirth();
+    if(t.name === 'fType'){
+      var grp = form.querySelector('[data-required-group]');
+      if(grp) grp.removeAttribute('aria-invalid');
     }
+    liveCheckFor(t);
     saveDraft();
+  });
+  [phoneEl, emailEl, emergEl].forEach(function(el){
+    if(!el) return;
+    el.addEventListener('blur', function(){
+      if((el.value || '').trim()) checkNow(el);
+    });
   });
 
   function clearInvalid(){
     Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid="true"]'), function(el){
       el.removeAttribute('aria-invalid');
     });
+    setErr('fBirth', ''); setErr('fPhone', ''); setErr('fEmail', ''); setErr('fEmergency', '');
   }
-  function firstError(){
+  function validateAll(){
     var bad = null;
-    var need = ['fGrade','fName','fBirth','fGuardian','fRelation','fPhone','fEmail'];
+    function first(el){ if(!bad) bad = el; }
     if(!val('fType')){
       var grp = form.querySelector('[data-required-group]');
-      if(grp){ grp.setAttribute('aria-invalid','true'); bad = bad || grp.querySelector('input'); }
+      if(grp){ grp.setAttribute('aria-invalid', 'true'); first(grp.querySelector('input')); }
     }
-    need.forEach(function(id){
+    ['fGrade','fName','fGuardian','fRelation'].forEach(function(id){
       var el = document.getElementById(id);
-      if(el && !(el.value || '').trim()){
-        el.setAttribute('aria-invalid','true');
-        bad = bad || el;
-      }
+      if(!el) return;
+      if(!(el.value || '').trim()){ el.setAttribute('aria-invalid', 'true'); first(el); }
+      else el.removeAttribute('aria-invalid');
     });
-    var email = document.getElementById('fEmail');
-    if(email && email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){
-      email.setAttribute('aria-invalid','true');
-      bad = bad || email;
-    }
+    if(!checkBirth(true)) first(bY);
+    if(!checkPhone(true)) first(phoneEl);
+    if(!checkEmail(true)) first(emailEl);
+    if(!checkEmerg(true)) first(emergEl);
     ['fFaith','fPrivacy'].forEach(function(id){
       var el = document.getElementById(id);
-      if(el && !el.checked){
-        el.setAttribute('aria-invalid','true');
-        if(!bad) bad = el;
-      }
+      if(!el) return;
+      if(!el.checked){ el.setAttribute('aria-invalid', 'true'); first(el); }
+      else el.removeAttribute('aria-invalid');
     });
     return bad;
+  }
+  function focusFirst(el){
+    if(!el) return;
+    var box = (el.closest && el.closest('.field')) || el;
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    catch(err){ try { box.scrollIntoView(); } catch(e2){} }
+    if(el.focus){
+      try { el.focus({ preventScroll: true }); } catch(err){ try { el.focus(); } catch(e2){} }
+    }
   }
 
   function makeNo(){
@@ -1700,6 +1976,7 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
 
   function collect(){
     var rec = { no: makeNo(), at: new Date().toISOString() };
+    syncBirth();
     ORDER.forEach(function(id){ rec[id] = val(id); });
     rec.fNameStyle = nameStyle();
     return rec;
@@ -1710,14 +1987,14 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
     dl.innerHTML = '';
     ORDER.forEach(function(id){
       if(id === 'fFaith' || id === 'fPrivacy'){
-        if(rec[id] !== 'Agreed') return;
+        if(rec[id] !== AGREED) return;
       } else if(!rec[id]) {
         return;
       }
       var row = document.createElement('div');
       row.className = 'rc-row';
       var dt = document.createElement('dt');
-      dt.textContent = LABELS[id] + (id === 'fName' ? ' (' + (rec.fNameStyle || 'Korean') + ')' : '');
+      dt.textContent = LABELS[id] + (id === 'fName' ? ' (' + (rec.fNameStyle || NAME_DEFAULT) + ')' : '');
       var dd = document.createElement('dd');
       dd.textContent = rec[id];
       row.appendChild(dt);
@@ -1733,17 +2010,48 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
     lines.push('');
     ORDER.forEach(function(id){
       if(id === 'fFaith' || id === 'fPrivacy'){
-        if(rec[id] !== 'Agreed') return;
+        if(rec[id] !== AGREED) return;
       } else if(!rec[id]) {
         return;
       }
       var text = String(rec[id]);
       if(id === 'fMotive' && text.length > 1200) text = text.slice(0, 1200) + ' …(truncated)';
-      lines.push('· ' + LABELS[id] + (id === 'fName' ? ' (' + (rec.fNameStyle || 'Korean') + ')' : '') + ': ' + text);
+      lines.push('· ' + LABELS[id] + (id === 'fName' ? ' (' + (rec.fNameStyle || NAME_DEFAULT) + ')' : '') + ': ' + text);
     });
     lines.push('');
     lines.push('I will attach the supporting documents (most recent school record, resident registration certificate, etc.) to this email.');
     return lines.join('\n');
+  }
+
+  /* ---------- 자동 발송 상태(영수증 상단) ---------- */
+  function applySendState(state, detail){
+    var st = document.getElementById('rcStatus');
+    var h2 = receipt.querySelector('h2');
+    var lead = receipt.querySelector('.rc-lead');
+    if(!st || !h2 || !lead) return;
+    if(state === 'legacy'){ st.hidden = true; return; }
+    st.hidden = false;
+    st.className = 'rc-status ' + (state === 'ok' ? 'is-ok' : 'is-warn');
+    st.innerHTML = '';
+    var main = document.createElement('strong');
+    main.className = 'rc-status-main';
+    var sub = document.createElement('span');
+    sub.className = 'rc-status-sub';
+    if(state === 'ok'){
+      main.textContent = MSG.statusOk;
+      sub.textContent = 'Our Admissions Office will review it and contact you individually. Please send supporting documents to admissions@wgs.kr or hand them in at the consultation.';
+      h2.textContent = 'Your application has been received.';
+      lead.textContent = 'Your application was sent automatically to admissions@wgs.kr. Please check the details below.';
+    } else {
+      main.textContent = MSG.statusWait;
+      if(detail === 'activation') sub.textContent = 'On first use, a one-time confirmation (activation) may be needed in the school inbox. Automatic submission will begin once it is confirmed.';
+      else if(detail === 'interrupted') sub.textContent = 'We could not confirm whether it was sent. Please use the buttons below to send your application.';
+      else sub.textContent = 'The automatic sending service could not be reached right now. Please use “Send by email” or “Copy details” to send it to admissions@wgs.kr.';
+      h2.textContent = 'Please send your application.';
+      lead.textContent = 'Please check the details below, then press “Send by email” or “Copy details” to send them to admissions@wgs.kr. Your application is complete once it is sent.';
+    }
+    st.appendChild(main);
+    st.appendChild(sub);
   }
 
   function showReceipt(rec){
@@ -1751,30 +2059,104 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
     document.getElementById('rcNo').textContent = rec.no;
     showRows(rec);
     var mail = document.getElementById('rcMail');
-    var subject = '[Wisdom Global School Application] ' + (rec.fName || '') + ' (' + rec.no + ')';
+    var subject = '[Wisdom Global School Application] ' + (rec.fName || '') + ' (' + (rec.fGrade || '') + ')';
     mail.href = 'mailto:admissions@wgs.kr?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText(rec));
+    applySendState(rec.sendStatus || 'legacy', rec.sendDetail || '');
     grid.hidden = true;
     receipt.hidden = false;
     window.scrollTo({ top: Math.max(receipt.getBoundingClientRect().top + window.pageYOffset - 80, 0), behavior: 'smooth' });
   }
 
+  function buildPayload(rec){
+    var p = {
+      _subject: '[Wisdom Global School Application] ' + (rec.fName || '') + ' (' + (rec.fGrade || '') + ')',
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: rec.fEmail || '',
+      _honey: ''
+    };
+    p['Reference No.'] = rec.no;
+    p['Submitted at'] = rec.at || '';
+    p['Language'] = 'English';
+    ORDER.forEach(function(id){
+      if(id === 'fFaith' || id === 'fPrivacy'){
+        if(rec[id] === AGREED) p[LABELS[id]] = AGREED;
+        return;
+      }
+      if(rec[id]) p[LABELS[id]] = rec[id];
+    });
+    return p;
+  }
+
+  function setSubmitting(on){
+    if(submitBtn){
+      submitBtn.disabled = !!on;
+      if(on) submitBtn.setAttribute('aria-disabled', 'true');
+      else submitBtn.removeAttribute('aria-disabled');
+      submitBtn.textContent = on ? MSG.sendingBtn : submitLabel;
+    }
+    if(on) form.setAttribute('aria-busy', 'true');
+    else form.removeAttribute('aria-busy');
+  }
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if(sending) return;
     clearInvalid();
-    var bad = firstError();
+    touched = true;
+    var bad = validateAll();
     if(bad){
       msg.hidden = false;
-      msg.textContent = 'Please check the required fields.';
-      if(bad.focus) bad.focus({ preventScroll: false });
+      msg.textContent = MSG.formError;
+      focusFirst(bad);
       return;
     }
     msg.hidden = true;
     var rec = collect();
+    rec.sendStatus = 'sending';
     try {
       window.localStorage.setItem(SAVED, JSON.stringify(rec));
       window.localStorage.removeItem(DRAFT);
     } catch(err){}
-    showReceipt(rec);
+    sending = true;
+    var seq = ++sendSeq;
+    setSubmitting(true);
+    var finish = function(state, detail){
+      if(seq !== sendSeq) return;
+      sending = false;
+      setSubmitting(false);
+      rec.sendStatus = state;
+      rec.sendDetail = detail || '';
+      try { window.localStorage.setItem(SAVED, JSON.stringify(rec)); } catch(err){}
+      showReceipt(rec);
+    };
+    var payload = buildPayload(rec);
+    var ctrl = null, timer = null;
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    };
+    if(typeof AbortController !== 'undefined'){
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function(){ try { ctrl.abort(); } catch(err){} }, 15000);
+    }
+    fetch(ENDPOINT, opts).then(function(res){
+      return res.text().then(function(text){
+        if(timer) clearTimeout(timer);
+        var data = null;
+        try { data = JSON.parse(text); } catch(err){}
+        var success = res.ok && data && (data.success === true || String(data.success).toLowerCase() === 'true');
+        if(success){ finish('ok'); return; }
+        var hay = String(text || '') + ' ' + ((data && data.message) ? data.message : '');
+        finish('fallback', /activation/i.test(hay) ? 'activation' : 'response');
+      });
+    }).catch(function(err){
+      if(timer) clearTimeout(timer);
+      var aborted = err && (err.name === 'AbortError' || String(err).toLowerCase().indexOf('abort') >= 0);
+      finish('fallback', aborted ? 'timeout' : 'network');
+    });
   });
 
   var printBtn = document.getElementById('rcPrint');
@@ -1808,8 +2190,14 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
 
   var newBtn = document.getElementById('rcNew');
   if(newBtn) newBtn.addEventListener('click', function(){
+    sendSeq++;
+    sending = false;
+    setSubmitting(false);
     form.reset();
     clearInvalid();
+    touched = false;
+    msg.hidden = true;
+    setBirthFromISO('');
     if(motive) motive.value = '';
     updateCount();
     try { window.localStorage.removeItem(DRAFT); window.localStorage.removeItem(SAVED); } catch(err){}
@@ -1827,9 +2215,13 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
   if(stored){
     try {
       var saved = JSON.parse(stored);
-      if(saved && saved.no){ showReceipt(saved); }
+      if(saved && saved.no){
+        if(saved.sendStatus === 'sending'){ saved.sendStatus = 'fallback'; saved.sendDetail = 'interrupted'; }
+        showReceipt(saved);
+      }
     } catch(err){}
   }
+
 })();
 </script>
 </body>

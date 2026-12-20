@@ -1091,6 +1091,22 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
   #appReceipt .app-docs li,#appReceipt .app-docs p{color:#333!important}
   @page{margin:16mm}
 }
+/* 2026-12-20: birth dropdowns, inline validation, auto-send status */
+.birth-row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px}
+.birth-row select{min-width:0;padding-left:11px;padding-right:26px;background-position:right 9px center}
+@media (max-width:380px){.birth-row{gap:6px}.birth-row select{padding-left:9px;padding-right:22px;font-size:.86rem;background-position:right 7px center}}
+.field-err{margin-top:6px;font-size:.72rem;line-height:1.55;color:#9E3B2E;display:flex;align-items:flex-start;gap:6px}
+.field-err::before{content:"";flex:none;width:5px;height:5px;margin-top:.55em;border-radius:50%;background:#9E3B2E}
+.field-err[hidden]{display:none}
+.rc-status{margin-top:16px;padding:13px 15px;border:1px solid rgba(168,122,71,.45);border-radius:3px;background:rgba(168,122,71,.07)}
+.rc-status[hidden]{display:none}
+.rc-status-main{display:block;font-family:inherit;font-weight:600;font-size:.88rem;line-height:1.55;letter-spacing:-.01em;color:var(--ink)}
+.rc-status-sub{display:block;margin-top:4px;font-size:.74rem;line-height:1.65;color:var(--ink-2)}
+.rc-status.is-ok{border-color:rgba(29,58,48,.34);background:rgba(29,58,48,.07)}
+.rc-status.is-ok .rc-status-main{color:var(--forest)}
+.rc-status.is-warn{border-color:rgba(158,59,46,.32);background:rgba(158,59,46,.05)}
+.rc-status.is-warn .rc-status-main{color:#7E3026}
+@media print{.rc-status{border-color:#999!important;background:#fff!important}.rc-status-main,.rc-status-sub{color:#111!important}}
 </style>
 <style id="wgs-rec-css">
 /* 2026-12-20: recommendation PDF downloads (hidden application pages) */
@@ -1277,8 +1293,81 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
             </div>
             <div class="field-row">
               <div class="field">
-                <label class="fl" for="fBirth">생년월일 <span class="req">필수</span></label>
-                <input id="fBirth" name="fBirth" type="date" required>
+                <label class="fl" for="fBirthY">생년월일 <span class="req">필수</span></label>
+                <div class="birth-row" role="group" aria-label="생년월일">
+                  <select id="fBirthY" name="fBirthY" aria-label="출생 연도" aria-describedby="fBirthErr" autocomplete="bday-year" required>
+                    <option value="">년도</option>
+                  <option value="2022">2022년</option>
+                  <option value="2021">2021년</option>
+                  <option value="2020">2020년</option>
+                  <option value="2019">2019년</option>
+                  <option value="2018">2018년</option>
+                  <option value="2017">2017년</option>
+                  <option value="2016">2016년</option>
+                  <option value="2015">2015년</option>
+                  <option value="2014">2014년</option>
+                  <option value="2013">2013년</option>
+                  <option value="2012">2012년</option>
+                  <option value="2011">2011년</option>
+                  <option value="2010">2010년</option>
+                  <option value="2009">2009년</option>
+                  <option value="2008">2008년</option>
+                  <option value="2007">2007년</option>
+                  <option value="2006">2006년</option>
+                  <option value="2005">2005년</option>
+                  </select>
+                  <select id="fBirthM" name="fBirthM" aria-label="월" aria-describedby="fBirthErr" autocomplete="bday-month" required>
+                    <option value="">월</option>
+                  <option value="1">1월</option>
+                  <option value="2">2월</option>
+                  <option value="3">3월</option>
+                  <option value="4">4월</option>
+                  <option value="5">5월</option>
+                  <option value="6">6월</option>
+                  <option value="7">7월</option>
+                  <option value="8">8월</option>
+                  <option value="9">9월</option>
+                  <option value="10">10월</option>
+                  <option value="11">11월</option>
+                  <option value="12">12월</option>
+                  </select>
+                  <select id="fBirthD" name="fBirthD" aria-label="일" aria-describedby="fBirthErr" autocomplete="bday-day" required>
+                    <option value="">일</option>
+                  <option value="1">1일</option>
+                  <option value="2">2일</option>
+                  <option value="3">3일</option>
+                  <option value="4">4일</option>
+                  <option value="5">5일</option>
+                  <option value="6">6일</option>
+                  <option value="7">7일</option>
+                  <option value="8">8일</option>
+                  <option value="9">9일</option>
+                  <option value="10">10일</option>
+                  <option value="11">11일</option>
+                  <option value="12">12일</option>
+                  <option value="13">13일</option>
+                  <option value="14">14일</option>
+                  <option value="15">15일</option>
+                  <option value="16">16일</option>
+                  <option value="17">17일</option>
+                  <option value="18">18일</option>
+                  <option value="19">19일</option>
+                  <option value="20">20일</option>
+                  <option value="21">21일</option>
+                  <option value="22">22일</option>
+                  <option value="23">23일</option>
+                  <option value="24">24일</option>
+                  <option value="25">25일</option>
+                  <option value="26">26일</option>
+                  <option value="27">27일</option>
+                  <option value="28">28일</option>
+                  <option value="29">29일</option>
+                  <option value="30">30일</option>
+                  <option value="31">31일</option>
+                  </select>
+                </div>
+                <input type="hidden" id="fBirth" name="fBirth">
+                <p class="field-err" id="fBirthErr" role="alert" hidden></p>
               </div>
               <div class="field">
                 <label class="fl" for="fGender">성별</label>
@@ -1317,16 +1406,19 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
             <div class="field-row">
               <div class="field">
                 <label class="fl" for="fPhone">연락처 <span class="req">필수</span></label>
-                <input id="fPhone" name="fPhone" type="tel" required placeholder="010-0000-0000" inputmode="tel" autocomplete="tel">
+                <input id="fPhone" name="fPhone" type="tel" required placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" maxlength="13" aria-describedby="fPhoneErr">
+                <p class="field-err" id="fPhoneErr" role="alert" hidden></p>
               </div>
               <div class="field">
                 <label class="fl" for="fEmail">이메일 <span class="req">필수</span></label>
-                <input id="fEmail" name="fEmail" type="email" required placeholder="name@example.com" inputmode="email" autocomplete="email">
+                <input id="fEmail" name="fEmail" type="email" required placeholder="name@example.com" inputmode="email" autocomplete="email" aria-describedby="fEmailErr">
+                <p class="field-err" id="fEmailErr" role="alert" hidden></p>
               </div>
             </div>
             <div class="field">
               <label class="fl" for="fEmergency">비상 연락처 <span class="opt">선택</span></label>
-              <input id="fEmergency" name="fEmergency" type="tel" placeholder="연락이 어려울 때 받으실 번호" inputmode="tel">
+              <input id="fEmergency" name="fEmergency" type="tel" placeholder="연락이 어려울 때 받으실 번호" inputmode="tel" maxlength="13" aria-describedby="fEmergencyErr">
+              <p class="field-err" id="fEmergencyErr" role="alert" hidden></p>
             </div>
           </div>
 
@@ -1369,7 +1461,7 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
           <div class="af-actions">
             <button class="btn btn-forest" type="submit">지원서 제출</button>
             <span class="saved-badge" id="savedBadge" hidden>임시 저장됨</span>
-            <span class="af-note">제출 후 접수번호가 발급되며,<br>학교 메일로 보내야 접수가 완료됩니다.</span>
+            <span class="af-note">제출 버튼을 누르면 입학처(admissions@wgs.kr)로<br>지원서가 자동 접수됩니다.</span>
           </div>
         </form>
 
@@ -1415,7 +1507,7 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
           </div>
           <div class="aside-card">
             <h4>Please note</h4>
-            <p class="aside-small">이 페이지 주소는 상담을 마친 가정에만 개별 안내드립니다. 외부에 공유하지 말아 주세요.<br><br>작성 중인 내용은 이 기기에만 임시 저장되며, 제출 후 ‘학교 메일로 보내기’로 전송하시면 접수가 완료됩니다.</p>
+            <p class="aside-small">이 페이지 주소는 상담을 마친 가정에만 개별 안내드립니다. 외부에 공유하지 말아 주세요.<br><br>작성 중인 내용은 이 기기에만 임시 저장되며, 제출 버튼을 누르면 입학처로 자동 발송됩니다. 연결이 어려울 때는 ‘메일 앱으로 보내기’ 또는 ‘내용 복사’로 보내실 수 있습니다.</p>
           </div>
         </aside>
       </div>
@@ -1428,7 +1520,8 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
           <span class="lat">Application Received</span>
         </div>
         <h2>입학지원서가 접수되었습니다.</h2>
-        <p class="rc-lead">아래 내용을 확인하신 뒤 <b>학교 메일로 보내기</b>를 눌러 admissions@wgs.kr로 전송해 주세요. 메일이 도착하면 입학처에서 확인한 뒤 개별 연락을 드립니다.</p>
+        <div class="rc-status" id="rcStatus" role="status" aria-live="polite" hidden></div>
+        <p class="rc-lead">지원서는 입학처(admissions@wgs.kr)로 자동 발송됩니다. 자동 발송이 어려운 경우 아래 <b>학교 메일로 보내기</b> 또는 <b>내용 복사</b>로 보내 주세요.</p>
         <p class="rc-no"><em>접수번호</em> <span id="rcNo">—</span></p>
         <dl class="rc-rows" id="rcRows"></dl>
         <div class="rc-actions">
@@ -1549,15 +1642,56 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
   var motiveCount = document.getElementById('fMotiveCount');
   var record = null;
 
+  /* ---------- 2026-12-20: birth dropdowns, strict validation, auto-send ---------- */
+  var ENDPOINT = 'https://formsubmit.co/ajax/admissions@wgs.kr';
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var submitLabel = submitBtn ? submitBtn.textContent.trim() : '';
+  var bY = document.getElementById('fBirthY');
+  var bM = document.getElementById('fBirthM');
+  var bD = document.getElementById('fBirthD');
+  var phoneEl = document.getElementById('fPhone');
+  var emailEl = document.getElementById('fEmail');
+  var emergEl = document.getElementById('fEmergency');
+  var sending = false;
+  var sendSeq = 0;
+  var touched = false;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+  var PHONE_KR_RE = /^01[016789]\d{7,8}$/;
+  var MSG = {
+    formError: '필수 항목을 확인해 주세요.',
+    birthRequired: '출생 연도·월·일을 모두 선택해 주세요.',
+    birthInvalid: '올바른 생년월일을 선택해 주세요.',
+    phoneRequired: '연락처를 입력해 주세요.',
+    phoneInvalid: '휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)',
+    emailRequired: '이메일을 입력해 주세요.',
+    emailInvalid: '이메일 주소를 정확히 입력해 주세요. (예: name@example.com)',
+    emergInvalid: '비상 연락처를 정확히 입력해 주세요. (예: 010-1234-5678)',
+    sendingBtn: '전송 중...',
+    statusOk: '✅ 입학처(admissions@wgs.kr)로 지원서가 자동 접수되었습니다.',
+    statusWait: '자동 발송 연결을 확인하는 중입니다. 아래 버튼으로 내용을 복사하거나 메일로 보내 주세요.'
+  };
+
   var LABELS = {
-    fType: '지원 구분', fGrade: '희망 학년', fName: '학생 성명', fBirth: '생년월일',
-    fGender: '성별', fSchool: '현 재학(예정) 학교', fAddr: '거주 주소',
-    fGuardian: '보호자 성명', fRelation: '학생과의 관계', fPhone: '연락처',
-    fEmail: '이메일', fEmergency: '비상 연락처', fMotive: '학생 소개 및 지원 동기',
-    fHealth: '건강 · 알레르기 · 특이사항', fFaith: '기독교 교육철학 및 학교 규정 동의',
-    fPrivacy: '개인정보 수집·이용 동의'
+    fType: '지원 구분',
+    fGrade: '희망 학년',
+    fName: '학생 성명',
+    fBirth: '생년월일',
+    fGender: '성별',
+    fSchool: '현 재학(예정) 학교',
+    fAddr: '거주 주소',
+    fGuardian: '보호자 성명',
+    fRelation: '학생과의 관계',
+    fPhone: '연락처',
+    fEmail: '이메일',
+    fEmergency: '비상 연락처',
+    fMotive: '학생 소개 및 지원 동기',
+    fHealth: '건강 · 알레르기 · 특이사항',
+    fFaith: '기독교 교육철학 및 학교 규정 동의',
+    fPrivacy: '개인정보 수집·이용 동의',
   };
   var ORDER = ['fType','fGrade','fName','fBirth','fGender','fSchool','fAddr','fGuardian','fRelation','fPhone','fEmail','fEmergency','fMotive','fHealth','fFaith','fPrivacy'];
+  var AGREED = '동의함';
+  var NAME_DEFAULT = '한글';
 
   function val(id){
     if(id === 'fType'){
@@ -1566,19 +1700,81 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
     }
     var el = document.getElementById(id);
     if(!el) return '';
-    if(el.type === 'checkbox') return el.checked ? '동의함' : '';
+    if(el.type === 'checkbox') return el.checked ? AGREED : '';
     return (el.value || '').trim();
   }
   function nameStyle(){
     var r = form.querySelector('input[name="fNameStyle"]:checked');
-    return r ? r.value : '한글';
+    return r ? r.value : NAME_DEFAULT;
   }
   function updateCount(){
     if(motive && motiveCount) motiveCount.textContent = motive.value.length + ' / 1000';
   }
 
+  /* ---------- 생년월일: 년·월·일 드롭다운 + hidden #fBirth(YYYY-MM-DD) ---------- */
+  function daysInMonth(y, m){
+    if(!m) return 31;
+    var yy = y ? +y : 2000;
+    return new Date(yy, +m, 0).getDate();
+  }
+  function fillDays(){
+    if(!bD) return;
+    var max = daysInMonth(bY && bY.value, bM && bM.value);
+    var cur = bD.value;
+    bD.innerHTML = '<option value="">일</option>';
+    for(var i = 1; i <= max; i++){
+      var o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = i + '일';
+      bD.appendChild(o);
+    }
+    bD.value = (cur && +cur <= max) ? String(+cur) : '';
+  }
+  function syncBirth(){
+    var birth = document.getElementById('fBirth');
+    if(!birth || !bY || !bM || !bD) return;
+    var complete = bY.value && bM.value && bD.value;
+    birth.value = complete ? (bY.value + '-' + ('0' + bM.value).slice(-2) + '-' + ('0' + bD.value).slice(-2)) : '';
+  }
+  function setBirthFromISO(iso){
+    if(!bY || !bM || !bD) return;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if(!m){ bY.value = ''; bM.value = ''; fillDays(); bD.value = ''; syncBirth(); return; }
+    bY.value = m[1];
+    bM.value = String(+m[2]);
+    fillDays();
+    bD.value = String(+m[3]);
+    syncBirth();
+  }
+  fillDays();
+  syncBirth();
+
+  /* KR: 자동 하이픈 (010-1234-5678 / 011-123-4567) */
+  function formatPhoneKR(el){
+    if(!el) return;
+    var raw = String(el.value || '');
+    if(raw.trim().charAt(0) === '+') return;
+    var d = digitsOf(raw).slice(0, 11);
+    var out = d;
+    if(d.length > 3){
+      if(d.indexOf('010') === 0){
+        if(d.length <= 7) out = d.slice(0, 3) + '-' + d.slice(3);
+        else out = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+      } else if(d.indexOf('01') === 0){
+        if(d.length <= 6) out = d.slice(0, 3) + '-' + d.slice(3);
+        else if(d.length <= 10) out = d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+        else out = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+      } else {
+        if(d.length <= 6) out = d.slice(0, 3) + '-' + d.slice(3);
+        else out = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+      }
+    }
+    if(out !== el.value) el.value = out;
+  }
+
   var saveTimer = null;
   function saveDraft(){
+    syncBirth();
     var data = {};
     ORDER.forEach(function(id){
       if(id === 'fFaith' || id === 'fPrivacy'){
@@ -1591,6 +1787,7 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
         data[id] = e2 ? e2.value : '';
       }
     });
+    syncBirth();
     data.fNameStyle = nameStyle();
     try { window.localStorage.setItem(DRAFT, JSON.stringify(data)); } catch(err){}
     if(badge){
@@ -1617,6 +1814,7 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
       if(el.type === 'checkbox') el.checked = !!data[id];
       else el.value = data[id] || '';
     });
+    setBirthFromISO(data.fBirth || '');
     if(data.fNameStyle){
       var rs = form.querySelector('input[name="fNameStyle"][value="' + data.fNameStyle + '"]');
       if(rs) rs.checked = true;
@@ -1624,51 +1822,152 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
     updateCount();
   }
 
+  /* ---------- 인라인 유효성 검증 ---------- */
+  function digitsOf(v){ return String(v == null ? '' : v).replace(/\D/g, ''); }
+  function setInvalid(el, on){
+    if(!el) return;
+    if(on) el.setAttribute('aria-invalid', 'true');
+    else el.removeAttribute('aria-invalid');
+  }
+  function setErr(id, message){
+    var box = document.getElementById(id + 'Err');
+    if(!box) return;
+    box.textContent = message || '';
+    box.hidden = !message;
+  }
+  function errVisible(id){
+    var b = document.getElementById(id + 'Err');
+    return !!(b && !b.hidden);
+  }
+  function validateBirth(){
+    if(!bY || !bM || !bD) return '';
+    if(!bY.value || !bM.value || !bD.value) return MSG.birthRequired;
+    if(+bD.value < 1 || +bD.value > daysInMonth(bY.value, bM.value)) return MSG.birthInvalid;
+    return '';
+  }
+  function validatePhone(v, required, optionalLabel){
+    var s = String(v || '').trim();
+    if(!s) return required ? MSG.phoneRequired : '';
+    if(!/^[0-9+\-().\s]+$/.test(s)) return optionalLabel ? MSG.emergInvalid : MSG.phoneInvalid;
+    var d = digitsOf(s);
+    if(PHONE_KR_RE.test(d)) return '';
+    return optionalLabel ? MSG.emergInvalid : MSG.phoneInvalid;
+  }
+  function validateEmail(v, required){
+    var s = String(v || '').trim();
+    if(!s) return required ? MSG.emailRequired : '';
+    if(/[^\x00-\x7F]/.test(s) || s.length > 254) return MSG.emailInvalid;
+    if(!EMAIL_RE.test(s)) return MSG.emailInvalid;
+    if(s.indexOf('..') >= 0) return MSG.emailInvalid;
+    return '';
+  }
+  function checkBirth(show){
+    var m = validateBirth();
+    if(show || m) setErr('fBirth', m);
+    setInvalid(bY, !!m); setInvalid(bM, !!m); setInvalid(bD, !!m);
+    return !m;
+  }
+  function checkPhone(show){
+    var m = validatePhone(phoneEl ? phoneEl.value : '', true, false);
+    if(show || m) setErr('fPhone', m);
+    setInvalid(phoneEl, !!m);
+    return !m;
+  }
+  function checkEmail(show){
+    var m = validateEmail(emailEl ? emailEl.value : '', true);
+    if(show || m) setErr('fEmail', m);
+    setInvalid(emailEl, !!m);
+    return !m;
+  }
+  function checkEmerg(show){
+    var m = validatePhone(emergEl ? emergEl.value : '', false, true);
+    if(show || m) setErr('fEmergency', m);
+    setInvalid(emergEl, !!m);
+    return !m;
+  }
+  function checkNow(t){
+    if(t === bY || t === bM || t === bD) checkBirth(true);
+    else if(t === phoneEl) checkPhone(true);
+    else if(t === emailEl) checkEmail(true);
+    else if(t === emergEl) checkEmerg(true);
+  }
+  function liveCheckFor(t){
+    if(!t) return;
+    if(t === bY || t === bM || t === bD){ if(touched || errVisible('fBirth')) checkBirth(true); return; }
+    if(t === phoneEl){ if(touched || errVisible('fPhone')) checkPhone(true); return; }
+    if(t === emailEl){ if(touched || errVisible('fEmail')) checkEmail(true); return; }
+    if(t === emergEl){ if(touched || errVisible('fEmergency')) checkEmerg(true); return; }
+  }
+
   form.addEventListener('input', function(e){
-    if(e.target && e.target.getAttribute('aria-invalid') === 'true'){
-      e.target.removeAttribute('aria-invalid');
+    var t = e.target;
+    if(!t || !t.getAttribute) return;
+    if(t === phoneEl || t === emergEl) formatPhoneKR(t);
+    if(t === motive) updateCount();
+    liveCheckFor(t);
+    if(t.getAttribute('aria-invalid') === 'true' && t !== bY && t !== bM && t !== bD &&
+       t !== phoneEl && t !== emailEl && t !== emergEl){
+      if(t.type === 'checkbox' ? t.checked : (t.value || '').trim()) t.removeAttribute('aria-invalid');
     }
-    if(e.target === motive) updateCount();
   });
   form.addEventListener('change', function(e){
-    if(e.target && e.target.getAttribute('aria-invalid') === 'true'){
-      e.target.removeAttribute('aria-invalid');
+    var t = e.target;
+    if(!t || !t.getAttribute) return;
+    if(t === bY || t === bM) fillDays();
+    if(t === bY || t === bM || t === bD) syncBirth();
+    if(t.name === 'fType'){
+      var grp = form.querySelector('[data-required-group]');
+      if(grp) grp.removeAttribute('aria-invalid');
     }
+    liveCheckFor(t);
     saveDraft();
+  });
+  [phoneEl, emailEl, emergEl].forEach(function(el){
+    if(!el) return;
+    el.addEventListener('blur', function(){
+      if((el.value || '').trim()) checkNow(el);
+    });
   });
 
   function clearInvalid(){
     Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid="true"]'), function(el){
       el.removeAttribute('aria-invalid');
     });
+    setErr('fBirth', ''); setErr('fPhone', ''); setErr('fEmail', ''); setErr('fEmergency', '');
   }
-  function firstError(){
+  function validateAll(){
     var bad = null;
-    var need = ['fGrade','fName','fBirth','fGuardian','fRelation','fPhone','fEmail'];
+    function first(el){ if(!bad) bad = el; }
     if(!val('fType')){
       var grp = form.querySelector('[data-required-group]');
-      if(grp){ grp.setAttribute('aria-invalid','true'); bad = bad || grp.querySelector('input'); }
+      if(grp){ grp.setAttribute('aria-invalid', 'true'); first(grp.querySelector('input')); }
     }
-    need.forEach(function(id){
+    ['fGrade','fName','fGuardian','fRelation'].forEach(function(id){
       var el = document.getElementById(id);
-      if(el && !(el.value || '').trim()){
-        el.setAttribute('aria-invalid','true');
-        bad = bad || el;
-      }
+      if(!el) return;
+      if(!(el.value || '').trim()){ el.setAttribute('aria-invalid', 'true'); first(el); }
+      else el.removeAttribute('aria-invalid');
     });
-    var email = document.getElementById('fEmail');
-    if(email && email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){
-      email.setAttribute('aria-invalid','true');
-      bad = bad || email;
-    }
+    if(!checkBirth(true)) first(bY);
+    if(!checkPhone(true)) first(phoneEl);
+    if(!checkEmail(true)) first(emailEl);
+    if(!checkEmerg(true)) first(emergEl);
     ['fFaith','fPrivacy'].forEach(function(id){
       var el = document.getElementById(id);
-      if(el && !el.checked){
-        el.setAttribute('aria-invalid','true');
-        if(!bad) bad = el;
-      }
+      if(!el) return;
+      if(!el.checked){ el.setAttribute('aria-invalid', 'true'); first(el); }
+      else el.removeAttribute('aria-invalid');
     });
     return bad;
+  }
+  function focusFirst(el){
+    if(!el) return;
+    var box = (el.closest && el.closest('.field')) || el;
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    catch(err){ try { box.scrollIntoView(); } catch(e2){} }
+    if(el.focus){
+      try { el.focus({ preventScroll: true }); } catch(err){ try { el.focus(); } catch(e2){} }
+    }
   }
 
   function makeNo(){
@@ -1681,6 +1980,7 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
 
   function collect(){
     var rec = { no: makeNo(), at: new Date().toISOString() };
+    syncBirth();
     ORDER.forEach(function(id){ rec[id] = val(id); });
     rec.fNameStyle = nameStyle();
     return rec;
@@ -1691,14 +1991,14 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
     dl.innerHTML = '';
     ORDER.forEach(function(id){
       if(id === 'fFaith' || id === 'fPrivacy'){
-        if(rec[id] !== '동의함') return;
+        if(rec[id] !== AGREED) return;
       } else if(!rec[id]) {
         return;
       }
       var row = document.createElement('div');
       row.className = 'rc-row';
       var dt = document.createElement('dt');
-      dt.textContent = LABELS[id] + (id === 'fName' ? ' (' + (rec.fNameStyle || '한글') + ')' : '');
+      dt.textContent = LABELS[id] + (id === 'fName' ? ' (' + (rec.fNameStyle || NAME_DEFAULT) + ')' : '');
       var dd = document.createElement('dd');
       dd.textContent = rec[id];
       row.appendChild(dt);
@@ -1714,17 +2014,48 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
     lines.push('');
     ORDER.forEach(function(id){
       if(id === 'fFaith' || id === 'fPrivacy'){
-        if(rec[id] !== '동의함') return;
+        if(rec[id] !== AGREED) return;
       } else if(!rec[id]) {
         return;
       }
       var text = String(rec[id]);
       if(id === 'fMotive' && text.length > 1200) text = text.slice(0, 1200) + ' …(이하 생략)';
-      lines.push('· ' + LABELS[id] + (id === 'fName' ? ' (' + (rec.fNameStyle || '한글') + ')' : '') + ': ' + text);
+      lines.push('· ' + LABELS[id] + (id === 'fName' ? ' (' + (rec.fNameStyle || NAME_DEFAULT) + ')' : '') + ': ' + text);
     });
     lines.push('');
     lines.push('제출 서류(최근 학기 생활기록부 원본, 주민등록등본 등)는 이 메일에 첨부해 보내 드립니다.');
     return lines.join('\n');
+  }
+
+  /* ---------- 자동 발송 상태(영수증 상단) ---------- */
+  function applySendState(state, detail){
+    var st = document.getElementById('rcStatus');
+    var h2 = receipt.querySelector('h2');
+    var lead = receipt.querySelector('.rc-lead');
+    if(!st || !h2 || !lead) return;
+    if(state === 'legacy'){ st.hidden = true; return; }
+    st.hidden = false;
+    st.className = 'rc-status ' + (state === 'ok' ? 'is-ok' : 'is-warn');
+    st.innerHTML = '';
+    var main = document.createElement('strong');
+    main.className = 'rc-status-main';
+    var sub = document.createElement('span');
+    sub.className = 'rc-status-sub';
+    if(state === 'ok'){
+      main.textContent = MSG.statusOk;
+      sub.textContent = '입학처에서 지원서를 확인한 뒤 개별 연락을 드립니다. 제출 서류는 admissions@wgs.kr로 보내 주시거나 상담 때 직접 전달해 주세요.';
+      h2.textContent = '입학지원서가 접수되었습니다.';
+      lead.textContent = '지원서가 입학처(admissions@wgs.kr)로 자동 발송되었습니다. 아래 내용을 확인해 주세요.';
+    } else {
+      main.textContent = MSG.statusWait;
+      if(detail === 'activation') sub.textContent = '처음 사용하는 경우 학교 메일함에서 발송 확인(인증)이 한 번 필요할 수 있습니다. 인증이 끝나면 자동 접수가 시작됩니다.';
+      else if(detail === 'interrupted') sub.textContent = '전송 결과를 확인하지 못했습니다. 아래 버튼으로 지원서 내용을 꼭 보내 주세요.';
+      else sub.textContent = '지금은 자동 발송 서버에 연결하지 못했습니다. 아래 ‘메일 앱으로 보내기’ 또는 ‘내용 복사’로 보내 주세요.';
+      h2.textContent = '입학지원서를 전송해 주세요.';
+      lead.textContent = '아래 내용을 확인하신 뒤 ‘학교 메일로 보내기’ 또는 ‘내용 복사’로 admissions@wgs.kr에 보내 주시면 접수가 완료됩니다.';
+    }
+    st.appendChild(main);
+    st.appendChild(sub);
   }
 
   function showReceipt(rec){
@@ -1732,30 +2063,104 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
     document.getElementById('rcNo').textContent = rec.no;
     showRows(rec);
     var mail = document.getElementById('rcMail');
-    var subject = '[지혜의숲학교 신·편입생 입학지원서] ' + (rec.fName || '') + ' (' + rec.no + ')';
+    var subject = '[지혜의숲학교 신·편입생 입학지원서] ' + (rec.fName || '') + ' (' + (rec.fGrade || '') + ')';
     mail.href = 'mailto:admissions@wgs.kr?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText(rec));
+    applySendState(rec.sendStatus || 'legacy', rec.sendDetail || '');
     grid.hidden = true;
     receipt.hidden = false;
     window.scrollTo({ top: Math.max(receipt.getBoundingClientRect().top + window.pageYOffset - 80, 0), behavior: 'smooth' });
   }
 
+  function buildPayload(rec){
+    var p = {
+      _subject: '[지혜의숲학교 신·편입생 입학지원서] ' + (rec.fName || '') + ' (' + (rec.fGrade || '') + ')',
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: rec.fEmail || '',
+      _honey: ''
+    };
+    p['접수번호'] = rec.no;
+    p['제출 시각'] = rec.at || '';
+    p['언어'] = '한국어';
+    ORDER.forEach(function(id){
+      if(id === 'fFaith' || id === 'fPrivacy'){
+        if(rec[id] === AGREED) p[LABELS[id]] = AGREED;
+        return;
+      }
+      if(rec[id]) p[LABELS[id]] = rec[id];
+    });
+    return p;
+  }
+
+  function setSubmitting(on){
+    if(submitBtn){
+      submitBtn.disabled = !!on;
+      if(on) submitBtn.setAttribute('aria-disabled', 'true');
+      else submitBtn.removeAttribute('aria-disabled');
+      submitBtn.textContent = on ? MSG.sendingBtn : submitLabel;
+    }
+    if(on) form.setAttribute('aria-busy', 'true');
+    else form.removeAttribute('aria-busy');
+  }
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if(sending) return;
     clearInvalid();
-    var bad = firstError();
+    touched = true;
+    var bad = validateAll();
     if(bad){
       msg.hidden = false;
-      msg.textContent = '필수 항목을 확인해 주세요.';
-      if(bad.focus) bad.focus({ preventScroll: false });
+      msg.textContent = MSG.formError;
+      focusFirst(bad);
       return;
     }
     msg.hidden = true;
     var rec = collect();
+    rec.sendStatus = 'sending';
     try {
       window.localStorage.setItem(SAVED, JSON.stringify(rec));
       window.localStorage.removeItem(DRAFT);
     } catch(err){}
-    showReceipt(rec);
+    sending = true;
+    var seq = ++sendSeq;
+    setSubmitting(true);
+    var finish = function(state, detail){
+      if(seq !== sendSeq) return;
+      sending = false;
+      setSubmitting(false);
+      rec.sendStatus = state;
+      rec.sendDetail = detail || '';
+      try { window.localStorage.setItem(SAVED, JSON.stringify(rec)); } catch(err){}
+      showReceipt(rec);
+    };
+    var payload = buildPayload(rec);
+    var ctrl = null, timer = null;
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    };
+    if(typeof AbortController !== 'undefined'){
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function(){ try { ctrl.abort(); } catch(err){} }, 15000);
+    }
+    fetch(ENDPOINT, opts).then(function(res){
+      return res.text().then(function(text){
+        if(timer) clearTimeout(timer);
+        var data = null;
+        try { data = JSON.parse(text); } catch(err){}
+        var success = res.ok && data && (data.success === true || String(data.success).toLowerCase() === 'true');
+        if(success){ finish('ok'); return; }
+        var hay = String(text || '') + ' ' + ((data && data.message) ? data.message : '');
+        finish('fallback', /activation/i.test(hay) ? 'activation' : 'response');
+      });
+    }).catch(function(err){
+      if(timer) clearTimeout(timer);
+      var aborted = err && (err.name === 'AbortError' || String(err).toLowerCase().indexOf('abort') >= 0);
+      finish('fallback', aborted ? 'timeout' : 'network');
+    });
   });
 
   var printBtn = document.getElementById('rcPrint');
@@ -1789,8 +2194,14 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
 
   var newBtn = document.getElementById('rcNew');
   if(newBtn) newBtn.addEventListener('click', function(){
+    sendSeq++;
+    sending = false;
+    setSubmitting(false);
     form.reset();
     clearInvalid();
+    touched = false;
+    msg.hidden = true;
+    setBirthFromISO('');
     if(motive) motive.value = '';
     updateCount();
     try { window.localStorage.removeItem(DRAFT); window.localStorage.removeItem(SAVED); } catch(err){}
@@ -1808,9 +2219,13 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
   if(stored){
     try {
       var saved = JSON.parse(stored);
-      if(saved && saved.no){ showReceipt(saved); }
+      if(saved && saved.no){
+        if(saved.sendStatus === 'sending'){ saved.sendStatus = 'fallback'; saved.sendDetail = 'interrupted'; }
+        showReceipt(saved);
+      }
     } catch(err){}
   }
+
 })();
 </script>
 </body>
