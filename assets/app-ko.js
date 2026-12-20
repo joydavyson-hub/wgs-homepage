@@ -812,32 +812,6 @@
     }, 1500);
   });
 
-  var resetBtn = document.getElementById('afReset');
-  var armed = false;
-  resetBtn.addEventListener('click', function(){
-    if(!armed){
-      armed = true;
-      resetBtn.textContent = '한 번 더 누르면 초기화';
-      setTimeout(function(){ armed = false; resetBtn.textContent = '새 상담 신청'; }, 3200);
-      return;
-    }
-    armed = false;
-    resetBtn.textContent = '새 상담 신청';
-    sendSeq++;
-    sending = false;
-    setSubmitting(false);
-    d('receipt');
-    record = null;
-    clearDraft();
-    clearInvalid();
-    touched = false;
-    msg.hidden = true;
-    receipt.hidden = true;
-    grid.hidden = false;
-    var top = document.getElementById('apply').getBoundingClientRect().top + window.pageYOffset - 70;
-    window.scrollTo({ top: top, behavior: 'smooth' });
-  });
-
   restore();
   var stored = null;
   try { stored = window.localStorage.getItem(KEY + 'receipt'); } catch(err){}
