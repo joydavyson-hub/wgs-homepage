@@ -929,8 +929,18 @@
     if(head) head.textContent = (LABEL[key] || LABEL.all) + ' · ' + n + ' Moments';
   }
 
+  function syncTabUrl(key){
+    try {
+      var q = (key && key !== 'all') ? ('?gal=' + encodeURIComponent(key)) : '';
+      history.replaceState(null, '', location.pathname + q + location.hash);
+    } catch(err){}
+  }
   tabs.forEach(function(t){
-    t.addEventListener('click', function(){ apply(t.getAttribute('data-gal'), true); });
+    t.addEventListener('click', function(){
+      var k = t.getAttribute('data-gal');
+      apply(k, true);
+      syncTabUrl(k);
+    });
   });
 
   /* 좁은 화면에서 필터가 옆으로 넘칠 때 가장자리를 흐리게 */
@@ -946,7 +956,12 @@
   }
   syncEdge();
 
-  apply('all', false);
+  var startTab = 'all';
+  try {
+    var galParam = new RegExp('[?&]gal=([a-z]+)').exec(location.search);
+    if(galParam && tabs.some(function(t){ return t.getAttribute('data-gal') === galParam[1]; })) startTab = galParam[1];
+  } catch(err){}
+  apply(startTab, false);
   syncEdge();
 })();
 
