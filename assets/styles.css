@@ -863,7 +863,7 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
   .hcta-actions .btn{flex:1 1 auto}
 }
 
-/* ---------- Secondary Art School ---------- */
+/* ---------- Secondary Arts Track ---------- */
 .sas{position:relative;overflow:hidden;margin-top:clamp(40px,5.4vw,64px);padding:clamp(24px,3.6vw,44px);
   border:1px solid rgba(200,154,102,.32);border-radius:var(--r);background:var(--forest);color:var(--cream);scroll-margin-top:86px}
 .sas::before{content:"";position:absolute;inset:0;pointer-events:none;
@@ -877,25 +877,41 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
 .sas-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid rgba(200,154,102,.42);border-radius:999px;justify-self:start;
   font-size:.68rem;letter-spacing:.03em;color:rgba(243,236,221,.8);white-space:nowrap}
 .sas-badge i{width:5px;height:5px;border-radius:50%;background:var(--bronze-2);flex:none}
-.sas-tracks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(16px,2.4vw,26px)}
-.sas-track{padding:16px clamp(12px,1.4vw,20px) 6px 0;border-right:1px solid rgba(243,236,221,.14)}
-.sas-track:last-child{border-right:0;padding-right:0}
+/* 2열 비교 — 일반 중등 과정 vs Secondary Arts Track */
+.sas-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,16px);margin-top:clamp(18px,2.6vw,28px)}
+.sas-cmp{position:relative;padding:clamp(15px,1.7vw,21px) clamp(16px,2vw,24px);border:1px solid rgba(243,236,221,.16);border-radius:var(--r);background:rgba(243,236,221,.05)}
+.sas-cmp--art{border-color:rgba(200,154,102,.52);background:linear-gradient(140deg,rgba(200,154,102,.18),rgba(200,154,102,.05) 62%)}
+.sas-cmp--art::before{content:"";position:absolute;left:clamp(16px,2vw,24px);top:-1px;width:44px;height:2px;background:var(--bronze-2)}
+.sas-cmp h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-family:var(--font-serif);font-weight:500;font-size:clamp(1rem,1.35vw,1.12rem);line-height:1.4;letter-spacing:-.03em;color:#F7F1E3;word-break:keep-all}
+.sas-cmp h4 .en{font-family:var(--font-lat);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,236,221,.5);white-space:nowrap}
+.sas-cmp--art h4 .en{color:var(--bronze-2)}
+html[lang="ko"] .sas-cmp--art h4 .en{font-family:var(--font-serif);font-size:.68rem;letter-spacing:.04em;text-transform:none}
+.sas-cmp p{margin-top:10px;font-size:.82rem;line-height:1.8;color:rgba(243,236,221,.68);word-break:keep-all}
+.sas-cmp--art p{color:rgba(243,236,221,.82)}
+.sas-tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(18px,2.4vw,28px)}
+.sas-track{padding:16px clamp(16px,1.8vw,26px) 18px 0;border-right:1px solid rgba(243,236,221,.14)}
+.sas-track:nth-child(3n){border-right:0;padding-right:0}
+.sas-track:nth-child(n+4){border-top:1px solid rgba(243,236,221,.14);padding-top:20px}
 .sas-track .tn{font-family:var(--font-lat);font-size:.6rem;letter-spacing:.16em;color:var(--bronze-2)}
 .sas-track h4{font-family:var(--font-serif);font-weight:500;font-size:1rem;line-height:1.45;letter-spacing:-.03em;color:#F7F1E3;margin-top:8px;word-break:keep-all}
 .sas-track .en{display:block;font-family:var(--font-lat);font-size:.53rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,236,221,.48);margin-top:5px}
 .sas-track p{margin-top:9px;font-size:.78rem;line-height:1.72;color:rgba(243,236,221,.66);word-break:keep-all}
 .sas-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:clamp(14px,2.4vw,22px);padding-top:18px;border-top:1px solid rgba(243,236,221,.18)}
+.sas-note{margin-top:clamp(12px,1.6vw,16px);font-size:.72rem;line-height:1.7;color:rgba(243,236,221,.46);word-break:keep-all}
 .sas-foot p{font-size:.78rem;line-height:1.7;color:rgba(243,236,221,.6);word-break:keep-all}
 .sas-foot .btn{padding:10px 16px;font-size:.82rem}
 @media (max-width:980px){
   .sas-head{grid-template-columns:1fr}
   .sas-tracks{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sas-track{border-right:0;padding:16px 0 6px;border-top:1px solid rgba(243,236,221,.14)}
+  .sas-track,.sas-track:nth-child(3n),.sas-track:nth-child(n+4){border-right:0;padding:16px 0 6px;border-top:1px solid rgba(243,236,221,.14)}
   .sas-track:nth-child(-n+2){border-top:0}
+}
+@media (max-width:760px){
+  .sas-compare{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   .sas-tracks{grid-template-columns:1fr}
-  .sas-track:nth-child(n){border-top:1px solid rgba(243,236,221,.14);padding:15px 0 5px}
+  .sas-track,.sas-track:nth-child(3n),.sas-track:nth-child(n+4){border-top:1px solid rgba(243,236,221,.14);padding:15px 0 5px}
   .sas-track:nth-child(1){border-top:0}
 }
 
