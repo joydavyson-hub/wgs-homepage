@@ -1111,7 +1111,8 @@
 
   var LABEL = {
     all:'School Gallery', xmas:'Christmas Concert', thanksgiving:'Thanksgiving', bio:'School ESG',
-    camp:'Life & Universe Camp', culture:'Arts & School Days'
+    camp:'Life & Universe Camp', culture:'Arts & School Days',
+    service:'Samaritan’s Purse OCC'
   };
   var NOTES = {
     all:'Moments of school life, gathered by event',
@@ -1119,7 +1120,8 @@
     thanksgiving:'Thanksgiving — making ornaments and the shared table, harvest hats and our Thanksgiving',
     bio:'School ESG — the UN International Day of Biological Diversity, the ESG Social Contribution Seminar with orchestra, ensemble and art exhibition, and plogging around our neighborhood',
     camp:'Life & Space Camp · Science — solution and circuit experiments, cell transport presentations',
-    culture:'Arts and school days — spring group photographs, artworks and lettering, chapel, the flea market, harvest experiences'
+    culture:'Arts and school days — spring group photographs, artworks and lettering, chapel, the flea market, harvest experiences',
+    service:'Service · Samaritan’s Purse OCC — sharing shoeboxes and serving at our official drop-off center booth'
   };
 
   var tally = { all: 0 };
@@ -1194,7 +1196,16 @@
     if(galParam && tabs.some(function(t){ return t.getAttribute('data-gal') === galParam[1]; })) startTab = galParam[1];
   } catch(err){}
   apply(startTab, false);
+  function revealTab(t){
+    if(!bar || !t) return;
+    var br = bar.getBoundingClientRect(), tr = t.getBoundingClientRect();
+    if(tr.left < br.left || tr.right > br.right){
+      bar.scrollLeft += (tr.left - br.left) - Math.round((bar.clientWidth - tr.width) / 2);
+    }
+  }
+  if(startTab !== 'all') revealTab(tabs.filter(function(t){ return t.getAttribute('data-gal') === startTab; })[0]);
   syncEdge();
+  window.addEventListener('load', function(){ if(startTab !== 'all') revealTab(tabs.filter(function(t){ return t.getAttribute('data-gal') === startTab; })[0]); syncEdge(); });
 })();
 
 /* ---------- school gallery + campus spot: lightbox ---------- */

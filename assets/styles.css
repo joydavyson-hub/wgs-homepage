@@ -1392,6 +1392,9 @@ html[lang="en"] .news-all{font-family:var(--font-lat);font-size:.72rem;letter-sp
   .news-cat{background:rgba(12,20,17,.86);color:var(--cream)}
 }
 
+/* ============ 2026-12-21 · 봉사 · 사마리안퍼스 OCC: let the long EN caption wrap on desktop ============ */
+html[lang="en"] .gal-item[data-gal="service"] figcaption{white-space:normal;line-height:1.38;overflow-wrap:break-word}
+
 /* ============ admissions FAQ (2026-12-20): native <details> accordion ============ */
 .faq-sec{padding-top:clamp(52px,6.4vw,88px)}
 .faq-list{max-width:940px;border-top:1px solid var(--line-2)}

@@ -1109,7 +1109,8 @@
 
   var LABEL = {
     all:'School Gallery', xmas:'Christmas Concert', thanksgiving:'Thanksgiving', bio:'School ESG',
-    camp:'Life & Universe Camp', culture:'Arts & School Days'
+    camp:'Life & Universe Camp', culture:'Arts & School Days',
+    service:'Samaritan’s Purse OCC'
   };
   var NOTES = {
     all:'행사마다 따로 묶어 둔 학교생활의 순간들',
@@ -1117,7 +1118,8 @@
     thanksgiving:'추수감사절 — 오너먼트 만들기와 감사의 식탁, 가을 열매 모자와 우리들의 Thanksgiving',
     bio:'School ESG — 5월의 UN 생물다양성의 날과 ESG 사회공헌세미나, 오케스트라와 앙상블·미술전시, 우리 동네 플로깅',
     camp:'생명우주캠프 · 과학 — 용액과 회로 실험, 세포 수송 발표',
-    culture:'문화예술 · 학교생활 — 봄 단체사진, 미술작품과 문자 디자인, 채플, 플리마켓, 수확체험'
+    culture:'문화예술 · 학교생활 — 봄 단체사진, 미술작품과 문자 디자인, 채플, 플리마켓, 수확체험',
+    service:'봉사 · 사마리안퍼스 OCC — 선물상자 나눔과 공식 드롭센터 부스에서의 봉사'
   };
 
   var tally = { all: 0 };
@@ -1192,7 +1194,16 @@
     if(galParam && tabs.some(function(t){ return t.getAttribute('data-gal') === galParam[1]; })) startTab = galParam[1];
   } catch(err){}
   apply(startTab, false);
+  function revealTab(t){
+    if(!bar || !t) return;
+    var br = bar.getBoundingClientRect(), tr = t.getBoundingClientRect();
+    if(tr.left < br.left || tr.right > br.right){
+      bar.scrollLeft += (tr.left - br.left) - Math.round((bar.clientWidth - tr.width) / 2);
+    }
+  }
+  if(startTab !== 'all') revealTab(tabs.filter(function(t){ return t.getAttribute('data-gal') === startTab; })[0]);
   syncEdge();
+  window.addEventListener('load', function(){ if(startTab !== 'all') revealTab(tabs.filter(function(t){ return t.getAttribute('data-gal') === startTab; })[0]); syncEdge(); });
 })();
 
 /* ---------- school gallery + campus spot: lightbox ---------- */
