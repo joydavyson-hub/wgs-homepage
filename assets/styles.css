@@ -1106,7 +1106,7 @@ body.menu-open .float-adm{display:none}
   .photo-lead .photo-cap{background:linear-gradient(to top,rgba(7,14,11,.93) 0%,rgba(7,14,11,.68) 42%,rgba(7,14,11,0) 100%)}
 }
 
-/* home · #heroBand 2nd slide = hero-sunset-panorama.jpg (1587×624, 2.54:1 inside a 1920/945 frame): fills height, crops sides */
+/* home · #heroBand 2nd slide = hero-sunset-panorama.webp (1587×624, 2.54:1 inside a 1920/945 frame): fills height, crops sides */
 .hb-slide[data-fit="sunset"]{object-position:center 50%}
 @media (max-width:700px){.hb-slide[data-fit="sunset"]{object-position:58% 50%}}
 
@@ -1314,10 +1314,10 @@ html[lang="en"] .greet-eyebrow{font-family:var(--font-lat);font-size:.6rem;font-
    .hb-slide[data-fit="sunset"] (heroBand waterfront sunset panorama). */
 .photo-frame img{filter:saturate(.94) contrast(1.04) brightness(1.02)}
 .photo-lead .photo-frame img{filter:saturate(.93) contrast(1.04) brightness(1.015)}
-.photo-frame img[src$="campus-twilight.jpg"]{filter:saturate(.84) contrast(1.03) brightness(1.06)}
-.photo-frame img[src$="campus-1.jpg"]{filter:saturate(.86) contrast(1.03) brightness(1.02)}
-.photo-frame img[src$="bookcity-skyline.jpg"]{filter:saturate(.95) contrast(1.05) brightness(1.01)}
-.photo-frame img[src$="wide-1.jpg"]{filter:saturate(.92) contrast(1.04) brightness(1.015)}
+.photo-frame img[src$="campus-twilight.webp"]{filter:saturate(.84) contrast(1.03) brightness(1.06)}
+.photo-frame img[src$="campus-1.webp"]{filter:saturate(.86) contrast(1.03) brightness(1.02)}
+.photo-frame img[src$="bookcity-skyline.webp"]{filter:saturate(.95) contrast(1.05) brightness(1.01)}
+.photo-frame img[src$="wide-1.webp"]{filter:saturate(.92) contrast(1.04) brightness(1.015)}
 .hb-slide[data-fit="hanok"],.hb-slide[data-fit="lib"]{filter:saturate(.95) contrast(1.04) brightness(1.03)}
 .pv-media img{filter:saturate(.94) contrast(1.04) brightness(1.015)}
 .sd-photo img{filter:saturate(.94) contrast(1.04) brightness(1.015)}
@@ -1398,3 +1398,9 @@ html[lang="en"] .faq-q{letter-spacing:-.012em}
 @media (prefers-reduced-motion:reduce){
   .faq-q,.faq-ico::after{transition:none!important}
 }
+
+/* ============ 2026-12-20 fix: admissions process 01–04 accordion '+' icon ============ */
+/* The shared .acc-ico::before/::after rule sets top:50%; the 16px vertical bar then starts
+   half-way down and the icon reads as a 'T'. Pin it to top:0 like the #faq .faq-ico::after fix
+   from d6bbac3, so the vertical bar is centered on the horizontal bar as a true '+'. */
+.acc-ico::after{top:0}

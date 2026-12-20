@@ -56,28 +56,28 @@
     library: {
       no:'01', sub:'Main Building · Forest of Wisdom', name:'Forest of Wisdom', kicker:'A school inside the Forest of Wisdom',
       body:'Wisdom Global School is housed within the Forest of Wisdom. Half a million donated books share one place with classrooms, a science lab, an art room, a music room, an auditorium, a dining hall and a book café, so children enjoy a living humanities library as their classroom every day.',
-      photo:'../../images/wide-2.jpg', alt:'Students reading among the shelves of the Forest of Wisdom',
+      photo:'../../images/wide-2.webp', alt:'Students reading among the shelves of the Forest of Wisdom',
       learn:['Humanities reading','Discussion, writing & book-review workshops','Author talks & encounters','Project learning built around books','Self-directed research time'],
       foot:''
     },
     museum: {
       no:'04', sub:'Book City · The heart of Asian letters and art', name:'Architecture & Art of the Book City', kicker:'Beautiful architecture and art become the classroom',
       body:'Paju Book City, a center of Asian letters, art and information, gathers buildings designed by world-renowned architects, museums and publishers. Walking through Paju Book City, students meet architecture, exhibitions, performances and docent experiences as part of ordinary days.',
-      photo:'../../images/bookcity-skyline.jpg', alt:'Panoramic view of Paju Book City architecture and cultural street',
+      photo:'../../images/bookcity-skyline.webp', alt:'Panoramic view of Paju Book City architecture and cultural street',
       learn:['Docent career experience','Art classes linked to exhibitions','Studying landmark buildings and spaces','Exploring the work of curators and writers'],
       foot:'The Book City\'s world-class architecture and art flow naturally into the curriculum.'
     },
     center: {
       no:'02', sub:'Teaching building · Classrooms', name:'Pinocchio Hall', kicker:'Where the rhythm of learning flows',
       body:'In Pinocchio Hall, wrapped in ivy and trees, regular classes, discussion and project work take place. Alongside teachers who are clear about their calling, this is where each child\'s day is filled.',
-      photo:'../../images/campus-1.jpg', alt:'The exterior of Pinocchio Hall, wrapped in ivy',
+      photo:'../../images/campus-1.webp', alt:'The exterior of Pinocchio Hall, wrapped in ivy',
       learn:['Regular curriculum classes','Small-group discussion and presentation','Worship and character education','Self-directed study'],
       foot:'A teaching building that opens onto the quiet streets of the Book City.'
     },
     studio: {
       no:'03', sub:'Art room · Music room · Book café', name:'Creative Studios', kicker:'A place to make and to be heard',
       body:'Here creative art, instrumental music, exhibitions and performances are ordinary. Piano, cello, violin and gayageum, the orchestra, the ESG exhibition and the Christmas Concert all begin in this space.',
-      photo:'../../images/orchestra-1.jpg', alt:'A string, guitar and drum ensemble playing together',
+      photo:'../../images/orchestra-1.webp', alt:'A string, guitar and drum ensemble playing together',
       learn:['Creative art and exhibitions','Instrumental playing and ensemble','Performance planning and the stage','Reading groups at the book café'],
       foot:'A chance to express yourself opens in the classroom every day.'
     }
