@@ -842,6 +842,8 @@
   }
   var concertHidden = hiddenToday(CONCERT_KEY);
   var admHidden = hiddenToday(ADM_KEY);
+  /* ✕ on the concert slide turns it off for this visit only (never saved to localStorage) */
+  var concertDismissedThisVisit = false;
 
   /* 2026 Christmas Concert slide expires after 2026-12-22 23:59:59 (KST) */
   var CONCERT_ENDS = Date.parse('2026-12-22T23:59:59+09:00');
@@ -874,9 +876,10 @@
     for(var i=0;i<slides.length;i++){ if(slideName(i) === name) return i; }
     return -1;
   }
-  /* a slide is available when not hidden today; the concert also expires on 12/22 23:59 KST */
+  /* a slide is available when not hidden today; the concert also expires on 12/22 23:59 KST
+     and, once dismissed with ✕ on this visit, stays off for the rest of the visit */
   function available(name){
-    if(name === 'concert') return concertOn && !concertHidden;
+    if(name === 'concert') return concertOn && !concertHidden && !concertDismissedThisVisit;
     if(name === 'admissions') return !admHidden;
     return false;
   }
@@ -987,12 +990,33 @@
       hintTimer = null;
     }, 1600);
   }
-  /* top ✕ / bottom 닫기 / backdrop / Esc: close this visit's popup only — nothing is remembered */
+  /* hide the whole popup for this visit only — nothing is remembered
+     (the CTA links and the last available slide end here) */
   function closePop(){
     stopTimer();
     settleAnim();
     pop.classList.remove('open');
     setTimeout(function(){ pop.hidden = true; }, 260);
+  }
+  /* top ✕ / bottom 닫기 / backdrop / Esc:
+     on the concert slide, move straight on to the admissions slide (this visit only, nothing is saved);
+     on the admissions slide (or when admissions is hidden today), close the whole popup */
+  function dismissCurrent(){
+    if(animT1 || animT2){
+      /* a fade was mid-flight: settle back to the tracked slide, then apply the rule to it */
+      settleAnim();
+      paintActive();
+    }
+    var name = slideName(active);
+    if(name === 'concert' && available('admissions')){
+      concertDismissedThisVisit = true;
+      if(chk) chk.checked = false;
+      clickPaused = false;
+      if(hint) hint.classList.remove('is-on');
+      advance(idxOf('admissions'));
+      return;
+    }
+    closePop();
   }
   /* "오늘 하루 보지 않기": remember only the slide on screen right now and move on to the other one */
   function hideCurrent(){
@@ -1091,12 +1115,13 @@
       hideCurrent();
     });
   }
-  document.getElementById('admPopX').addEventListener('click', closePop);
-  document.getElementById('admPopClose').addEventListener('click', closePop);
+  document.getElementById('admPopX').addEventListener('click', dismissCurrent);
+  document.getElementById('admPopClose').addEventListener('click', dismissCurrent);
+  /* CTA links go straight to the page: close the popup at once and let the link navigate */
   document.getElementById('admPopInfo').addEventListener('click', closePop);
   document.getElementById('admPopApply').addEventListener('click', closePop);
-  pop.addEventListener('click', function(e){ if(e.target === pop) closePop(); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && pop.classList.contains('open')) closePop(); });
+  pop.addEventListener('click', function(e){ if(e.target === pop) dismissCurrent(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && pop.classList.contains('open')) dismissCurrent(); });
 })();
 
 /* ---------- school gallery: filter by event ---------- */
