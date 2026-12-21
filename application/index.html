@@ -1372,7 +1372,6 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
               <div class="field">
                 <label class="fl" for="fGender">성별</label>
                 <select id="fGender" name="fGender">
-                  <option value="">선택하지 않음</option>
                   <option>남</option><option>여</option>
                 </select>
               </div>
@@ -1812,7 +1811,10 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
       var el = document.getElementById(id);
       if(!el) return;
       if(el.type === 'checkbox') el.checked = !!data[id];
-      else el.value = data[id] || '';
+      else {
+        el.value = data[id] || '';
+        if(el.tagName === 'SELECT' && el.selectedIndex < 0 && el.options.length) el.selectedIndex = 0;
+      }
     });
     setBirthFromISO(data.fBirth || '');
     if(data.fNameStyle){
