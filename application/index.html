@@ -176,16 +176,16 @@ body.menu-open .float-sns{display:none}
 .site-head{position:sticky;top:0;z-index:60;background:var(--head-bg);border-bottom:1px solid var(--line);
   -webkit-backdrop-filter:saturate(140%) blur(12px);backdrop-filter:saturate(140%) blur(12px)}
 .head-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand-emblem{height:46px;width:46px;object-fit:contain;display:block;flex:none;border-radius:50%}
-.brand-txt{display:flex;flex-direction:column;justify-content:center;gap:3px;width:162px;flex:none}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-emblem{height:50px;width:50px;object-fit:contain;display:block;flex:none;border-radius:50%}
+.brand-txt{display:flex;flex-direction:column;justify-content:center;gap:3px;width:190px;flex:none}
 .brand-txt small,.brand-txt strong,.brand-txt em{display:flex;justify-content:space-between;align-items:baseline;width:100%;white-space:nowrap}
 .brand-txt small{font-size:10px;font-weight:600;line-height:1.15;color:var(--ink-3)}
 .brand-txt strong{font-family:Hahmlet,"Nanum Myeongjo",serif;font-size:18.5px;font-weight:600;line-height:1.15;color:var(--forest)}
 @media (prefers-color-scheme: dark){.brand-txt strong{color:var(--ink)}.brand-emblem{background:#fff;padding:2px}}
 .brand-txt em{font-style:normal;font-family:"Barlow Condensed","Bodoni Moda",sans-serif;font-size:10.5px;font-weight:600;line-height:1.15;text-transform:uppercase;color:var(--bronze)}
 @media (max-width:480px){
-  .brand{gap:9px}.brand-emblem{height:42px;width:42px}.brand-txt{width:144px;gap:2px}
+  .brand{gap:9px}.brand-emblem{height:46px;width:46px}.brand-txt{width:170px;gap:2px}
   .brand-txt small{font-size:9px}.brand-txt strong{font-size:16.5px}.brand-txt em{font-size:9.5px}
 }
 .nav{display:flex;align-items:center;gap:28px}
@@ -212,7 +212,7 @@ body.menu-open .float-sns{display:none}
 @media (max-width:980px){
   .nav{display:none}
   .menu-btn{display:inline-flex}
-  .head-in{height:66px}
+  .head-in{height:70px}
 }
 
 /* ============ hero ============ */
@@ -1152,15 +1152,18 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
   <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700;500&family=Cinzel:wght@500;600&family=Noto+Sans+KR:wght@500&display=swap" rel="stylesheet" data-wgs-fix>
 <style id="wgs-wordmark-fix">
 /* official wordmark lockup (Hahmlet + Cinzel, 2026-12-19): 경기도교육청 등록대안교육기관 / 지혜의숲학교 / Wisdom Global School */
-.brand-txt{gap:3px;width:162px}
-.brand-txt small{font-family:"Noto Sans KR",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:500;font-size:11px;line-height:1.15;color:#1D3A30;letter-spacing:0;justify-content:space-between}
-.brand-txt strong{font-family:Hahmlet,"Nanum Myeongjo",serif;font-weight:700;font-size:18.5px;line-height:1.12;color:#132720;letter-spacing:0;justify-content:space-between}
-.brand-txt em{font-style:normal;font-family:Cinzel,"Bodoni Moda",serif;font-weight:600;font-size:11px;line-height:1.15;text-transform:none;color:#806743;letter-spacing:0;justify-content:space-between}
+.brand-txt{gap:3px;width:190px}
+.brand-txt small{font-family:"Noto Sans KR",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:500;font-size:13px;line-height:1.15;color:#1D3A30;letter-spacing:0;justify-content:space-between}
+.brand-txt strong{font-family:Hahmlet,"Nanum Myeongjo",serif;font-weight:700;font-size:21px;line-height:1.12;color:#132720;letter-spacing:0;justify-content:space-between}
+.brand-txt em{font-style:normal;font-family:Cinzel,"Bodoni Moda",serif;font-weight:600;font-size:13px;line-height:1.15;text-transform:none;color:#806743;letter-spacing:0;justify-content:space-between}
 @media (max-width:480px){
-  .brand{gap:9px}.brand-emblem{height:42px;width:42px}.brand-txt{width:144px;gap:2px}
-  .brand-txt small{font-size:10px}
-  .brand-txt strong{font-size:16.5px}
-  .brand-txt em{font-size:10px}
+  .brand{gap:9px}.brand-emblem{height:46px;width:46px}.brand-txt{width:170px;gap:2px}
+  .brand-txt small{font-size:11.5px}
+  .brand-txt strong{font-size:19px}
+  .brand-txt em{font-size:11.5px}
+}
+@media (max-width:340px){
+  .brand-txt{width:162px}
 }
 @media (prefers-color-scheme: dark){
   .brand-txt small{color:var(--ink-2)}

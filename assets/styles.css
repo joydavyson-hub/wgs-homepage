@@ -119,13 +119,13 @@ section[id]{scroll-margin-top:86px}
 .site-head{position:sticky;top:0;z-index:60;background:var(--head-bg);border-bottom:1px solid var(--line);
   -webkit-backdrop-filter:saturate(140%) blur(12px);backdrop-filter:saturate(140%) blur(12px)}
 .head-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand-emblem{height:46px;width:46px;object-fit:contain;display:block;flex:none;border-radius:50%}
-.brand-txt{display:flex;flex-direction:column;justify-content:center;gap:3px;width:162px;flex:none}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-emblem{height:50px;width:50px;object-fit:contain;display:block;flex:none;border-radius:50%}
+.brand-txt{display:flex;flex-direction:column;justify-content:center;gap:3px;width:190px;flex:none}
 .brand-txt small,.brand-txt strong,.brand-txt em{display:flex;justify-content:space-between;align-items:baseline;width:100%;white-space:nowrap}
 @media (prefers-color-scheme: dark){.brand-emblem{background:#fff;padding:2px}}
 @media (max-width:480px){
-  .brand{gap:9px}.brand-emblem{height:42px;width:42px}.brand-txt{width:144px;gap:2px}
+  .brand{gap:9px}.brand-emblem{height:46px;width:46px}.brand-txt{width:170px;gap:2px}
 }
 .nav{display:flex;align-items:center;gap:28px}
 .nav-link{position:relative;font-size:.9rem;color:var(--ink-2);padding:6px 0;transition:color .25s}
@@ -151,7 +151,7 @@ section[id]{scroll-margin-top:86px}
 @media (max-width:980px){
   .nav{display:none}
   .menu-btn{display:inline-flex}
-  .head-in{height:66px}
+  .head-in{height:70px}
 }
 
 /* ============ hero ============ */
@@ -1027,8 +1027,8 @@ section[id]{scroll-margin-top:112px}
 .foot-ident{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
 .foot-emblem{width:54px;height:54px;border-radius:50%;object-fit:contain;background:#fff;padding:3px;flex:none}
 .foot-names strong{display:block;font-family:var(--font-serif);font-weight:500;font-size:1.18rem;line-height:1.25;color:#F7F1E3;letter-spacing:.01em}
-.foot-names em{display:block;font-style:normal;font-family:var(--font-lat);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,236,221,.52);margin-top:5px}
-.foot-type{margin-top:14px;font-size:.8rem;line-height:1.75;color:rgba(243,236,221,.62);letter-spacing:-.01em}
+.foot-names em{display:block;font-style:normal;font-family:var(--font-lat);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,236,221,.52);margin-top:5px}
+.foot-brand p.foot-type{margin-top:14px;font-size:.85rem;line-height:1.75;color:rgba(243,236,221,.62);letter-spacing:-.01em}
 .foot-contact .foot-addr{margin-bottom:2px}
 .foot-contact a{display:block}
 .foot-contact .foot-dir{display:table;margin:6px 0 2px;padding-bottom:1px;color:var(--bronze-2);border-bottom:1px solid rgba(201,164,114,.36)}
@@ -1233,15 +1233,22 @@ html[lang="en"] .greet-eyebrow{font-family:var(--font-lat);font-size:.6rem;font-
 /* ============ header wordmark: official 함렛 + Cinzel lockup (2026-12-19) ============ */
 /* same three lines on KR·EN pages: 경기도교육청 등록대안교육기관 / 지혜의숲학교 / Wisdom Global School (title case).
    every glyph is its own span, so space-between makes all three lines flush left & right.
-   2026-12-19: text-transform:none so Cinzel renders W/G/S full cap and the rest small caps, matching the official wordmark. */
+   2026-12-19: text-transform:none so Cinzel renders W/G/S full cap and the rest small caps, matching the official wordmark.
+   2026-12-26: enlarged for legibility (PC 13 / 21 / 13px over a 190px line box; ≤480 11.5 / 19 / 11.5px over 170px). */
 .brand-txt{gap:3px}
-.brand-txt small{font-family:"Noto Sans KR",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:500;font-size:11px;line-height:1.15;color:#1D3A30;letter-spacing:0}
-.brand-txt strong{font-family:Hahmlet,"Nanum Myeongjo",serif;font-weight:700;font-size:18.5px;line-height:1.12;color:#132720;letter-spacing:0}
-.brand-txt em{font-style:normal;font-family:Cinzel,"Bodoni Moda",serif;font-weight:600;font-size:11px;line-height:1.15;text-transform:none;color:#806743;letter-spacing:0}
+.brand-txt small{font-family:"Noto Sans KR",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:500;font-size:13px;line-height:1.15;color:#1D3A30;letter-spacing:0}
+.brand-txt strong{font-family:Hahmlet,"Nanum Myeongjo",serif;font-weight:700;font-size:21px;line-height:1.12;color:#132720;letter-spacing:0}
+.brand-txt em{font-style:normal;font-family:Cinzel,"Bodoni Moda",serif;font-weight:600;font-size:13px;line-height:1.15;text-transform:none;color:#806743;letter-spacing:0}
 @media (max-width:480px){
-  .brand-txt small{font-size:10px}
-  .brand-txt strong{font-size:16.5px}
-  .brand-txt em{font-size:10px}
+  .brand-txt small{font-size:11.5px}
+  .brand-txt strong{font-size:19px}
+  .brand-txt em{font-size:11.5px}
+}
+/* 2026-12-26: very narrow phones (≤340px, e.g. 320px) keep the enlarged wordmark without crowding the menu button */
+@media (max-width:340px){
+  .brand-txt{width:162px}
+  .foot-names em{font-size:.66rem;letter-spacing:.16em}
+  .foot-brand p.foot-type{font-size:.78rem}
 }
 @media (prefers-color-scheme: dark){
   .brand-txt small{color:var(--ink-2)}
