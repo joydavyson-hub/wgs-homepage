@@ -1261,6 +1261,11 @@ html[lang="en"] .greet-eyebrow{font-family:var(--font-lat);font-size:.6rem;font-
 .adm-pop-close{background:rgba(12,16,28,.42);border-color:rgba(255,255,255,.34);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .adm-pop-close:hover{background:rgba(255,255,255,.22)}
 .adm-pop-top h2{padding-right:44px}
+/* 2026-12-29: 모집 과정·전형 절차 — 단계 안에서는 줄이 바뀌지 않고 단계 사이에서만 줄이 바뀐다 */
+.adm-pop-list dd.pop-prog{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .28em}
+.adm-pop-list dd.pop-prog .pop-seg{white-space:nowrap}
+.adm-pop-list dd.pop-steps{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .3em}
+.adm-pop-list dd.pop-steps .pop-step{white-space:nowrap}
 @media (min-width:768px){
   .adm-pop{padding:12px}
   .adm-pop-card{border-radius:16px;width:min(760px,92vw)}
@@ -1534,6 +1539,49 @@ html[lang="en"] .qlink-d{font-size:.8rem}
 .prog-wisdom strong{font-weight:600;color:var(--ink)}
 html[lang="en"] .prog-wisdom{letter-spacing:0}
 @media (max-width:760px){.prog-wisdom{margin-top:12px;padding-top:11px;font-size:.8rem;line-height:1.72}}
+
+/* ============ academics · 중등 선택 트랙 — Track 01 의학·바이오 + Track 02 아트트랙 (2026-12-29) ============ */
+.trk-note{margin-top:12px;padding-left:14px;border-left:2px solid var(--bronze);max-width:64ch;font-family:var(--font-serif);font-weight:500;font-size:.95rem;line-height:1.72;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
+html[lang="en"] .trk-note{letter-spacing:-.008em;font-size:.92rem;line-height:1.7}
+#sas .sbm + .sas{margin-top:clamp(18px,2.4vw,28px)}
+.sbm{position:relative;overflow:hidden;padding:clamp(24px,3.6vw,44px);border:1px solid rgba(200,154,102,.32);border-radius:var(--r);background:var(--forest);color:var(--cream);scroll-margin-top:86px}
+.sbm::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(78% 92% at 92% 0%,rgba(200,154,102,.2),transparent 58%),radial-gradient(70% 80% at 0% 100%,rgba(132,153,139,.15),transparent 62%)}
+.sbm > *{position:relative;z-index:1}
+.sbm-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 18px;align-items:end;padding-bottom:20px;border-bottom:1px solid rgba(243,236,221,.18)}
+.sbm-kicker{font-family:var(--font-lat);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze-2)}
+.sbm h3{font-family:var(--font-serif);font-weight:500;font-size:clamp(1.5rem,3.4vw,2.15rem);line-height:1.3;letter-spacing:-.04em;color:#F7F1E3;margin-top:10px}
+.sbm h3 span{display:block;font-family:var(--font-lat);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(243,236,221,.5);margin-top:10px}
+html[lang="ko"] .sbm h3 span{font-family:var(--font-serif);font-size:.82rem;letter-spacing:.06em;text-transform:none;color:rgba(201,164,114,.86)}
+.sbm-lead{margin-top:14px;max-width:62ch;font-size:.9rem;line-height:1.9;color:rgba(243,236,221,.74);word-break:keep-all}
+.sbm-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid rgba(200,154,102,.42);border-radius:999px;justify-self:start;font-size:.68rem;letter-spacing:.03em;color:rgba(243,236,221,.8);white-space:nowrap}
+.sbm-badge i{width:5px;height:5px;border-radius:50%;background:var(--bronze-2);flex:none}
+/* FEATURED · WEEKLY LAB SCIENCE — 1권 3쪽 하이라이트 밴드 */
+.sbm-feature{margin-top:clamp(18px,2.4vw,28px);padding:clamp(18px,2.1vw,26px) clamp(18px,2.2vw,28px);border:1px solid rgba(201,164,114,.46);border-radius:var(--r);background:linear-gradient(120deg,rgba(201,164,114,.18),rgba(201,164,114,.05) 52%,rgba(243,236,221,.03))}
+.sbm-feature-k{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-lat);font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze-2)}
+.sbm-feature-k::before{content:"";width:18px;height:1px;background:currentColor;opacity:.8;flex:none}
+.sbm-feature h4{margin-top:10px;font-family:var(--font-serif);font-weight:500;font-size:clamp(1.2rem,2.1vw,1.55rem);line-height:1.34;letter-spacing:-.03em;color:#F7F1E3;word-break:keep-all}
+.sbm-feature-txt{margin-top:8px;max-width:62ch;font-size:.84rem;line-height:1.8;color:rgba(243,236,221,.74);word-break:keep-all}
+/* 학습 내용 — 3×2 그리드 (02–07) */
+.sbm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,16px);margin-top:clamp(14px,1.8vw,20px);padding:0;list-style:none}
+.sbm-item{display:flex;flex-direction:column;gap:4px;padding:clamp(15px,1.7vw,21px) clamp(15px,1.7vw,22px);border:1px solid rgba(201,164,114,.24);border-radius:var(--r);background:linear-gradient(180deg,rgba(243,236,221,.06),rgba(243,236,221,.02))}
+.sbm-no{font-family:Cinzel,var(--font-lat);font-weight:600;font-size:.68rem;letter-spacing:.14em;color:var(--bronze-2)}
+.sbm-item h4{margin:5px 0 0;font-family:var(--font-serif);font-weight:500;font-size:clamp(1rem,1.3vw,1.1rem);line-height:1.42;letter-spacing:-.025em;color:#F7F1E3;word-break:keep-all}
+.sbm-item h4 em{font-family:var(--font-lat);font-style:normal;font-size:.82em;letter-spacing:.02em;color:rgba(201,164,114,.9)}
+.sbm-en{font-family:var(--font-lat);font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.5;color:rgba(243,236,221,.48)}
+.sbm-note{margin-top:clamp(12px,1.6vw,16px);font-size:.72rem;line-height:1.7;color:rgba(243,236,221,.46);word-break:keep-all}
+.sbm-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:clamp(14px,2.4vw,22px);padding-top:18px;border-top:1px solid rgba(243,236,221,.18)}
+.sbm-foot p{font-size:.78rem;line-height:1.7;color:rgba(243,236,221,.6);word-break:keep-all}
+.sbm-foot .btn{padding:10px 16px;font-size:.82rem}
+.sbm-foot-acts{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+@media (max-width:1080px){
+  .sbm-head{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .sbm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .sbm-grid{grid-template-columns:1fr}
+}
 
 
 /* ==========================================================================
