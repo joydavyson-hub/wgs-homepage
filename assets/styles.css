@@ -1644,12 +1644,14 @@ html[lang="ko"] .sbm h3 span{font-family:var(--font-serif);font-size:.82rem;lett
 .life-card--camp .camp-k em{font-family:var(--font-lat);font-style:normal;font-weight:500;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze)}
 .life-card--camp .camp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .life-card--camp .camp-tags span{font-size:.76rem;line-height:1.4;padding:4px 11px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2)}
+.life-card--camp .camp-note{margin:8px 0 0;font-size:.78rem;line-height:1.65;color:var(--ink-2);word-break:keep-all}
+html[lang="en"] .life-card--camp .camp-note{letter-spacing:0}
 .life-card--camp .camp-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
 .life-card--camp .camp-list li{position:relative;padding-left:13px;font-size:.82rem;line-height:1.72;color:var(--ink-2);word-break:keep-all}
 .life-card--camp .camp-list li::before{content:"";position:absolute;left:0;top:.8em;width:5px;height:1px;background:var(--bronze)}
 .life-card--camp .camp-list strong{font-weight:600;color:var(--ink)}
 html[lang="en"] .life-card--camp .camp-list li{letter-spacing:0}
-@media (max-width:860px){.life-card--camp .camp-list li{font-size:.8rem;line-height:1.7}}
+@media (max-width:860px){.life-card--camp .camp-list li{font-size:.8rem;line-height:1.7}.life-card--camp .camp-note{font-size:.76rem;line-height:1.6}}
 
 
 /* ==========================================================================
