@@ -831,295 +831,41 @@
 (function(){
   var pop = document.getElementById('admPop');
   if(!pop) return;
-  var CONCERT_KEY = 'wgs_concert_pop_2026_hide';
-  var ADM_KEY = 'wgs_adm_pop_2027_hide';
+  var HIDE_KEY = 'wgs_adm_pop_2027_hide';
   /* "today" is always the KST calendar date, so the one-day hide expires at 00:00 KST */
   var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-  function hiddenToday(key){
-    try { return window.localStorage.getItem(key) === today; } catch(err){ return false; }
-  }
-  var concertHidden = hiddenToday(CONCERT_KEY);
-  var admHidden = hiddenToday(ADM_KEY);
-  /* ✕ on the concert slide turns it off for this visit only (never saved to localStorage) */
-  var concertDismissedThisVisit = false;
+  try { if(window.localStorage.getItem(HIDE_KEY) === today) return; } catch(err){}
 
-  /* 2026 Christmas Concert slide expires after 2026-12-22 23:59:59 (KST) */
-  var CONCERT_ENDS = Date.parse('2026-12-22T23:59:59+09:00');
-  var concertOn = Date.now() <= CONCERT_ENDS;
-  var DELAY = 3000;   /* each slide stays on screen for 3 seconds */
-  var FADE = 450;     /* fade out / fade in duration */
-  var GAP = 120;      /* short breath between fade out and fade in */
-  var reduce = false;
-  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(err){}
-  if(reduce){ FADE = 0; GAP = 0; }
-
-  var card = pop.querySelector('.adm-pop-card');
-  var stage = document.getElementById('admPopSlides');
-  var hint = document.getElementById('admPopHint');
   var chk = document.getElementById('admPopToday');
-  var slides = Array.prototype.slice.call(pop.querySelectorAll('.adm-pop-slide'));
-  var timer = null;
-  var hintTimer = null;
-  var animT1 = null;
-  var animT2 = null;
-  var hovering = false;
-  var focusing = false;
-  var clickPaused = false;
-  var animating = false;
+  var closing = false;
 
-  function slideName(i){
-    return slides[i] ? slides[i].getAttribute('data-slide') : '';
-  }
-  function idxOf(name){
-    for(var i=0;i<slides.length;i++){ if(slideName(i) === name) return i; }
-    return -1;
-  }
-  /* a slide is available when not hidden today; the concert also expires on 12/22 23:59 KST
-     and, once dismissed with ✕ on this visit, stays off for the rest of the visit */
-  function available(name){
-    if(name === 'concert') return concertOn && !concertHidden && !concertDismissedThisVisit;
-    if(name === 'admissions') return !admHidden;
-    return false;
-  }
-  function availableCount(){
-    var n = 0;
-    for(var i=0;i<slides.length;i++){ if(available(slideName(i))) n++; }
-    return n;
-  }
-  /* the next available slide after `from` in DOM order (wraps around) */
-  function nextAvailable(from){
-    for(var k=1;k<=slides.length;k++){
-      var i = (from + k) % slides.length;
-      if(available(slideName(i))) return i;
-    }
-    return -1;
-  }
-  var active = available('concert') ? idxOf('concert') : (available('admissions') ? idxOf('admissions') : -1);
-  if(active < 0) active = 0;
-
-  function paintModes(){
-    pop.classList.toggle('concert-off', !available('concert'));
-    pop.classList.toggle('admissions-off', !available('admissions'));
-    pop.setAttribute('data-slide', slideName(active));
-  }
-  function paintActive(){
-    for(var i=0;i<slides.length;i++){
-      var on = (i === active);
-      slides[i].classList.toggle('is-active', on);
-      slides[i].classList.remove('is-leaving');
-      slides[i].setAttribute('aria-hidden', on ? 'false' : 'true');
-    }
-    paintModes();
-  }
-  function syncHeight(animate){
-    if(!stage) return;
-    if(availableCount() < 2){ stage.style.height = ''; return; }
-    var h = slides[active] ? slides[active].offsetHeight : 0;
-    if(!h){ stage.style.height = ''; return; }
-    if(!animate) stage.style.transition = 'none';
-    stage.style.height = h + 'px';
-    if(!animate){
-      void stage.offsetHeight;
-      stage.style.transition = '';
-    }
-  }
-  function stopTimer(){
-    if(timer){ window.clearTimeout(timer); timer = null; }
-  }
-  function canRun(){
-    return availableCount() > 1 && !clickPaused && !hovering && !focusing && !document.hidden && !animating;
-  }
-  function schedule(){
-    stopTimer();
-    if(!canRun()) return;
-    timer = window.setTimeout(function(){ timer = null; step(); }, DELAY);
-  }
-  function step(){
-    if(!canRun()) return;
-    var next = nextAvailable(active);
-    if(next >= 0) advance(next);
-  }
-  /* sequential fade: current slide fades out, a short breath, then the next fades in */
-  function advance(next){
-    if(animating || slides.length < 2 || next < 0 || next === active) return;
-    if(!FADE){
-      active = next; paintActive(); syncHeight(false); schedule(); return;
-    }
-    animating = true;
-    stopTimer();
-    var cur = slides[active];
-    if(stage && cur) stage.style.height = cur.offsetHeight + 'px';
-    if(cur){
-      cur.classList.remove('is-active');
-      cur.classList.add('is-leaving');
-      cur.setAttribute('aria-hidden', 'true');
-    }
-    animT1 = window.setTimeout(function(){
-      animT1 = null;
-      if(cur) cur.classList.remove('is-leaving');
-      active = next;
-      var nx = slides[active];
-      if(nx){
-        nx.classList.add('is-active');
-        nx.classList.remove('is-leaving');
-        nx.setAttribute('aria-hidden', 'false');
-        if(stage) stage.style.height = nx.offsetHeight + 'px';
-      }
-      paintModes();
-      animT2 = window.setTimeout(function(){
-        animT2 = null;
-        animating = false;
-        syncHeight(true);
-        schedule();
-      }, FADE);
-    }, FADE + GAP);
-  }
-  function settleAnim(){
-    if(animT1){ window.clearTimeout(animT1); animT1 = null; }
-    if(animT2){ window.clearTimeout(animT2); animT2 = null; }
-    animating = false;
-  }
-  function showHint(){
-    if(!hint) return;
-    hint.classList.add('is-on');
-    if(hintTimer) window.clearTimeout(hintTimer);
-    hintTimer = window.setTimeout(function(){
-      hint.classList.remove('is-on');
-      hintTimer = null;
-    }, 1600);
-  }
-  /* hide the whole popup for this visit only — nothing is remembered
-     (the CTA links and the last available slide end here) */
   function closePop(){
-    stopTimer();
-    settleAnim();
+    if(closing) return;
+    closing = true;
     pop.classList.remove('open');
-    setTimeout(function(){ pop.hidden = true; }, 260);
-  }
-  /* top ✕ / bottom 닫기 / backdrop / Esc:
-     on the concert slide, move straight on to the admissions slide (this visit only, nothing is saved);
-     on the admissions slide (or when admissions is hidden today), close the whole popup */
-  function dismissCurrent(){
-    if(animT1 || animT2){
-      /* a fade was mid-flight: settle back to the tracked slide, then apply the rule to it */
-      settleAnim();
-      paintActive();
-    }
-    var name = slideName(active);
-    if(name === 'concert' && available('admissions')){
-      concertDismissedThisVisit = true;
-      if(chk) chk.checked = false;
-      clickPaused = false;
-      if(hint) hint.classList.remove('is-on');
-      advance(idxOf('admissions'));
-      return;
-    }
-    closePop();
-  }
-  /* "오늘 하루 보지 않기": remember only the slide on screen right now and move on to the other one */
-  function hideCurrent(){
-    if(animT1 || animT2){
-      /* a fade was mid-flight: settle back to the tracked slide, then apply the rule to it */
-      settleAnim();
-      paintActive();
-    }
-    var name = slideName(active);
-    if(name === 'concert'){
-      concertHidden = true;
-      try { window.localStorage.setItem(CONCERT_KEY, today); } catch(err){}
-    } else if(name === 'admissions'){
-      admHidden = true;
-      try { window.localStorage.setItem(ADM_KEY, today); } catch(err){}
-    }
-    if(chk) chk.checked = false;
-    var next = nextAvailable(active);
-    if(next < 0){
-      /* both slides hidden (or concert expired) -> close the whole popup */
-      closePop();
-      return;
-    }
-    clickPaused = false;
-    if(hint) hint.classList.remove('is-on');
-    advance(next);
+    window.setTimeout(function(){ pop.hidden = true; }, 260);
   }
 
-  paintActive();
-  if(available(slideName(active))){
-    pop.hidden = false;
-    syncHeight(false);
-    window.requestAnimationFrame(function(){ pop.classList.add('open'); });
-    window.requestAnimationFrame(function(){ syncHeight(false); });
-    schedule();
-  }
+  pop.hidden = false;
+  window.requestAnimationFrame(function(){ pop.classList.add('open'); });
 
-  /* the card width eases between the two slide layouts, so keep the stage height
-     matched to the slide that is actually on screen once the width settles */
-  if(window.ResizeObserver && stage){
-    var ro = new ResizeObserver(function(){
-      if(animating || availableCount() < 2) return;
-      var h = slides[active] ? slides[active].offsetHeight : 0;
-      if(h && Math.abs(h - parseFloat(stage.style.height || 0)) > 1){
-        stage.style.height = h + 'px';
-      }
-    });
-    for(var ri=0; ri<slides.length; ri++) ro.observe(slides[ri]);
-  }
-
-  var posterImg = pop.querySelector('.adm-pop-poster img');
-  if(posterImg && !posterImg.complete){
-    posterImg.addEventListener('load', function(){ syncHeight(false); });
-    posterImg.addEventListener('error', function(){ syncHeight(false); });
-  }
-  window.addEventListener('resize', function(){ syncHeight(false); });
-  window.addEventListener('orientationchange', function(){ window.setTimeout(function(){ syncHeight(false); }, 120); });
-  document.addEventListener('visibilitychange', function(){ if(document.hidden) stopTimer(); else schedule(); });
-
-  /* pause on mouse hover or keyboard focus; resume cleanly when they leave */
-  if(card){
-    card.addEventListener('pointerenter', function(e){
-      if(e.pointerType !== 'mouse') return;
-      hovering = true; stopTimer();
-    });
-    card.addEventListener('pointerleave', function(e){
-      if(e.pointerType !== 'mouse') return;
-      hovering = false; schedule();
-    });
-    /* click / tap on the poster or card body toggles pause; links, buttons, the
-       "오늘 하루 보지 않기" checkbox keep working as before */
-    card.addEventListener('click', function(e){
-      var t = e.target;
-      if(t && t.closest && t.closest('a, button, input, label, select, textarea')) return;
-      if(availableCount() < 2) return;
-      clickPaused = !clickPaused;
-      if(clickPaused){
-        stopTimer();
-        showHint();
-      } else {
-        if(hint) hint.classList.remove('is-on');
-        schedule();
-      }
-    });
-  }
-  pop.addEventListener('focusin', function(){ focusing = true; stopTimer(); });
-  pop.addEventListener('focusout', function(e){
-    if(pop.contains(e.relatedTarget)) return;
-    focusing = false; schedule();
-  });
-
-  /* checking "오늘 하루 보지 않기" hides only the slide being shown; the box resets for the next one */
+  /* checking "오늘 하루 보지 않기" remembers today (KST) and closes the popup */
   if(chk){
     chk.addEventListener('change', function(){
       if(!chk.checked) return;
-      hideCurrent();
+      try { window.localStorage.setItem(HIDE_KEY, today); } catch(err){}
+      closePop();
     });
   }
-  document.getElementById('admPopX').addEventListener('click', dismissCurrent);
-  document.getElementById('admPopClose').addEventListener('click', dismissCurrent);
+  document.getElementById('admPopX').addEventListener('click', closePop);
+  document.getElementById('admPopClose').addEventListener('click', closePop);
   /* CTA links go straight to the page: close the popup at once and let the link navigate */
   document.getElementById('admPopInfo').addEventListener('click', closePop);
   document.getElementById('admPopApply').addEventListener('click', closePop);
-  pop.addEventListener('click', function(e){ if(e.target === pop) dismissCurrent(); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && pop.classList.contains('open')) dismissCurrent(); });
+  pop.addEventListener('click', function(e){ if(e.target === pop) closePop(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && pop.classList.contains('open')) closePop();
+  });
 })();
 
 /* ---------- school gallery: 행사별 필터 ---------- */
@@ -1356,4 +1102,99 @@
     io.observe(foot);
   }
   update();
+})();
+
+/* Secondary Arts Track — 3-year curriculum slide-over drawer (2026-12-27) */
+(function () {
+  var dr = document.getElementById('sasDrawer');
+  if (!dr) { return; }
+  var panel = dr.querySelector('.sas-dr-panel');
+  var scroll = dr.querySelector('.sas-dr-scroll');
+  var tracks = Array.prototype.slice.call(dr.querySelectorAll('[data-sas-dr-panel]'));
+  var keys = tracks.map(function (t) { return t.getAttribute('data-sas-dr-panel'); });
+  var cur = null;
+  var lastFocus = null;
+
+  function activeTrack() {
+    return dr.querySelector('[data-sas-dr-panel="' + cur + '"]');
+  }
+  function show(key) {
+    if (keys.indexOf(key) < 0) { key = keys[0]; }
+    cur = key;
+    tracks.forEach(function (t) {
+      if (t.getAttribute('data-sas-dr-panel') === key) { t.removeAttribute('hidden'); }
+      else { t.setAttribute('hidden', ''); }
+    });
+    var act = activeTrack();
+    if (act) {
+      var h = act.querySelector('.sas-dr-title');
+      if (h) { panel.setAttribute('aria-labelledby', h.id); }
+    }
+    if (scroll) { scroll.scrollTop = 0; }
+  }
+  function focusables() {
+    var out = [];
+    var x = dr.querySelector('.sas-dr-x');
+    if (x) { out.push(x); }
+    if (scroll && scroll.getAttribute('tabindex') === '0') { out.push(scroll); }
+    var act = activeTrack();
+    if (act) {
+      Array.prototype.forEach.call(act.querySelectorAll('a[href], button:not([disabled])'), function (el) {
+        out.push(el);
+      });
+    }
+    return out;
+  }
+  function open(key) {
+    lastFocus = document.activeElement;
+    show(key);
+    dr.removeAttribute('aria-hidden');
+    dr.classList.add('open');
+    panel.removeAttribute('inert');
+    document.documentElement.classList.add('sas-dr-lock');
+    document.body.classList.add('sas-dr-lock');
+    window.setTimeout(function () {
+      if (scroll && scroll.focus) { scroll.focus({ preventScroll: true }); }
+      else if (panel.focus) { panel.focus({ preventScroll: true }); }
+    }, 60);
+  }
+  function close() {
+    dr.classList.remove('open');
+    dr.setAttribute('aria-hidden', 'true');
+    panel.setAttribute('inert', '');
+    document.documentElement.classList.remove('sas-dr-lock');
+    document.body.classList.remove('sas-dr-lock');
+    cur = null;
+    if (lastFocus && lastFocus.focus) { lastFocus.focus({ preventScroll: true }); }
+  }
+  function step(dir) {
+    if (!cur) { return; }
+    var i = keys.indexOf(cur);
+    var n = (i + dir + keys.length) % keys.length;
+    show(keys[n]);
+    if (scroll) { scroll.focus({ preventScroll: true }); }
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    if (!el || !el.closest) { return; }
+    var op = el.closest('[data-sas-track]');
+    if (op) { e.preventDefault(); open(op.getAttribute('data-sas-track')); return; }
+    if (!dr.classList.contains('open')) { return; }
+    if (el.closest('[data-sas-dr-close]')) { e.preventDefault(); close(); return; }
+    var go = el.closest('[data-sas-dr-go]');
+    if (go) { e.preventDefault(); step(parseInt(go.getAttribute('data-sas-dr-go'), 10) || 1); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!dr.classList.contains('open')) { return; }
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {
+      var f = focusables();
+      if (!f.length) { return; }
+      var a = document.activeElement;
+      var inside = panel.contains(a);
+      if (!inside) { e.preventDefault(); f[0].focus(); return; }
+      if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
 })();
