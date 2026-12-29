@@ -8,6 +8,7 @@
 - 학교 유형: 기독교 대안학교 · 경기도교육청 등록 대안교육기관 (제78호)
 - 과정: 초등 과정 1~6학년 · 중등 과정 1~3학년
 - 위치: 경기도 파주시 회동길 145 (문발동), 파주출판도시 지혜의 숲
+- 학교 공간: 본교(경기도 파주시 회동길 145 · 아시아출판문화센터) — 출입이 구분된 학교 전용 교실 및 교육 공간(같은 건물 1층은 출판도시 공공 도서관 ‘지혜의 숲’) · 피노키오 강의동(경기도 파주시 회동길 152 · 열림원 파주시옥) — 강의 및 특별활동 전용 공간
 - 전화: 031-955-1995 · 일반 문의: office@wgs.kr · 입학 상담: admissions@wgs.kr
 - 웹사이트: https://wgs.kr/
 - 모집: 2027학년도 초등·중등 신·편입생
@@ -17,7 +18,6 @@
 
 - 아름다운 파주출판도시에 위치한 학교입니다. 50만 권의 서가를 가진 지혜의 숲, 세계적인 건축물과 미술관, 출판사의 거리와 생태의 길이 매일의 배움의 터전이 됩니다.
 - 성경의 기초 위에 기독교 신앙 교육과 인문·예술 교육, 깊이 있는 배움이 어우러진 전인교육을 합니다.
-- 학생들은 전인격적으로 성숙한 글로벌 리더로 성장해 오고 있으며, 인문·예술은 물론 자연과학·이공계 분야에서도 세계 유수의 대학으로 진학해 왔습니다.
 
 ## 교육 방향
 
@@ -48,12 +48,14 @@
 - [학교생활 · 학사 일정 · 갤러리](https://wgs.kr/school-life/)
 - [입학 안내 · 상담 신청](https://wgs.kr/admissions/)
 - [문의 · 오시는 길](https://wgs.kr/contact/)
+- [개인정보처리방침](https://wgs.kr/privacy/)
 - [Wisdom Global School — English Homepage](https://wgs.kr/en/)
 - [About & Campus (English)](https://wgs.kr/en/about/)
 - [Academics (English)](https://wgs.kr/en/academics/)
 - [School Life (English)](https://wgs.kr/en/school-life/)
 - [Admissions (English)](https://wgs.kr/en/admissions/)
 - [Contact Us (English)](https://wgs.kr/en/contact/)
+- [Privacy Policy (English)](https://wgs.kr/en/privacy/)
 - [Sitemap](https://wgs.kr/sitemap.xml)
 
 ---
@@ -65,6 +67,7 @@
 - Type: Christian alternative school, registered alternative educational institution of the Gyeonggi-do Office of Education (No. 78)
 - Programs: Elementary (Grades 1–6) · Secondary (Grades 7–9) · Secondary Medical & Bio Track (weekly lab science, Biology Lab · Amoeba, Foundations of Anatomy, Somatics, Figure Drawing, Life & Space Camp, Bioethics Inquiry) · Secondary Arts Track — a selective track (Classical Music, Contemporary Music, Musical, Integrated Arts, Fine Arts, Books) · Career & College Talks — regular guest lectures by invited specialists that introduce diverse fields and broaden pathways for future study and vocation
 - Location: 145 Hoedong-gil, Paju-si, Gyeonggi-do, South Korea — Forest of Wisdom, Paju Book City
+- Campus spaces: Main Campus (145 Hoedong-gil, Asia Publication Culture & Information Center) — dedicated school classrooms & learning spaces (1F is Forest of Wisdom, the Book City public library) · Pinocchio Lecture Bldg. (152 Hoedong-gil, Yeollimwon) — dedicated lecture & activity spaces
 - Regional access: close to Unjeong and Gyoha in Paju, and within reach of Ilsan, Gimpo and Goyang — a Christian alternative school and registered alternative educational institution in Paju Book City for families across Paju, Ilsan and Gimpo.
 - Phone: +82-31-955-1995 · General office@wgs.kr · Admissions admissions@wgs.kr
 - Website: https://wgs.kr/en/ · https://wgs.kr/

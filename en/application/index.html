@@ -1144,6 +1144,13 @@ body{letter-spacing:-.004em}
 .rc-status.is-warn .rc-status-main{color:#7E3026}
 @media print{.rc-status{border-color:#999!important;background:#fff!important}.rc-status-main,.rc-status-sub{color:#111!important}}
 </style>
+<style>
+.consent-link{display:inline-block;margin-left:4px;font-size:.78rem;line-height:1.5;color:var(--bronze);border-bottom:1px solid rgba(168,122,71,.45);text-decoration:none}
+.consent-link:hover{color:var(--forest);border-color:currentColor}
+.foot-bottom-r{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+.foot-bottom a.foot-privacy{color:rgba(243,236,221,.62);text-decoration:none;border-bottom:1px solid rgba(243,236,221,.26);padding-bottom:1px}
+.foot-bottom a.foot-privacy:hover{color:#F7F1E3;border-color:rgba(243,236,221,.6)}
+</style>
 <style id="wgs-rec-css">
 /* 2026-12-20: recommendation PDF downloads (hidden application pages) */
 .aside-card .rec-lead{margin-bottom:10px;font-size:.78rem;line-height:1.7;color:var(--ink-3)}
@@ -1491,7 +1498,7 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
             <label class="consent">
               <input type="checkbox" id="fPrivacy" name="fPrivacy" required>
               <span><b>I consent to the collection and use of personal information. (Required)</b>
-              Items: student’s name, date of birth, gender, current school and address; guardian’s name, relationship, phone and email; motivation and any health details given. Purpose: admissions consultation and screening, and school notices after admission. Retention: destroyed once the purpose is met (or for any period required by law). You may refuse, but then we cannot accept the application.</span>
+              Items: student’s name, date of birth, gender, current school and address; guardian’s name, relationship, phone and email; motivation and any health details given. Purpose: admissions consultation and screening, and school notices after admission. Retention: destroyed once the purpose is met (or for any period required by law). You may refuse, but then we cannot accept the application. <a class="consent-link" href="../privacy/">View Privacy Policy</a></span>
             </label>
           </div>
 
@@ -1607,7 +1614,7 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
       <div class="foot-brand">
         <strong>Wisdom Global School</strong>
         <em>Paju Book City, Korea</em>
-        <p>Located in beautiful Paju Book City.<br>A Registered Alternative Educational Institution (Gyeonggi-do Office of Education)</p>
+        <p>Located in beautiful Paju Book City.<br>A Registered Alternative Educational Institution No. 78 (Gyeonggi-do Office of Education)</p>
       </div>
       <div class="foot-col">
         <h4>Contact</h4>
@@ -1636,8 +1643,8 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
     </div>
     <div class="foot-mark" aria-hidden="true">Wisdom Global School</div>
     <div class="foot-bottom">
-      <span>Representative Choi Ho-sung · © 2026 Wisdom Global School. All rights reserved.</span>
-      <span>Forest of Wisdom, Paju Book City</span>
+      <span>© 2026 Wisdom Global School. All rights reserved.</span>
+      <span class="foot-bottom-r"><a class="foot-privacy" href="../privacy/">Privacy Policy</a><span class="sep" aria-hidden="true">·</span>Forest of Wisdom, Paju Book City</span>
     </div>
   </div>
 </footer>

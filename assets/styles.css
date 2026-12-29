@@ -1653,6 +1653,63 @@ html[lang="en"] .life-card--camp .camp-note{letter-spacing:0}
 html[lang="en"] .life-card--camp .camp-list li{letter-spacing:0}
 @media (max-width:860px){.life-card--camp .camp-list li{font-size:.8rem;line-height:1.7}.life-card--camp .camp-note{font-size:.76rem;line-height:1.6}}
 
+/* ============ 2026-12-30: popup close SVG · footer 제78호 + privacy link ============ */
+.adm-pop-close svg{width:14px;height:14px;display:block}
+@media (min-width:768px){.adm-pop-close svg{width:16px;height:16px}}
+.foot-brand p.foot-type{word-break:keep-all}
+.foot-type .foot-no{white-space:nowrap}
+.foot-type .foot-sub{display:block}
+.foot-bottom-r{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+.foot-bottom a.foot-privacy{color:rgba(243,236,221,.62);text-decoration:none;border-bottom:1px solid rgba(243,236,221,.26);padding-bottom:1px;transition:color .2s,border-color .2s}
+.foot-bottom a.foot-privacy:hover,.foot-bottom a.foot-privacy:focus-visible{color:#F7F1E3;border-color:rgba(243,236,221,.6)}
+.foot-bottom .sep{opacity:.5}
+
+/* ============ 2026-12-30: contact · school spaces (no floor numbers; 1F public library noted only) ============ */
+.v-spaces{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+.v-space{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.v-space dt{font-family:var(--font-serif);font-weight:600;font-size:.9rem;line-height:1.5;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
+.v-space dt em{display:block;margin-top:3px;font-family:var(--font-lat);font-style:normal;font-weight:400;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.v-space dd{margin:0;font-size:.82rem;line-height:1.65;color:var(--ink-2);word-break:keep-all}
+.v-space dd strong{display:block;font-weight:500;color:var(--ink)}
+.v-space dd span{display:block;margin-top:2px}
+.v-space dd small{display:block;margin-top:3px;font-size:.75rem;line-height:1.6;color:var(--ink-3)}
+html[lang="en"] .v-space dt{letter-spacing:-.012em}
+html[lang="en"] .v-space dd,html[lang="en"] .v-space dd small{letter-spacing:0}
+@media (max-width:560px){.v-space{grid-template-columns:1fr;gap:2px}}
+
+/* ============ 2026-12-30: privacy policy page (/privacy/ · /en/privacy/) ============ */
+.privacy-sec{padding:clamp(44px,5.6vw,76px) 0 clamp(68px,8vw,108px)}
+.privacy-doc{max-width:840px;margin:0 auto}
+.privacy-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;padding-bottom:18px;border-bottom:1px solid var(--line-2);margin-bottom:clamp(26px,3.6vw,40px)}
+.privacy-kicker{font-family:var(--font-lat);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze)}
+.privacy-date{font-size:.82rem;color:var(--ink-3)}
+.privacy-date time{color:var(--ink-2)}
+.pol + .pol{margin-top:clamp(28px,3.6vw,42px);padding-top:clamp(28px,3.6vw,42px);border-top:1px solid var(--line)}
+.pol h2{display:flex;align-items:baseline;gap:12px;font-family:var(--font-serif);font-weight:500;font-size:clamp(1.22rem,2vw,1.5rem);line-height:1.4;letter-spacing:-.03em;color:var(--ink);word-break:keep-all;scroll-margin-top:92px}
+.pol-no{font-family:var(--font-lat);font-size:.72rem;letter-spacing:.14em;color:var(--bronze);flex:none}
+.pol p{margin-top:12px;font-size:.92rem;line-height:1.9;color:var(--ink-2);word-break:keep-all}
+.pol ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.pol li{position:relative;padding-left:15px;font-size:.9rem;line-height:1.85;color:var(--ink-2);word-break:keep-all}
+.pol li::before{content:"";position:absolute;left:0;top:.92em;width:5px;height:1px;background:var(--bronze)}
+.pol li strong{font-weight:600;color:var(--ink)}
+.pol-card{margin:16px 0 0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:6px 22px}
+.pol-card div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.86rem;line-height:1.65}
+.pol-card div:last-child{border-bottom:0}
+.pol-card dt{font-size:.78rem;color:var(--ink-3)}
+.pol-card dd{margin:0;color:var(--ink-2)}
+.pol-card a{color:var(--ink);border-bottom:1px solid var(--line-2)}
+.pol-card a:hover{color:var(--bronze)}
+.pol-effective{margin-top:clamp(30px,4vw,46px);padding-top:18px;border-top:1px solid var(--line-2);font-family:var(--font-serif);font-weight:500;font-size:.88rem;line-height:1.7;letter-spacing:-.01em;color:var(--ink-2)}
+html[lang="en"] .pol h2{letter-spacing:-.018em}
+html[lang="en"] .pol li,html[lang="en"] .pol p{letter-spacing:0}
+@media (max-width:560px){
+  .pol-card{padding:4px 16px}
+  .pol-card div{grid-template-columns:1fr;gap:1px;padding:9px 0}
+}
+/* consent row privacy link (admissions · application) */
+.consent-link{display:inline-block;margin-left:4px;font-size:.78rem;line-height:1.5;color:var(--bronze);border-bottom:1px solid rgba(168,122,71,.45);text-decoration:none}
+.consent-link:hover,.consent-link:focus-visible{color:var(--forest);border-color:currentColor}
+
 
 /* ==========================================================================
    Secondary Arts Track · 3-year curriculum slide-over drawer (2026-12-27)

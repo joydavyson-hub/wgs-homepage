@@ -1125,6 +1125,13 @@ label.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
 .rc-status.is-warn .rc-status-main{color:#7E3026}
 @media print{.rc-status{border-color:#999!important;background:#fff!important}.rc-status-main,.rc-status-sub{color:#111!important}}
 </style>
+<style>
+.consent-link{display:inline-block;margin-left:4px;font-size:.78rem;line-height:1.5;color:var(--bronze);border-bottom:1px solid rgba(168,122,71,.45);text-decoration:none}
+.consent-link:hover{color:var(--forest);border-color:currentColor}
+.foot-bottom-r{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+.foot-bottom a.foot-privacy{color:rgba(243,236,221,.62);text-decoration:none;border-bottom:1px solid rgba(243,236,221,.26);padding-bottom:1px}
+.foot-bottom a.foot-privacy:hover{color:#F7F1E3;border-color:rgba(243,236,221,.6)}
+</style>
 <style id="wgs-rec-css">
 /* 2026-12-20: recommendation PDF downloads (hidden application pages) */
 .aside-card .rec-lead{margin-bottom:10px;font-size:.78rem;line-height:1.7;color:var(--ink-3)}
@@ -1472,7 +1479,7 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
             <label class="consent">
               <input type="checkbox" id="fPrivacy" name="fPrivacy" required>
               <span><b>개인정보 수집·이용에 동의합니다. (필수)</b>
-              수집 항목: 학생 성명·생년월일·성별·재학 학교·주소, 보호자 성명·관계·연락처·이메일, 지원 동기 및 건강 관련 기재 사항. 이용 목적: 입학 상담과 전형 진행, 입학 후 학사 안내. 보유 기간: 목적 달성 후 파기(관련 법령에 보존 의무가 있는 경우 해당 기간). 동의를 거부하실 수 있으나, 이 경우 입학지원 접수가 어렵습니다.</span>
+              수집 항목: 학생 성명·생년월일·성별·재학 학교·주소, 보호자 성명·관계·연락처·이메일, 지원 동기 및 건강 관련 기재 사항. 이용 목적: 입학 상담과 전형 진행, 입학 후 학사 안내. 보유 기간: 목적 달성 후 파기(관련 법령에 보존 의무가 있는 경우 해당 기간). 동의를 거부하실 수 있으나, 이 경우 입학지원 접수가 어렵습니다. <a class="consent-link" href="../privacy/">개인정보처리방침 보기</a></span>
             </label>
           </div>
 
@@ -1588,7 +1595,7 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
       <div class="foot-brand">
         <strong>지혜의숲학교</strong>
         <em>Wisdom Global School</em>
-        <p>아름다운 파주출판도시에 위치한 지혜의숲학교.<br>경기도교육청 등록 대안교육기관</p>
+        <p>아름다운 파주출판도시에 위치한 지혜의숲학교.<br>경기도교육청 등록 대안교육기관 제78호</p>
       </div>
       <div class="foot-col">
         <h4>Contact</h4>
@@ -1617,8 +1624,8 @@ a.rec-dl:hover .rec-dl-txt em{color:var(--bronze-2)}
     </div>
     <div class="foot-mark" aria-hidden="true">지혜의숲학교</div>
     <div class="foot-bottom">
-      <span>대표자 최호성 · © 2026 지혜의숲학교. All rights reserved.</span>
-      <span>파주출판도시 · 지혜의 숲</span>
+      <span>© 2026 지혜의숲학교. All rights reserved.</span>
+      <span class="foot-bottom-r"><a class="foot-privacy" href="../privacy/">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span>파주출판도시 · 지혜의 숲</span>
     </div>
   </div>
 </footer>
