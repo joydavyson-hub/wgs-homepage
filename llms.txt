@@ -25,7 +25,7 @@
 - 초등 과정(1~6학년): 인문과 예술을 중심에 둔 전인교육
 - 중등 과정(1~3학년): 인문과 예술을 중심에 둔 전인교육
 - 세컨더리 아트트랙(Secondary Arts Track, 중등 과정 안에서 운영하는 중등 선택 트랙): 클래식 음악(Classical Music), 실용음악(Contemporary Music), 뮤지컬(Musical), 종합예술(Integrated Arts), 미술(Fine Arts), 책(문학·출판, Books)의 6개 전공 트랙
-- 세컨더리 의학·바이오 트랙(Secondary Medical & Bio Track, 중등 선택 트랙): 생명과학 · 기초 의학 · 보건 · 생명윤리를 탐구 — 실험 중심 과학 탐구 · 생물실험(Amoeba) · 기초 해부학 · 소마틱스 · 인체 그리기 · 생명·우주 캠프 · 생명윤리 탐구
+- 세컨더리 의학·바이오 트랙(Secondary Medical & Bio Track, 중등 선택 트랙): 생명과학 · 기초 의학 · 보건 · 생명윤리를 탐구 — 실험 중심 과학 탐구 · 생물실험(Amoeba) · 인체 과학 기초 · 소마틱스 · 인체 그리기 · 생명·우주 캠프 · 생명윤리 탐구
 - 진로·진학 특강(Career & College Talks): 외부 전문인 초청으로 다양한 분야의 현장을 만나고, 진로와 진학의 방향을 넓혀 가는 정기 특강
 
 ## 입학 안내
@@ -65,7 +65,7 @@
 > Wisdom Global School, a registered alternative educational institution of the Gyeonggi-do Office of Education, is located in beautiful Paju Book City. Built on Scripture, Wisdom Global School joins the humanities, the arts, and deep learning so students grow in whole-person maturity as global leaders.
 
 - Type: Christian alternative school, registered alternative educational institution of the Gyeonggi-do Office of Education (No. 78)
-- Programs: Elementary (Grades 1–6) · Secondary (Grades 7–9) · Secondary Medical & Bio Track (hands-on lab science, Biology Lab · Amoeba, Foundations of Anatomy, Somatics, Figure Drawing, Life & Space Camp, Bioethics Inquiry) · Secondary Arts Track — a selective track (Classical Music, Contemporary Music, Musical, Integrated Arts, Fine Arts, Books) · Career & College Talks — regular guest lectures by invited specialists that introduce diverse fields and broaden pathways for future study and vocation
+- Programs: Elementary (Grades 1–6) · Secondary (Grades 7–9) · Secondary Medical & Bio Track (hands-on lab science, Biology Lab · Amoeba, Human Body Science, Somatics, Figure Drawing, Life & Space Camp, Bioethics Inquiry) · Secondary Arts Track — a selective track (Classical Music, Contemporary Music, Musical, Integrated Arts, Fine Arts, Books) · Career & College Talks — regular guest lectures by invited specialists that introduce diverse fields and broaden pathways for future study and vocation
 - Location: 145 Hoedong-gil, Paju-si, Gyeonggi-do, South Korea — Forest of Wisdom, Paju Book City
 - Campus spaces: Main Campus (145 Hoedong-gil, Asia Publication Culture & Information Center) — dedicated school classrooms & learning spaces (1F is Forest of Wisdom, the Book City public library) · Pinocchio Lecture Bldg. (152 Hoedong-gil, Yeollimwon) — dedicated lecture & activity spaces
 - Regional access: close to Unjeong and Gyoha in Paju, and within reach of Ilsan, Gimpo and Goyang — a Christian alternative school and registered alternative educational institution in Paju Book City for families across Paju, Ilsan and Gimpo.
