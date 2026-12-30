@@ -881,7 +881,8 @@
   var LABEL = {
     all:'School Gallery', xmas:'Christmas Concert', thanksgiving:'Thanksgiving', bio:'School ESG',
     camp:'Life & Universe Camp', culture:'Arts & School Days',
-    service:'Samaritan’s Purse OCC'
+    service:'Samaritan’s Purse OCC',
+    exhibit2026:'2026 Exhibition · Paju Book City'
   };
   var NOTES = {
     all:'행사마다 따로 묶어 둔 학교생활의 순간들',
@@ -890,7 +891,8 @@
     bio:'School ESG — 5월의 UN 생물다양성의 날과 ESG 사회공헌세미나, 오케스트라와 앙상블·미술전시, 우리 동네 플로깅',
     camp:'생명우주캠프 · 과학 — 용액과 회로 실험, 세포 수송 발표',
     culture:'문화예술 · 학교생활 — 봄 단체사진, 미술작품과 문자 디자인, 채플, 플리마켓, 수확체험',
-    service:'봉사 · 사마리안퍼스 OCC — 선물상자 나눔과 공식 드롭센터 부스에서의 봉사'
+    service:'봉사 · 사마리안퍼스 OCC — 선물상자 나눔과 공식 드롭센터 부스에서의 봉사',
+    exhibit2026:'2026 전시 · 파주출판도시 — 2026 크리스마스 콘서트와 함께 선보인 아이들의 그림, 협업 벽화와 콜라주, 개별 작품'
   };
 
   var tally = { all: 0 };
@@ -961,7 +963,7 @@
 
   var startTab = 'all';
   try {
-    var galParam = new RegExp('[?&]gal=([a-z]+)').exec(location.search);
+    var galParam = new RegExp('[?&]gal=([a-z0-9]+)').exec(location.search);
     if(galParam && tabs.some(function(t){ return t.getAttribute('data-gal') === galParam[1]; })) startTab = galParam[1];
   } catch(err){}
   apply(startTab, false);

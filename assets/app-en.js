@@ -883,7 +883,8 @@
   var LABEL = {
     all:'School Gallery', xmas:'Christmas Concert', thanksgiving:'Thanksgiving', bio:'School ESG',
     camp:'Life & Universe Camp', culture:'Arts & School Days',
-    service:'Samaritan’s Purse OCC'
+    service:'Samaritan’s Purse OCC',
+    exhibit2026:'2026 Exhibition · Paju Book City'
   };
   var NOTES = {
     all:'Moments of school life, gathered by event',
@@ -892,7 +893,8 @@
     bio:'School ESG — the UN International Day of Biological Diversity, the ESG Social Contribution Seminar with orchestra, ensemble and art exhibition, and plogging around our neighborhood',
     camp:'Life & Space Camp · Science — solution and circuit experiments, cell transport presentations',
     culture:'Arts and school days — spring group photographs, artworks and lettering, chapel, the flea market, harvest experiences',
-    service:'Service · Samaritan’s Purse OCC — sharing shoeboxes and serving at our official drop-off center booth'
+    service:'Service · Samaritan’s Purse OCC — sharing shoeboxes and serving at our official drop-off center booth',
+    exhibit2026:'2026 Exhibition · Paju Book City — the children’s drawings shown with the 2026 Christmas Concert, from the collaborative mural and collage to individual works'
   };
 
   var tally = { all: 0 };
@@ -963,7 +965,7 @@
 
   var startTab = 'all';
   try {
-    var galParam = new RegExp('[?&]gal=([a-z]+)').exec(location.search);
+    var galParam = new RegExp('[?&]gal=([a-z0-9]+)').exec(location.search);
     if(galParam && tabs.some(function(t){ return t.getAttribute('data-gal') === galParam[1]; })) startTab = galParam[1];
   } catch(err){}
   apply(startTab, false);
