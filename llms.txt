@@ -1,6 +1,6 @@
 # 지혜의숲학교 (Wisdom Global School)
 
-> 경기도교육청 등록 대안교육기관 지혜의숲학교(Wisdom Global School). 아름다운 파주출판도시에 위치한 기독교 대안학교로, 성경의 기초 위에 인문과 예술, 깊이 있는 배움이 어우러져 학생들이 전인격적으로 성숙한 글로벌 리더로 성장해 오고 있습니다.
+> 경기도교육청 등록 대안교육기관 제78호 지혜의숲학교(Wisdom Global School)는 아름다운 파주출판도시에 자리하고 있습니다. 성경의 기초 위에 탄탄한 교과 학업과 인문학·예술, 깊이 있는 탐구를 세워 학생들이 전인격적으로 성숙한 글로벌 리더로 성장해 가는 기독교 대안학교입니다.
 
 ## 핵심 정보
 
@@ -11,27 +11,39 @@
 - 학교 공간: 본교(경기도 파주시 회동길 145 · 아시아출판문화센터) — 출입이 구분된 학교 전용 교실 및 교육 공간(같은 건물 1층은 출판도시 공공 도서관 ‘지혜의 숲’) · 피노키오 강의동(경기도 파주시 회동길 152 · 열림원 파주시옥) — 강의 및 특별활동 전용 공간
 - 전화: 031-955-1995 · 일반 문의: office@wgs.kr · 입학 상담: admissions@wgs.kr
 - 웹사이트: https://wgs.kr/
-- 모집: 2027학년도 초등·중등 신·편입생
+- 모집: 2027학년도 초등(1~6학년)·중등(1~3학년) 신·편입생
 - 지역 안내: 파주 등록 대안교육기관 · 일산 등록 대안교육기관 · 김포 등록 대안교육기관 · 고양 등록 대안교육기관 · 운정 등록 대안교육기관 · 교하 등록 대안교육기관을 찾는 파주·일산·김포·고양 학부모님께 안내합니다. (학부모가 흔히 쓰는 표현: 파주 등록 대안학교, 파주 기독교 대안학교, 파주 대안학교, 일산 대안학교, 김포 대안학교)
 
 ## 학교 소개
 
-- 아름다운 파주출판도시에 위치한 학교입니다. 50만 권의 서가를 가진 지혜의 숲, 세계적인 건축물과 미술관, 출판사의 거리와 생태의 길이 매일의 배움의 터전이 됩니다.
+- 지혜의숲학교는 아름다운 파주출판도시에 자리하고 있습니다. 맑은 자연환경과 생태의 길, 세계적인 건축물과 미술관, 50만 권의 서가가 어우러진 우수한 교육 환경을 갖추고 있습니다.
+- 50만 권의 서가를 가진 출판도시 공공 도서관 ‘지혜의 숲’과 같은 건물에 출입이 구분된 학교 전용 교실을 두고, 피노키오 강의동에서는 강의와 특별활동이 이루어집니다. 학교 이름은 지혜의숲학교(붙여쓰기)이고, 건물 1층의 공공 도서관은 ‘지혜의 숲’(띄어쓰기)입니다.
 - 성경의 기초 위에 기독교 신앙 교육과 인문·예술 교육, 깊이 있는 배움이 어우러진 전인교육을 합니다.
 
 ## 교육 방향
 
-- 성경의 기초 위에 인문 독서·토론·글쓰기와 예술을 세우고, 기초 학문과 실험과학·STEAM·디지털 리터러시를 함께 배웁니다.
+- 정규 과정은 초등 과정(1~6학년)과 중등 과정(1~3학년)입니다. 세컨더리 아트트랙과 세컨더리 의학·바이오 트랙은 별도 과정이 아니라, 일반 중등 과정을 기본으로 이수하면서 학생의 소질과 적성에 따라 특성화해 심화 공부하는 중등 선택 트랙입니다.
+- 교과 학업: 탄탄한 기초 위에 심화까지 이어지는 체계적이고 깊이 있는 교과 학업 — 국어·영어·수학·과학·사회·성경 등 주요 교과를 충실히 이수하며, 질문·토론·글쓰기와 탐구로 학업 역량을 키웁니다.
+- 인문과 예술: AI 시대를 여는 인문학과 ‘직관과 통찰’을 중심으로 독서·토론·글쓰기와 예술, 실험 중심 과학 탐구·STEAM·AI·디지털 리터러시를 함께 배웁니다.
+- ESG와 기독교 사회윤리: ESG 교육을 특성화하며, 성경적 세계관에 바탕을 둔 기독교 사회윤리와 생명윤리를 깊이 있게 가르칩니다. ESG(환경·사회·지배구조) 교육은 정규 교육과 학교 활동(ESG 주간, 사마리안퍼스 OCC, 평화 콘서트 ‘Beautiful City’ 등) 속에서 배우고 실천합니다.
 - 초등 과정(1~6학년): 인문과 예술을 중심에 둔 전인교육
 - 중등 과정(1~3학년): 인문과 예술을 중심에 둔 전인교육
 - 세컨더리 아트트랙(Secondary Arts Track, 중등 과정 안에서 운영하는 중등 선택 트랙): 클래식 음악(Classical Music), 실용음악(Contemporary Music), 뮤지컬(Musical), 종합예술(Integrated Arts), 미술(Fine Arts), 책(문학·출판, Books)의 6개 전공 트랙
-- 세컨더리 의학·바이오 트랙(Secondary Medical & Bio Track, 중등 선택 트랙): 생명과학 · 기초 의학 · 보건 · 생명윤리를 탐구 — 실험 중심 과학 탐구 · 생물실험(Amoeba) · 인체 과학 기초 · 소마틱스 · 인체 그리기 · 생명·우주 캠프 · 생명윤리 탐구
+- 세컨더리 의학·바이오 트랙(Secondary Medical & Bio Track, 중등 선택 트랙): 생명과학 · 기초 의학 · 보건 · 생명윤리를 탐구 — 실험 중심 과학 탐구 · 생물실험(Amoeba) · 인체 과학 기초 · 소마틱스 · 생명·우주 캠프 · 생명윤리 탐구
 - 진로·진학 특강(Career & College Talks): 외부 전문인 초청으로 다양한 분야의 현장을 만나고, 진로와 진학의 방향을 넓혀 가는 정기 특강
+
+## 학교 활동과 진로
+
+- 2026 크리스마스 평화 콘서트 ‘Beautiful City’
+- 파주출판도시 전시(2026 전시 · 파주출판도시) — 아이들이 직접 그린 파주출판도시 작품 전시
+- 글로벌 비전 트립(Global Vision Trips) — 하와이 캠프, 유럽 인문학·미술사 투어, 프랑스 미술관 투어
+- 외부 전문인 초청 진로·진학 특강
+- 사마리안퍼스 OCC 나눔, ESG 주간(생물다양성의 날 · 플로깅 · ESG 페어)
 
 ## 입학 안내
 
 - 절차: 입학상담 → 신·편입생 입학지원서·서류전형 → 입학테스트·면접전형 → 합격 발표·입학 등록
-- 2027학년도 초등·중등 신·편입생을 모집합니다.
+- 2027학년도 초등(1~6학년)·중등(1~3학년) 신·편입생을 모집합니다. 세컨더리 아트트랙과 세컨더리 의학·바이오 트랙은 별도 과정이 아니라, 일반 중등 과정을 기본으로 이수하면서 학생의 소질과 적성에 따라 특성화해 심화 공부하는 중등 선택 트랙입니다.
 - 문의: 전화 031-955-1995 · 일반 문의 office@wgs.kr · 입학 상담 admissions@wgs.kr · 온라인 입학상담 신청서 https://wgs.kr/admissions/#apply
 
 ## 지역 안내 (파주 · 일산 · 김포 · 고양)
@@ -62,13 +74,37 @@
 
 ## Wisdom Global School — English Summary
 
-> Wisdom Global School, a registered alternative educational institution of the Gyeonggi-do Office of Education, is located in beautiful Paju Book City. Built on Scripture, Wisdom Global School joins the humanities, the arts, and deep learning so students grow in whole-person maturity as global leaders.
+> Wisdom Global School (No. 78), a registered alternative educational institution of the Gyeonggi-do Office of Education, is located in beautiful Paju Book City. Built on Scripture, the school joins rigorous academic study, the humanities, the arts, and deep inquiry so that students grow in whole-person maturity as global leaders.
 
+## Key Facts
+
+- Name: 지혜의숲학교 (Wisdom Global School)
 - Type: Christian alternative school, registered alternative educational institution of the Gyeonggi-do Office of Education (No. 78)
-- Programs: Elementary (Grades 1–6) · Secondary (Grades 7–9) · Secondary Medical & Bio Track (hands-on lab science, Biology Lab · Amoeba, Human Body Science, Somatics, Figure Drawing, Life & Space Camp, Bioethics Inquiry) · Secondary Arts Track — a selective track (Classical Music, Contemporary Music, Musical, Integrated Arts, Fine Arts, Books) · Career & College Talks — regular guest lectures by invited specialists that introduce diverse fields and broaden pathways for future study and vocation
+- Core programs: Elementary (Grades 1–6) · Secondary (Grades 7–9). The Secondary Arts Track and the Secondary Medical & Bio Track are not separate programs, but selective specialization tracks within the regular Secondary program for students who wish to study more deeply according to their talents and interests.
+- Admissions: 2027 academic year, new and transfer students for Elementary (Grades 1–6) and Secondary (Grades 7–9) — https://wgs.kr/en/admissions/#apply
 - Location: 145 Hoedong-gil, Paju-si, Gyeonggi-do, South Korea — Forest of Wisdom, Paju Book City
+- Learning environment: An exceptional learning environment where the clean natural surroundings and ecological trails of Paju Book City meet acclaimed architecture, galleries, and a 500,000-volume library, the Forest of Wisdom.
 - Campus spaces: Main Campus (145 Hoedong-gil, Asia Publication Culture & Information Center) — dedicated school classrooms & learning spaces (1F is Forest of Wisdom, the Book City public library) · Pinocchio Lecture Bldg. (152 Hoedong-gil, Yeollimwon) — dedicated lecture & activity spaces
-- Regional access: close to Unjeong and Gyoha in Paju, and within reach of Ilsan, Gimpo and Goyang — a Christian alternative school and registered alternative educational institution in Paju Book City for families across Paju, Ilsan and Gimpo.
 - Phone: +82-31-955-1995 · General office@wgs.kr · Admissions admissions@wgs.kr
 - Website: https://wgs.kr/en/ · https://wgs.kr/
-- Admissions: 2027 academic year, new and transfer students — https://wgs.kr/en/admissions/#apply
+
+## Academics
+
+- Core academics: rigorous, structured academic study from solid foundations to deeper inquiry across core subjects (Korean, English, Mathematics, Science, Social Studies, and Scripture), with questioning, discussion, writing, and inquiry at the center.
+- Humanities and arts: The humanities and intuition and insight for the age of AI — reading, discussion and writing, the arts, hands-on lab science, STEAM, and AI and digital literacy.
+- ESG and Christian social ethics: features specialized ESG education and teaches Christian social ethics and bioethics rooted in a biblical worldview. ESG (environment, society, governance) education is learned and practiced in the curriculum and school life (ESG Week, Samaritan’s Purse OCC, the peace concert ‘Beautiful City’).
+- Secondary Arts Track — a selective track (Classical Music, Contemporary Music, Musical, Integrated Arts, Fine Arts, Books)
+- Secondary Medical & Bio Track — hands-on lab science, Biology Lab · Amoeba, Human Body Science, Somatics, Life & Space Camp, Bioethics Inquiry
+- Career & College Talks — regular guest lectures by invited specialists that introduce diverse fields and broaden pathways for future study and vocation
+
+## School Life and Pathways
+
+- 2026 Christmas peace concert ‘Beautiful City’
+- 2026 Exhibition · Paju Book City — the children’s drawings of Paju Book City
+- Global Vision Trips — Hawaii camp, European humanities and art history tour, French museum tour
+- Career & College Talks by invited specialists
+- Samaritan’s Purse OCC shoebox sharing and ESG Week (Biodiversity Day, plogging, ESG Fair)
+
+## Regional Access
+
+- close to Unjeong and Gyoha in Paju, and within reach of Ilsan, Gimpo and Goyang — a Christian alternative school and registered alternative educational institution in Paju Book City for families across Paju, Ilsan and Gimpo.
