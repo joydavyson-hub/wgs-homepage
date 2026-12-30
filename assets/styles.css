@@ -1261,6 +1261,26 @@ html[lang="en"] .greet-eyebrow{font-family:var(--font-lat);font-size:.6rem;font-
 .adm-pop-close{background:rgba(12,16,28,.42);border-color:rgba(255,255,255,.34);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .adm-pop-close:hover{background:rgba(255,255,255,.22)}
 .adm-pop-top h2{padding-right:44px}
+/* 2026-12-30: 은은하게 내리는 눈 — 딥그린 헤더 안, 글자 뒤(z-index:0)에서만 · pointer-events 없음 */
+.adm-pop-top > .adm-pop-snow{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;color:#FFE9B3;--fall:236px}
+.adm-pop-top > .adm-pop-badge,.adm-pop-top > h2,.adm-pop-top > p{position:relative;z-index:1}
+.adm-pop-snow .sp,.adm-pop-snow .sf{position:absolute;top:0;left:var(--x);width:var(--s);height:var(--s);opacity:0;animation:admFlakeFall var(--d,12s) linear var(--dl,0s) infinite;will-change:transform,opacity}
+.adm-pop-snow .sp{border-radius:50%;background:radial-gradient(circle at 38% 36%,#FFFDF2 0%,#FFEDBE 42%,rgba(255,233,179,0) 78%)}
+.adm-pop-snow .sp--soft{filter:blur(1.1px);background:radial-gradient(circle at 40% 38%,rgba(255,248,225,.95) 0%,rgba(255,233,179,.55) 45%,rgba(255,233,179,0) 76%)}
+.adm-pop-snow .sf{overflow:visible;color:#FFEFC6}
+.adm-pop-snow .sf path{stroke:currentColor;stroke-width:1.7;stroke-linecap:round;fill:none}
+@keyframes admFlakeFall{
+  0%{transform:translate3d(0,-26px,0);opacity:0}
+  10%{opacity:var(--o)}
+  22%{transform:translate3d(var(--dx),calc(var(--fall) * .2),0)}
+  42%{transform:translate3d(calc(var(--dx) * -.55),calc(var(--fall) * .4),0)}
+  62%{transform:translate3d(var(--dx),calc(var(--fall) * .6),0)}
+  82%{transform:translate3d(calc(var(--dx) * -.4),calc(var(--fall) * .8),0);opacity:var(--o)}
+  100%{transform:translate3d(0,var(--fall),0);opacity:0}
+}
+.adm-pop:not(.open) .adm-pop-snow .sp,.adm-pop:not(.open) .adm-pop-snow .sf{animation-play-state:paused}
+@media (max-width:767px){.adm-pop-snow .sm-off{display:none}}
+@media (prefers-reduced-motion:reduce){.adm-pop-snow{display:none}}
 /* 2026-12-29: 모집 과정·전형 절차 — 단계 안에서는 줄이 바뀌지 않고 단계 사이에서만 줄이 바뀐다 */
 .adm-pop-list dd.pop-prog{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .28em}
 .adm-pop-list dd.pop-prog .pop-seg{white-space:nowrap}
