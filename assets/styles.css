@@ -1323,9 +1323,16 @@ html[lang="en"] .greet-eyebrow{font-family:var(--font-lat);font-size:.6rem;font-
 /* same three lines on KR·EN pages: 경기도교육청 등록 대안교육기관 / 지혜의숲학교 / Wisdom Global School (title case).
    every glyph is its own span, so space-between makes all three lines flush left & right.
    2026-12-19: text-transform:none so Cinzel renders W/G/S full cap and the rest small caps, matching the official wordmark.
-   2026-12-26: enlarged for legibility (PC 13 / 21 / 13px over a 190px line box; ≤480 11.5 / 19 / 11.5px over 170px). */
+   2026-12-26: enlarged for legibility (PC 13 / 21 / 13px over a 190px line box; ≤480 11.5 / 19 / 11.5px over 170px).
+   2026-12-31 (user "띄워쓰기로 해줘 가능한?"): the registration line read as one evenly tracked run.
+     .brand-txt small now starts flush-left and the two word gaps (span.ws) take all the slack
+     (flex-grow:1), so letters close up to natural Hangul fit and 경기도교육청 · 등록 · 대안교육기관
+     read as three words — still flush left & right at 190 / 170 / 162px, and the spaces shrink
+     instead of overflowing on narrow phones. Lines strong / em keep per-glyph space-between. */
 .brand-txt{gap:3px}
 .brand-txt small{font-family:"Noto Sans KR",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:500;font-size:13px;line-height:1.15;color:#1D3A30;letter-spacing:0}
+.brand-txt small{justify-content:flex-start}
+.brand-txt small .ws{flex:1 1 0;width:0;min-width:0;overflow:hidden}
 .brand-txt strong{font-family:Hahmlet,"Nanum Myeongjo",serif;font-weight:700;font-size:21px;line-height:1.12;color:#132720;letter-spacing:0}
 .brand-txt em{font-style:normal;font-family:Cinzel,"Bodoni Moda",serif;font-weight:600;font-size:13px;line-height:1.15;text-transform:none;color:#806743;letter-spacing:0}
 @media (max-width:480px){
