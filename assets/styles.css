@@ -2221,6 +2221,11 @@ html[lang="en"] #sas .cstudio h3{letter-spacing:-.02em}
 html[lang="en"] #sas .cstudio-copy{font-size:.9rem;line-height:1.86;letter-spacing:-.004em}
 html[lang="en"] #sas .cstudio-step-k{letter-spacing:-.005em}
 
+/* Core Studio · School ESG meaning — quiet definition line beneath the title */
+#sas .cstudio-esg{position:relative;margin-top:16px;padding-top:14px;max-width:30em;font-size:.88rem;line-height:1.82;letter-spacing:-.012em;color:rgba(245,239,226,.78);word-break:keep-all}
+#sas .cstudio-esg::before{content:"";position:absolute;left:0;top:0;width:28px;height:1px;background:rgba(216,174,75,.62)}
+html[lang="en"] #sas .cstudio-esg{max-width:34em;font-size:.86rem;line-height:1.76;letter-spacing:-.004em}
+
 /* ---------- 'Track Details' divider — heritage bronze letterspaced label ---------- */
 #sas .trk-dk{color:var(--her-bronze)}
 #sas .trk-dk::after{background:var(--her-hair-2)}
