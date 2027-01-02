@@ -2170,7 +2170,7 @@ html[lang="en"] #sas .trk-quick-t{font-size:clamp(.8rem,.9vw,.88rem);letter-spac
 
 #sas .trk-card-title{margin-top:15px;font-family:var(--font-serif);font-weight:500;font-size:clamp(1.24rem,1.62vw,1.44rem);line-height:1.36;letter-spacing:-.035em;color:var(--her-ink);word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
 #sas .trk-card-en{margin-top:7px;font-family:var(--font-lat);font-size:.56rem;line-height:1.55;letter-spacing:.18em;text-transform:uppercase;color:var(--her-ink-3)}
-#sas .trk-card-sub{margin-top:15px;padding-top:14px;border-top:1px solid var(--her-hair);font-family:var(--font-serif);font-weight:500;font-size:.9rem;line-height:1.66;letter-spacing:-.025em;color:var(--her-ink);word-break:keep-all;text-wrap:balance}
+#sas .trk-card-sub{margin-top:21px;padding-top:20px;border-top:1px solid var(--her-hair);font-family:var(--font-serif);font-weight:500;font-size:.9rem;line-height:1.66;letter-spacing:-.025em;color:var(--her-ink);word-break:keep-all;text-wrap:balance}
 #sas .trk-card-body{margin-top:10px;font-size:.9rem;line-height:1.86;color:var(--her-ink-2);word-break:keep-all;text-wrap:pretty}
 #sas .trk-esg{font-style:normal;font-weight:600;color:var(--her-ink);text-decoration:underline;text-decoration-color:var(--her-gold);text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-skip-ink:none}
 #sas .trk-nw{white-space:nowrap}
