@@ -1949,3 +1949,131 @@ html.sas-dr-lock,body.sas-dr-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .sas-dr,.sas-dr-veil,.sas-dr-panel,.sas-cta-go,.sas-spec-go{transition:none!important}
 }
+
+/* ============ 2027-01-02 · Secondary Tracks — 3-track overview (LOCAL PREVIEW) ============ */
+/* Track 01 Biomedical · Track 02 Economics & Entrepreneurship · Track 03 Arts — three balanced cards
+   + the shared 'Core Studio · School ESG × Design Thinking' band above the three detail panels. */
+.trks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.7vw,22px);align-items:stretch;margin-top:clamp(22px,3vw,34px)}
+.trk-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:clamp(22px,2.2vw,30px) clamp(20px,2vw,28px) clamp(20px,2vw,26px);border:1px solid var(--line-2);border-radius:var(--r);background:linear-gradient(180deg,var(--card) 0%,var(--paper-2) 122%);overflow:hidden;transition:border-color .25s,box-shadow .3s}
+.trk-card::before{content:"";position:absolute;left:0;top:0;width:clamp(44px,5vw,64px);height:2px;background:var(--bronze)}
+.trk-card:hover{border-color:rgba(168,122,71,.62);box-shadow:0 22px 44px -34px rgba(20,44,37,.45)}
+.trk-card-no{display:flex;align-items:baseline;gap:9px}
+.trk-card-no span{font-family:var(--font-lat);font-size:.58rem;line-height:1.4;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze)}
+.trk-card-no b{font-family:Cinzel,var(--font-lat);font-weight:600;font-size:.92rem;line-height:1;letter-spacing:.12em;color:var(--bronze)}
+.trk-card-title{margin-top:14px;font-family:var(--font-serif);font-weight:500;font-size:clamp(1.2rem,1.58vw,1.4rem);line-height:1.36;letter-spacing:-.035em;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+.trk-card-en{margin-top:6px;font-family:var(--font-lat);font-size:.58rem;line-height:1.55;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-3)}
+.trk-card-sub{margin-top:15px;padding-top:13px;border-top:1px solid var(--line);font-family:var(--font-serif);font-weight:500;font-size:.9rem;line-height:1.66;letter-spacing:-.025em;color:var(--ink);word-break:keep-all;text-wrap:balance}
+.trk-card-body{margin-top:10px;font-size:.9rem;line-height:1.86;color:var(--ink-2);word-break:keep-all;text-wrap:pretty}
+.trk-card-path{margin-top:auto;padding-top:20px}
+.trk-card-path-k{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;padding-bottom:9px;border-bottom:1px solid var(--line-2);font-family:var(--font-serif);font-weight:500;font-size:.82rem;line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
+.trk-card-path-k span{font-family:var(--font-lat);font-weight:400;font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze)}
+.trk-card-paths{display:flex;flex-direction:column;gap:6px;margin-top:11px}
+.trk-card-paths li{position:relative;padding-left:15px;font-size:.85rem;line-height:1.56;color:var(--ink-2);word-break:keep-all}
+.trk-card-paths li::before{content:"";position:absolute;left:2px;top:.66em;width:4px;height:4px;border-radius:50%;background:var(--bronze)}
+.trk-card-more{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:13px;border-top:1px solid var(--line);font-family:var(--font-serif);font-weight:500;font-size:.86rem;line-height:1.5;letter-spacing:-.015em;color:var(--ink);transition:color .25s}
+.trk-card-more svg{flex:none;width:15px;height:15px;color:var(--bronze);transition:transform .28s ease}
+.trk-card-more:hover,.trk-card-more:focus-visible{color:var(--bronze)}
+.trk-card-more:hover svg,.trk-card-more:focus-visible svg{transform:translateY(3px)}
+
+/* desktop: keep the subtitle / body baselines level across the three cards even when one name or subtitle wraps */
+@media (min-width:1021px){
+  .trk-card-en{min-height:calc(2 * 1.55em)}
+  .trk-card-sub{min-height:calc(2 * 1.66em + 14px)}
+  html[lang="en"] .trk-card-title{min-height:calc(2 * 1.36em)}
+}
+
+/* Core Studio · School ESG × Design Thinking — the shared cross-track band beneath the 3 cards */
+.cstudio{position:relative;margin-top:clamp(14px,1.7vw,22px);padding:clamp(22px,2.6vw,34px) clamp(22px,2.8vw,38px) clamp(20px,2.4vw,30px);border:1px solid var(--line-2);border-radius:var(--r);background:linear-gradient(118deg,var(--card) 0%,var(--card) 46%,var(--paper-2) 100%);overflow:hidden}
+.cstudio::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--bronze-2),var(--bronze) 46%,rgba(168,122,71,0))}
+.cstudio-main{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(12px,2.6vw,44px);align-items:start}
+.cstudio-k{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-lat);font-size:.6rem;line-height:1.5;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze)}
+.cstudio-k i{width:18px;height:1px;background:currentColor;opacity:.75;flex:none}
+.cstudio h3{margin-top:12px;font-family:var(--font-serif);font-weight:500;font-size:clamp(1.24rem,1.9vw,1.56rem);line-height:1.4;letter-spacing:-.035em;color:var(--ink);word-break:keep-all}
+.cstudio-copy{padding-top:2px;padding-left:clamp(16px,2.2vw,34px);border-left:1px solid var(--line);font-size:.92rem;line-height:1.9;color:var(--ink-2);word-break:keep-all}
+.cstudio-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(10px,1.6vw,22px);margin-top:clamp(18px,2.2vw,26px)}
+.cstudio-steps li{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 8px;padding-top:11px;border-top:1px solid var(--line-2)}
+.cstudio-steps li::before{content:"";position:absolute;left:0;top:-1px;width:24px;height:1px;background:var(--bronze)}
+.cstudio-step-no{font-family:Cinzel,var(--font-lat);font-weight:600;font-size:.66rem;line-height:1.4;letter-spacing:.14em;color:var(--bronze)}
+.cstudio-step-k{font-family:var(--font-serif);font-weight:500;font-size:1rem;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
+.cstudio-step-en{font-family:var(--font-lat);font-size:.54rem;line-height:1.5;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+
+/* '트랙별 세부 과정' divider between the overview and the three detail panels */
+.trk-dk{display:flex;align-items:baseline;gap:12px;margin-top:clamp(34px,4vw,52px);font-family:var(--font-lat);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze)}
+.trk-dk::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
+.trk-dk-kr{font-family:var(--font-serif);font-weight:500;font-size:.86rem;letter-spacing:-.01em;text-transform:none;color:var(--ink-2)}
+#sas .trk-dk + .sbm,#sas .sbm + .sbm,#sas .sbm + .sas{margin-top:clamp(18px,2.4vw,28px)}
+.sas{scroll-margin-top:86px}
+
+/* English edition */
+html[lang="en"] .trk-card-title{letter-spacing:-.02em}
+html[lang="en"] .trk-card-sub{letter-spacing:-.008em;font-size:.92rem;line-height:1.6}
+html[lang="en"] .trk-card-body{letter-spacing:-.004em}
+html[lang="en"] .trk-card-paths li{letter-spacing:-.002em}
+html[lang="en"] .trk-card-more{font-family:var(--font-lat);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+html[lang="en"] .cstudio h3{letter-spacing:-.02em}
+html[lang="en"] .cstudio-copy{font-size:.9rem;line-height:1.86;letter-spacing:-.004em}
+html[lang="en"] .cstudio-step-k{letter-spacing:-.005em}
+
+@media (max-width:1020px){
+  .trks{grid-template-columns:1fr;gap:clamp(12px,1.8vw,16px)}
+}
+@media (max-width:860px){
+  .cstudio-main{grid-template-columns:1fr;gap:12px}
+  .cstudio-copy{padding-left:0;padding-top:0;border-left:0}
+}
+@media (max-width:640px){
+  .cstudio-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px clamp(12px,3vw,20px)}
+}
+@media (max-width:560px){
+  .trk-card{padding:20px 18px 18px}
+  .trk-card-title{font-size:1.18rem}
+  .trk-card-sub{font-size:.9rem}
+  .trk-card-body{font-size:.9rem;line-height:1.86}
+  .trk-card-paths li{font-size:.86rem}
+  .cstudio{padding:20px 18px 18px}
+  .cstudio h3{font-size:1.16rem}
+  .cstudio-copy{font-size:.9rem;line-height:1.86}
+  .cstudio-step-k{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .trk-card,.trk-card-more,.trk-card-more svg{transition:none!important}
+}
+
+/* ============ 2027-01-02 · Admissions form — Secondary track of interest + sibling block ============ */
+span.fl{display:flex;align-items:baseline;gap:8px;font-size:.8rem;color:var(--ink-2);margin-bottom:7px}
+span.fl .req{font-size:.6rem;letter-spacing:.06em;color:var(--bronze);border:1px solid var(--bronze);border-radius:999px;padding:1px 6px;line-height:1.4}
+span.fl .count{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
+.apply-form .fl .opt{font-size:.6rem;letter-spacing:.06em;color:var(--ink-3);border:1px solid var(--line-2);border-radius:999px;padding:1px 6px;line-height:1.4}
+.apply-form .track-help{margin-top:0;margin-bottom:10px}
+.apply-form .field-track{padding:14px 16px;border:1px solid var(--line);border-radius:2px;background:var(--paper)}
+.apply-form .field-track-sub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-2)}
+@keyframes afReveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.apply-form .field-track.is-open,.apply-form .af-sib.is-open{animation:afReveal .32s ease both}
+.choice-group.track-pills{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choice-group.track-pills.track-pills-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.track-pills .choice span{padding:10px 12px;font-size:.84rem;line-height:1.45;word-break:keep-all}
+.track-pills .choice input:checked + span{font-weight:500}
+.sib-add-row{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line-2)}
+.btn-sib-add{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border:1px dashed var(--bronze);border-radius:2px;background:transparent;color:var(--bronze);font-family:inherit;font-size:.82rem;line-height:1.4;letter-spacing:-.01em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn-sib-add span{font-size:1rem;line-height:1;margin-top:-1px}
+.btn-sib-add:hover,.btn-sib-add:focus-visible{background:var(--bronze);color:var(--cream);border-style:solid}
+.btn-sib-add[hidden]{display:none}
+.sib-add-note{margin-top:8px;font-size:.7rem;line-height:1.6;color:var(--ink-3)}
+.af-sib{position:relative}
+.af-sib-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.af-sib-tag{display:inline-block;margin-bottom:4px;font-family:var(--font-lat);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze)}
+.btn-sib-remove{flex:none;padding:6px 12px;border:1px solid var(--line-2);border-radius:2px;background:transparent;color:var(--ink-2);font-family:inherit;font-size:.72rem;line-height:1.4;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.btn-sib-remove:hover,.btn-sib-remove:focus-visible{border-color:#9E3B2E;color:#9E3B2E;background:rgba(158,59,46,.05)}
+html[lang="en"] .af-sib-tag{font-size:.6rem}
+html[lang="en"] .choice-group.track-pills .choice span{font-size:.78rem;padding:10px 10px;line-height:1.4}
+@media (max-width:640px){
+  .choice-group.track-pills{grid-template-columns:1fr 1fr}
+  .choice-group.track-pills.track-pills-4{grid-template-columns:1fr 1fr}
+  .apply-form .field-track{padding:13px 12px}
+  .track-pills .choice span{font-size:.82rem;padding:9px 10px}
+  html[lang="en"] .choice-group.track-pills .choice span{font-size:.76rem;padding:9px 8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .apply-form .field-track.is-open,.apply-form .af-sib.is-open{animation:none}
+}
+.sib-add-row[hidden]{display:none}

@@ -367,6 +367,7 @@
   var KEY = 'wgsform.';
   var record = null;
   var fields = Array.prototype.slice.call(form.querySelectorAll('input,select,textarea'));
+  function allFields(){ return Array.prototype.slice.call(form.querySelectorAll('input,select,textarea')); }
 
   /* ---------- 2026-12-20: FormSubmit 자동 접수 · 인라인 검증 ---------- */
   var ENDPOINT = 'https://formsubmit.co/ajax/admissions@wgs.kr';
@@ -412,6 +413,9 @@
     var t = form.elements['hMotive'];
     var c = document.getElementById('hMotiveCount');
     if(t && c){ c.textContent = t.value.length + ' / 1000'; }
+    var t2 = form.elements['hMotive2'];
+    var c2 = document.getElementById('hMotive2Count');
+    if(t2 && c2){ c2.textContent = t2.value.length + ' / 1000'; }
   }
 
   function flash(){
@@ -466,20 +470,19 @@
   function onEdit(e){
     var el = e.target;
     if(!el.name) return;
-    s(el.name, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value);
-    if(el.name === 'hMotive'){ count(); }
+    if(el.name === 'hArtsFocus' || el.name === 'hArtsFocus2'){ s(el.name, checkedList(el.name).join(',')); }
+    else { s(el.name, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value); }
+    if(el.name === 'hMotive' || el.name === 'hMotive2'){ count(); }
     if(el.getAttribute('aria-invalid') === 'true' && el !== phoneEl && el !== emailEl && el.checkValidity()){
       el.removeAttribute('aria-invalid');
     }
+    if(el.name === 'hGrade' || el.name === 'hGrade2' || el.name === 'hTrack' || el.name === 'hTrack2'){ syncTrackFields(); }
     liveCheck(el);
     flash();
   }
 
-  fields.forEach(function(el){
-    if(!el.name) return;
-    el.addEventListener('input', onEdit);
-    el.addEventListener('change', onEdit);
-  });
+  form.addEventListener('input', onEdit);
+  form.addEventListener('change', onEdit);
   [phoneEl, emailEl].forEach(function(el){
     if(!el) return;
     el.addEventListener('blur', function(){
@@ -490,20 +493,31 @@
   });
 
   function restore(){
+    if(g('hSibOpen') === '1'){ addSibling(true); }
+    fields = allFields();
     fields.forEach(function(el){
       if(!el.name) return;
       var v = g(el.name);
       if(v === null) return;
       if(el.type === 'radio'){ el.checked = (el.value === v); }
-      else if(el.type === 'checkbox'){ el.checked = (v === '1'); }
+      else if(el.type === 'checkbox'){
+        if(el.name === 'hArtsFocus' || el.name === 'hArtsFocus2'){ el.checked = v.split(',').indexOf(el.value) >= 0; }
+        else { el.checked = (v === '1'); }
+      }
       else { el.value = v; }
     });
+    syncTrackFields();
     count();
   }
 
+  var DRAFT_KEYS = ['hType','hGrade','hTrack','hArtsFocus','hStudent','hBirth','hSchool','hParent','hPhone','hEmail','hWhen','hMotive','hAgree',
+    'hSibOpen','hType2','hGrade2','hTrack2','hArtsFocus2','hStudent2','hBirth2','hSchool2','hMotive2'];
   function clearDraft(){
-    ['hType','hGrade','hStudent','hBirth','hSchool','hParent','hPhone','hEmail','hWhen','hMotive','hAgree'].forEach(function(k){ d(k); });
+    DRAFT_KEYS.forEach(function(k){ d(k); });
+    removeSibling(true);
     form.reset();
+    fields = allFields();
+    syncTrackFields();
     count();
   }
 
@@ -519,11 +533,28 @@
     var dt = new Date();
     var rnd = '';
     for(var i = 0; i < 4; i++){ rnd += String(Math.floor(Math.random() * 10)); }
+    var t1 = trackInfo('hGrade','hTrack','hArtsFocus');
+    var sibling = null;
+    if(document.getElementById('hSibBlock')){
+      var t2 = trackInfo('hGrade2','hTrack2','hArtsFocus2');
+      sibling = {
+        type: val('hType2'),
+        grade: val('hGrade2'),
+        track: t2.track,
+        artsFocus: t2.arts,
+        studentName: val('hStudent2'),
+        birth: val('hBirth2').replace(/-/g, '.'),
+        school: val('hSchool2'),
+        motive: val('hMotive2')
+      };
+    }
     return {
       no: 'WGS-' + dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate()) + '-' + rnd,
       date: dt.getFullYear() + '.' + pad(dt.getMonth() + 1) + '.' + pad(dt.getDate()),
       type: val('hType'),
       grade: val('hGrade'),
+      track: t1.track,
+      artsFocus: t1.arts,
       studentName: val('hStudent'),
       birth: val('hBirth').replace(/-/g, '.'),
       school: val('hSchool'),
@@ -531,7 +562,8 @@
       phone: val('hPhone'),
       email: val('hEmail'),
       when: val('hWhen'),
-      motive: val('hMotive')
+      motive: val('hMotive'),
+      sibling: sibling
     };
   }
 
@@ -542,35 +574,74 @@
   }
 
   function rowsOf(r){
-    return [
+    var rows = [
       ['접수일', r.date],
       ['지원 구분', r.type],
-      ['희망 학년', r.grade],
+      ['희망 학년', r.grade]
+    ];
+    if(r.track) rows.push(['관심 트랙', r.track]);
+    if(r.artsFocus) rows.push(['아트트랙 세부 분야', r.artsFocus]);
+    rows.push(
       ['학생 성명', r.studentName],
       ['생년월일', r.birth || '—'],
-      ['현 재학(예정) 학교', r.school || '—'],
+      ['현 재학(예정) 학교', r.school || '—']);
+    if(r.sibling){
+      var s = r.sibling;
+      rows.push(
+        ['형제·자매 지원 구분', s.type || '—'],
+        ['형제·자매 희망 학년', s.grade || '—']);
+      if(s.track) rows.push(['형제·자매 관심 트랙', s.track]);
+      if(s.artsFocus) rows.push(['형제·자매 아트트랙 세부 분야', s.artsFocus]);
+      rows.push(
+        ['형제·자매 학생 성명', s.studentName || '—'],
+        ['형제·자매 생년월일', s.birth || '—'],
+        ['형제·자매 현 재학(예정) 학교', s.school || '—'],
+        ['형제·자매 학생 소개 및 지원 동기', s.motive || '—']);
+    }
+    rows.push(
       ['보호자 성명', r.parentName],
       ['연락처', r.phone],
       ['이메일', r.email],
       ['희망 대면 상담 일시', r.when || '—'],
       ['학생 소개 및 지원 동기', r.motive || '—'],
-      ['개인정보 동의', '동의함']
-    ];
+      ['개인정보 동의', '동의함']);
+    return rows;
   }
 
   function mailBody(r){
     var motive = r.motive || '—';
     if(motive.length > 1200){ motive = motive.slice(0, 1200) + ' …(이하 생략)'; }
-    return [
+    var lines = [
       '[지혜의숲학교 입학상담 신청서]',
       '접수번호: ' + r.no,
       '접수일: ' + r.date,
       '',
       '지원 구분: ' + r.type,
-      '희망 학년: ' + r.grade,
+      '희망 학년: ' + r.grade
+    ];
+    if(r.track) lines.push('관심 트랙: ' + r.track);
+    if(r.artsFocus) lines.push('아트트랙 세부 분야: ' + r.artsFocus);
+    lines.push(
       '학생 성명: ' + r.studentName,
       '생년월일: ' + (r.birth || '—'),
-      '현 재학(예정) 학교: ' + (r.school || '—'),
+      '현 재학(예정) 학교: ' + (r.school || '—')
+    );
+    if(r.sibling){
+      var s = r.sibling;
+      lines.push('', '[형제·자매]',
+        '지원 구분: ' + (s.type || '—'),
+        '희망 학년: ' + (s.grade || '—'));
+      if(s.track) lines.push('관심 트랙: ' + s.track);
+      if(s.artsFocus) lines.push('아트트랙 세부 분야: ' + s.artsFocus);
+      lines.push(
+        '학생 성명: ' + (s.studentName || '—'),
+        '생년월일: ' + (s.birth || '—'),
+        '현 재학(예정) 학교: ' + (s.school || '—'));
+      var sm = s.motive || '—';
+      if(sm.length > 1200){ sm = sm.slice(0, 1200) + ' …(이하 생략)'; }
+      lines.push('', '학생 소개 및 지원 동기:', sm);
+    }
+    lines.push(
       '',
       '보호자 성명: ' + r.parentName,
       '연락처: ' + r.phone,
@@ -581,14 +652,13 @@
       '학생 소개 및 지원 동기:',
       motive,
       '',
-      '개인정보 수집·이용 동의: 동의함'
-    ].join('\n');
+      '개인정보 수집·이용 동의: 동의함');
+    return lines.join('\n');
   }
 
-  /* FormSubmit(표 양식)로 보낼 필드 — 라벨은 시트 자동 수집 스크립트(CONSULT_LABEL_MAP)와 맞춘다 */
   function buildPayload(r){
     var p = {
-      _subject: '지혜의숲학교 입학상담 신청서 (' + r.studentName + ')',
+      _subject: '지혜의숲학교 입학상담 신청서 (' + [r.studentName, r.sibling && r.sibling.studentName].filter(Boolean).join(', ') + ')',
       _template: 'table',
       _captcha: 'false',
       _replyto: r.email || '',
@@ -598,9 +668,22 @@
     p['접수일'] = r.date;
     p['지원 구분'] = r.type;
     p['희망 학년'] = r.grade;
+    if(r.track) p['관심 트랙'] = r.track;
+    if(r.artsFocus) p['아트트랙 세부 분야'] = r.artsFocus;
     p['학생 성명'] = r.studentName;
     if(r.birth) p['생년월일'] = r.birth;
     if(r.school) p['현 재학(예정) 학교'] = r.school;
+    if(r.sibling){
+      var sl = r.sibling;
+      p['형제·자매 지원 구분'] = sl.type;
+      p['형제·자매 희망 학년'] = sl.grade;
+      if(sl.track) p['형제·자매 관심 트랙'] = sl.track;
+      if(sl.artsFocus) p['형제·자매 아트트랙 세부 분야'] = sl.artsFocus;
+      p['형제·자매 학생 성명'] = sl.studentName;
+      if(sl.birth) p['형제·자매 생년월일'] = sl.birth;
+      if(sl.school) p['형제·자매 현 재학(예정) 학교'] = sl.school;
+      if(sl.motive) p['형제·자매 학생 소개 및 지원 동기'] = sl.motive;
+    }
     p['보호자 성명'] = r.parentName;
     p['연락처'] = r.phone;
     p['이메일'] = r.email;
@@ -684,7 +767,7 @@
   }
 
   function clearInvalid(){
-    fields.forEach(function(f){ f.removeAttribute('aria-invalid'); });
+    allFields().forEach(function(f){ f.removeAttribute('aria-invalid'); });
     setErr('hPhoneErr', '');
     setErr('hEmailErr', '');
   }
@@ -713,6 +796,19 @@
       if(!el) return;
       if(!String(el.value || '').trim()){ el.setAttribute('aria-invalid', 'true'); first(el); }
     });
+    if(document.getElementById('hSibBlock')){
+      var sibType = form.querySelector('input[name="hType2"]:checked');
+      if(!sibType){
+        var sibRadios = form.querySelectorAll('input[name="hType2"]');
+        for(var ri = 0; ri < sibRadios.length; ri++){ sibRadios[ri].setAttribute('aria-invalid', 'true'); }
+        if(sibRadios[0]) first(sibRadios[0]);
+      }
+      ['hGrade2','hStudent2'].forEach(function(n){
+        var el = form.elements[n];
+        if(!el) return;
+        if(!String(el.value || '').trim()){ el.setAttribute('aria-invalid', 'true'); first(el); }
+      });
+    }
     if(!checkPhone(true)) first(phoneEl);
     if(!checkEmail(true)) first(emailEl);
     var agree = form.elements['hAgree'];
@@ -811,6 +907,99 @@
       }
     }, 1500);
   });
+
+  /* ---------- 2027-01-02: Secondary track of interest + sibling application ---------- */
+  var ARTS_TRACK_VALUE = '아트트랙';
+  var sibTpl = document.getElementById('hSibTpl');
+  var sibAddBtn = document.getElementById('hSibAdd');
+  var studentSec = sibAddBtn ? sibAddBtn.closest('.af-sec') : null;
+  var sibAddRow = sibAddBtn ? sibAddBtn.closest('.sib-add-row') : null;
+
+  function checkedList(name){
+    var list = form.querySelectorAll('input[name="' + name + '"]:checked');
+    var out = [];
+    for(var i = 0; i < list.length; i++){ out.push(list[i].value); }
+    return out;
+  }
+  function gradeIsMiddle(sel){
+    if(!sel) return false;
+    var opt = sel.options[sel.selectedIndex];
+    var lv = opt ? (opt.getAttribute('data-level') || '') : '';
+    if(lv) return lv === 'secondary';
+    return /중등/.test(String(sel.value || ''));
+  }
+  function showSmooth(box, show){
+    if(!box) return;
+    if(show === !box.hidden) return;
+    box.hidden = !show;
+    if(show){
+      box.classList.remove('is-open');
+      void box.offsetWidth;
+      box.classList.add('is-open');
+    }
+  }
+  function syncTrack(gradeName, fieldId, trackName, artsFieldId, artsName){
+    var box = document.getElementById(fieldId);
+    if(!box) return;
+    var show = gradeIsMiddle(form.elements[gradeName]);
+    showSmooth(box, show);
+    if(!show){
+      var radios = form.querySelectorAll('input[name="' + trackName + '"]');
+      for(var i = 0; i < radios.length; i++){ radios[i].checked = false; }
+    }
+    var artsBox = document.getElementById(artsFieldId);
+    if(!artsBox) return;
+    var picked = form.querySelector('input[name="' + trackName + '"]:checked');
+    var artsShow = show && !!picked && picked.value === ARTS_TRACK_VALUE;
+    showSmooth(artsBox, artsShow);
+    if(!artsShow){
+      var boxes = form.querySelectorAll('input[name="' + artsName + '"]');
+      for(var j = 0; j < boxes.length; j++){ boxes[j].checked = false; }
+    }
+  }
+  function syncTrackFields(){
+    syncTrack('hGrade','hTrackField','hTrack','hArtsFocusField','hArtsFocus');
+    if(document.getElementById('hSibBlock')){
+      syncTrack('hGrade2','hTrack2Field','hTrack2','hArtsFocus2Field','hArtsFocus2');
+    }
+  }
+  function trackInfo(gradeName, trackName, artsName){
+    if(!gradeIsMiddle(form.elements[gradeName])) return { track: '', arts: '' };
+    var picked = form.querySelector('input[name="' + trackName + '"]:checked');
+    var track = picked ? picked.value : '';
+    var arts = (track === ARTS_TRACK_VALUE) ? checkedList(artsName).join(', ') : '';
+    return { track: track, arts: arts };
+  }
+  function addSibling(silent){
+    if(document.getElementById('hSibBlock') || !sibTpl || !studentSec) return;
+    var block = sibTpl.content.firstElementChild.cloneNode(true);
+    studentSec.parentNode.insertBefore(block, studentSec.nextSibling);
+    fields = allFields();
+    var rm = block.querySelector('#hSibRemove');
+    if(rm){ rm.addEventListener('click', function(){ removeSibling(false); }); }
+    if(sibAddRow) sibAddRow.hidden = true;
+    if(sibAddBtn){ sibAddBtn.hidden = true; sibAddBtn.setAttribute('aria-expanded', 'true'); }
+    s('hSibOpen', '1');
+    syncTrackFields();
+    count();
+    if(!silent){
+      block.classList.add('is-open');
+      try { block.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(err){ try { block.scrollIntoView(); } catch(e2){} }
+      var firstField = block.querySelector('input[name="hType2"]');
+      if(firstField && firstField.focus){ try { firstField.focus({ preventScroll: true }); } catch(err){} }
+    }
+  }
+  function removeSibling(silent){
+    var block = document.getElementById('hSibBlock');
+    if(block && block.parentNode) block.parentNode.removeChild(block);
+    if(sibAddRow) sibAddRow.hidden = false;
+    if(sibAddBtn){ sibAddBtn.hidden = false; sibAddBtn.setAttribute('aria-expanded', 'false'); }
+    ['hSibOpen','hType2','hGrade2','hTrack2','hArtsFocus2','hStudent2','hBirth2','hSchool2','hMotive2'].forEach(function(k){ d(k); });
+    fields = allFields();
+    count();
+    if(!silent && sibAddBtn && sibAddBtn.focus){ try { sibAddBtn.focus({ preventScroll: true }); } catch(err){} }
+  }
+  if(sibAddBtn){ sibAddBtn.addEventListener('click', function(){ addSibling(false); }); }
 
   restore();
   var stored = null;
