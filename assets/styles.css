@@ -2079,17 +2079,16 @@ html[lang="en"] .choice-group.track-pills .choice span{font-size:.78rem;padding:
 .sib-add-row[hidden]{display:none}
 
 /* ==========================================================================
-   2027-01-02 · #sas Secondary Tracks — FIT v2 locked palette (LOCAL PREVIEW ONLY)
+   2027-01-02 · #sas Secondary Tracks — FIT v2 palette
    Scoped strictly to #sas. Sky-mist canvas, 1px #111 Swiss grid.
-   Track 01 Emerald #05B869 · Track 02 Cobalt #1546D4 (white type) · Track 03 Coral #FF7A8A
+   Track 01 Emerald #05B869 · Track 02 Denim Blue #3F6BA8 (white type, 5.41:1) · Track 03 Coral #FF7A8A
    Marigold #FFC93C = crisp 5px grounding stripe under the 3-color quick-jump bar
    and the 6px top edge of the Core Studio midnight-navy band.
-   No commit / no push — visual approval first.
    ========================================================================== */
 #sas{
   --fit-ink:#111111;
   --fit-green:#05B869; --fit-mint:#EBF8F2;
-  --fit-cobalt:#1546D4; --fit-cobalt-tint:#EDF2FC;
+  --fit-cobalt:#3F6BA8; --fit-cobalt-tint:#EDF2FC;
   --fit-coral:#FF7A8A; --fit-blush:#FFF0F2;
   --fit-yellow:#FFC93C;
   --fit-navy:#02215C; --fit-sky:#E4F1F4;
@@ -2148,7 +2147,7 @@ html[lang="en"] #sas .trk-quick-no{letter-spacing:.04em}
 #sas .trk-card:hover{border-color:var(--fit-ink);box-shadow:none}
 #sas .trk-card + .trk-card{border-left:1px solid var(--fit-ink)}
 #sas .trk-card:nth-child(1){--tc:#05B869;--tt:#EBF8F2;--tcon:#111111}
-#sas .trk-card:nth-child(2){--tc:#1546D4;--tt:#EDF2FC;--tcon:#FFFFFF}
+#sas .trk-card:nth-child(2){--tc:#3F6BA8;--tt:#EDF2FC;--tcon:#FFFFFF}
 #sas .trk-card:nth-child(3){--tc:#FF7A8A;--tt:#FFF0F2;--tcon:#111111}
 
 #sas .trk-card-no{display:flex;align-items:center;gap:10px;margin:0;
@@ -2174,6 +2173,9 @@ html[lang="en"] #sas .trk-card-title{padding-bottom:clamp(14px,1.5vw,18px);borde
 #sas .trk-card-sub{margin:0;min-height:0;padding:clamp(14px,1.5vw,18px) clamp(18px,1.9vw,26px) 0;border-top:0;
   font-family:var(--fit-f);font-weight:700;font-size:.86rem;line-height:1.6;letter-spacing:-.02em;color:var(--fit-ink);word-break:keep-all;text-wrap:balance}
 #sas .trk-card-body{margin:0;padding:8px clamp(18px,1.9vw,26px) 0;font-size:.83rem;line-height:1.86;color:#262626;word-break:keep-all;text-wrap:pretty}
+#sas .trk-esg{font-style:normal;font-weight:700;text-decoration:underline;text-decoration-color:var(--fit-yellow);
+  text-decoration-thickness:2.5px;text-underline-offset:3px;text-decoration-skip-ink:none}
+#sas .trk-nw{white-space:nowrap}
 #sas .trk-card-path{margin-top:auto;padding:clamp(16px,1.8vw,22px) clamp(18px,1.9vw,26px) 0}
 #sas .trk-card-path-k{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;padding-bottom:8px;border-bottom:1px solid rgba(17,17,17,.22);
   font-family:var(--fit-f);font-weight:800;font-size:.76rem;line-height:1.5;letter-spacing:-.01em;color:var(--fit-ink)}
@@ -2214,7 +2216,7 @@ html[lang="en"] #sas .trk-card-more{font-size:.72rem;letter-spacing:.08em;text-t
   border-radius:50%;background:var(--sc,#fff);color:var(--scc,#111);font-family:var(--fit-f);font-weight:900;font-size:.8rem;
   line-height:1;letter-spacing:0}
 #sas .cstudio-steps li:nth-child(1){--sc:#05B869;--scc:#111111}
-#sas .cstudio-steps li:nth-child(2){--sc:#1546D4;--scc:#ffffff}
+#sas .cstudio-steps li:nth-child(2){--sc:#3F6BA8;--scc:#ffffff}
 #sas .cstudio-steps li:nth-child(3){--sc:#FF7A8A;--scc:#111111}
 #sas .cstudio-steps li:nth-child(4){--sc:#FFC93C;--scc:#111111}
 #sas .cstudio-step-k{font-family:var(--fit-f);font-weight:800;font-size:clamp(1rem,1.4vw,1.16rem);line-height:1.3;letter-spacing:-.02em;color:#fff}
@@ -2234,7 +2236,7 @@ html[lang="en"] #sas .trk-card-more{font-size:.72rem;letter-spacing:.08em;text-t
 #sas .trk-dk + .sbm{margin-top:0}
 #sas .sbm + .sbm,#sas .sbm + .sas{margin-top:0;border-top:0}
 #sas #sbm{--tc:#05B869;--tt:#EBF8F2;--tcon:#111111}
-#sas #sbn{--tc:#1546D4;--tt:#EDF2FC;--tcon:#FFFFFF}
+#sas #sbn{--tc:#3F6BA8;--tt:#EDF2FC;--tcon:#FFFFFF}
 #sas #trk-arts{--tc:#FF7A8A;--tt:#FFF0F2;--tcon:#111111}
 
 /* header band (vivid) */
@@ -2490,7 +2492,7 @@ html[lang="en"] #sas .trk-talk-d{font-size:.9rem;letter-spacing:-.004em}
   border:0;border-radius:0;background:#fff;overflow:hidden}
 #sas .trk-fact::before{content:"";position:absolute;left:0;top:0;width:100%;height:6px;background:var(--fa,#FFC93C)}
 #sas .trk-fact:nth-child(1){--fa:#FFC93C}
-#sas .trk-fact:nth-child(2){--fa:#1546D4}
+#sas .trk-fact:nth-child(2){--fa:#3F6BA8}
 #sas .trk-fact + .trk-fact{border-left:1px solid var(--fit-ink)}
 #sas .trk-fact-k{display:inline-flex;align-items:center;gap:10px;margin:0;font-family:var(--fit-f);font-weight:800;font-size:.64rem;
   letter-spacing:.14em;text-transform:uppercase;color:var(--fit-ink)}
